@@ -1,0 +1,19 @@
+# Django framework and API
+Django==5.2.19
+django-cors-headers==4.9.0
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+
+# PostgreSQL database
+psycopg[binary]==3.3.9
+
+# Environment configuration
+python-dotenv==1.2.4
+
+# Image processing
+Pillow==13.0.0
+
+# Machine learning and AI
+scikit-learn==1.10.0
+torch==2.15.0+cpu
+transformers==5.27.0

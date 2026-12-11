@@ -1,0 +1,175 @@
+
+from django.shortcuts import get_object_or_404
+
+from rest_framework import generics, status
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from .models import Complaint
+from .serializers import ComplaintSerializer
+from .services import submit_complaint, change_complaint_status
+# Support JSON requests and uploaded image files.
+from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+
+class ComplaintListCreateView(generics.ListCreateAPIView):
+    """
+    Lists complaints and allows authenticated citizens to submit them.
+
+    Administrators can view all complaints.
+    Field staff can view complaints assigned to them.
+    Citizens can only view complaints they reported.
+    """
+
+    serializer_class = ComplaintSerializer
+    permission_classes = [IsAuthenticated]
+
+    # Accept normal JSON requests and multipart image uploads.
+    parser_classes = [
+        MultiPartParser,
+        FormParser,
+        JSONParser
+    ]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        # Administrators need visibility across the whole system.
+        if user.role == 'ADMIN':
+            return Complaint.objects.select_related(
+                'reported_by', 'department'
+            ).prefetch_related('status_history').order_by('-created_at')
+
+        # Field staff should only see complaints assigned to them.
+        if user.role == 'FIELD_STAFF':
+            return Complaint.objects.filter(
+                assignments__assigned_to=user,
+                assignments__status='ACTIVE'
+            ).select_related(
+                'reported_by', 'department'
+            ).prefetch_related('status_history').distinct().order_by('-created_at')
+
+        # Citizens can only see their own submitted complaints.
+        return Complaint.objects.filter(
+            reported_by=user
+        ).select_related(
+            'reported_by', 'department'
+        ).prefetch_related('status_history').order_by('-created_at')
+
+    def create(self, request, *args, **kwargs):
+        # Only citizens are allowed to submit new complaints.
+        if request.user.role != 'CITIZEN':
+            return Response(
+                {'detail': 'Only citizens can submit complaints.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Validate the incoming complaint information.
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        # Use the existing service to create the complaint,
+        # record its initial history and notify the citizen.
+        complaint = submit_complaint(
+            title=serializer.validated_data['title'],
+            description=serializer.validated_data['description'],
+            category=serializer.validated_data['category'],
+            location=serializer.validated_data['location'],
+            reported_by=request.user,
+            image=serializer.validated_data.get('image'),
+            latitude=serializer.validated_data.get('latitude'),
+            longitude=serializer.validated_data.get('longitude')
+        )
+
+        # Return the newly created complaint.
+        output_serializer = self.get_serializer(complaint)
+
+        return Response(
+            output_serializer.data,
+            status=status.HTTP_201_CREATED
+        )
+
+
+class ComplaintDetailView(generics.RetrieveAPIView):
+    """
+    Returns the details of a complaint.
+
+    Access is restricted by the same queryset rules as the list endpoint.
+    """
+
+    serializer_class = ComplaintSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+
+        if user.role == 'ADMIN':
+            return Complaint.objects.all()
+
+        if user.role == 'FIELD_STAFF':
+            return Complaint.objects.filter(
+                assignments__assigned_to=user,
+                assignments__status='ACTIVE'
+            ).distinct()
+
+        return Complaint.objects.filter(reported_by=user)
+
+
+class ComplaintStatusUpdateView(APIView):
+    """
+    Allows authorized administrators and assigned field staff
+    to update complaint status through the existing business service.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def patch(self, request, pk):
+        # Only accept the requested new status and an optional explanation.
+        new_status = request.data.get('status')
+        note = request.data.get('note', '')
+
+        if not new_status:
+            return Response(
+                {'detail': 'A new complaint status is required.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Retrieve the complaint only if it is visible to this user.
+        if request.user.role == 'ADMIN':
+            complaint = get_object_or_404(Complaint, pk=pk)
+
+        elif request.user.role == 'FIELD_STAFF':
+            complaint = get_object_or_404(
+                Complaint,
+                pk=pk,
+                assignments__assigned_to=request.user,
+                assignments__status='ACTIVE'
+            )
+
+        else:
+            return Response(
+                {'detail': 'You are not allowed to update complaint status.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        try:
+            # Reuse the tested service so permissions, allowed transitions,
+            # status history and notifications remain consistent.
+            complaint = change_complaint_status(
+                complaint_id=complaint.id,
+                new_status=new_status,
+                changed_by=request.user,
+                note=note
+            )
+
+        except (PermissionError, ValueError) as error:
+            return Response(
+                {'detail': str(error)},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Return the updated complaint information.
+        return Response(
+            ComplaintSerializer(complaint).data,
+            status=status.HTTP_200_OK
+        )

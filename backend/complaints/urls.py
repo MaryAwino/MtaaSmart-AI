@@ -1,0 +1,32 @@
+
+from django.urls import path
+
+from .views import (
+    ComplaintListCreateView,
+    ComplaintDetailView,
+    ComplaintStatusUpdateView,
+)
+
+# Defines the API endpoints for complaint operations.
+urlpatterns = [
+    # List complaints or submit a new complaint.
+    path(
+        '',
+        ComplaintListCreateView.as_view(),
+        name='complaint-list-create'
+    ),
+
+    # Retrieve the details of one complaint.
+    path(
+        '<int:pk>/',
+        ComplaintDetailView.as_view(),
+        name='complaint-detail'
+    ),
+
+    # Update the status of a complaint.
+    path(
+        '<int:pk>/status/',
+        ComplaintStatusUpdateView.as_view(),
+        name='complaint-status-update'
+    ),
+]

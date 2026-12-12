@@ -6,7 +6,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Complaint
+from .models import Complaint, ComplaintStatusHistory
 from .serializers import ComplaintSerializer
 from .services import submit_complaint, change_complaint_status
 # Support JSON requests and uploaded image files.
@@ -107,9 +107,11 @@ class ComplaintDetailView(generics.RetrieveAPIView):
             return Complaint.objects.all()
 
         if user.role == 'FIELD_STAFF':
+            # Allow field staff to view complaints linked to any of their
+            # assignments, including active, completed and cancelled assignments.
+            # This preserves access to their assignment history.
             return Complaint.objects.filter(
-                assignments__assigned_to=user,
-                assignments__status='ACTIVE'
+                assignments__assigned_to=user
             ).distinct()
 
         return Complaint.objects.filter(reported_by=user)
@@ -169,6 +171,49 @@ class ComplaintStatusUpdateView(APIView):
             )
 
         # Return the updated complaint information.
+        return Response(
+            ComplaintSerializer(complaint).data,
+            status=status.HTTP_200_OK
+        )
+
+
+
+# Allows administrators to add notes without changing complaint status.
+class ComplaintAdminNoteView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        # Only administrators can add administrator notes.
+        if request.user.role != 'ADMIN':
+            return Response(
+                {'detail': 'Only administrators can add these notes.'},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        # Retrieve the complaint or return 404 if it does not exist.
+        complaint = get_object_or_404(Complaint, pk=pk)
+
+        # Read and validate the note supplied by the administrator.
+        note = request.data.get('note', '').strip()
+
+        if not note:
+            return Response(
+                {'detail': 'Please enter a note before submitting.'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Record the note while keeping the complaint status unchanged.
+        ComplaintStatusHistory.objects.create(
+            complaint=complaint,
+            previous_status=complaint.status,
+            new_status=complaint.status,
+            changed_by=request.user,
+            note=note
+        )
+
+        # Return the updated complaint, including its status history.
+        complaint.refresh_from_db()
+
         return Response(
             ComplaintSerializer(complaint).data,
             status=status.HTTP_200_OK

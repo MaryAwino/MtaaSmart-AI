@@ -8,7 +8,7 @@ import api from '../api/axios'
 // Login component handles administrator authentication.
 // onLogin is a function received from the parent App component.
 // It is called after the administrator successfully authenticates.
-function Login({ onLogin }) {
+function Login({ onLogin, onRegister }) {
 
     // Store the username entered into the login form.
     const [username, setUsername] = useState('')
@@ -124,7 +124,7 @@ function Login({ onLogin }) {
 
                         {/* Identifies this as the administrator login portal. */}
                         <p className="text-secondary">
-                            Administrator Portal
+                            Community Reporting Portal
                         </p>
                     </div>
 
@@ -132,7 +132,7 @@ function Login({ onLogin }) {
                     <h5 className="fw-bold mb-1">Welcome back</h5>
 
                     <p className="text-secondary small mb-4">
-                        Sign in to manage community reports and services.
+                        Sign in to report, track and manage community issues.
                     </p>
 
                     {/* Display an error message only when an error exists. */}
@@ -215,8 +215,25 @@ function Login({ onLogin }) {
 
                     </form>
 
+                    {/* Link for citizens who do not have an account yet. */}
+                    <div className="text-center mt-4 mb-3">
+
+                        <p className="text-secondary small mb-1">
+                            Don't have an account?
+                        </p>
+
+                        <button
+                            type="button"
+                            className="btn btn-link text-decoration-none fw-semibold"
+                            onClick={onRegister}
+                        >
+                            Create a Citizen Account
+                        </button>
+
+                    </div>
+
                     {/* Application footer. */}
-                    <p className="text-center text-secondary small mt-4 mb-0">
+                    <p className="text-center text-secondary small mb-0">
                         MtaaSmart AI · Community Reporting System
                     </p>
 

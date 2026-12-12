@@ -35,14 +35,21 @@ import CitizenPortal from './components/CitizenPortal'
 // Import the separate portal for authenticated field staff.
 import FieldStaffPortal from './components/FieldStaffPortal'
 
+import CitizenRegistration from './components/CitizenRegistration'
+
 // Sidebar provides navigation between the administrator's application pages.
 function Sidebar({ currentPage, onNavigate }) {
   return (
     <aside className="sidebar d-flex flex-column p-3 text-white">
 
-      {/* Application branding */}
+      {/* Application branding with the official MtaaSmart AI logo. */}
       <div className="brand d-flex align-items-center gap-2 mb-5">
-        <div className="brand-icon">M</div>
+        <img
+          src="/mtaasmart-logo.png"
+          alt="MtaaSmart AI Logo"
+          className="brand-logo"
+        />
+
         <div>
           <h5 className="mb-0 fw-bold">MtaaSmart</h5>
           <small className="brand-subtitle">COMMUNITY PORTAL</small>
@@ -148,7 +155,7 @@ function Sidebar({ currentPage, onNavigate }) {
 
 
 // Topbar displays the current page and quick-access actions.
-function Topbar() {
+function Topbar({ onLogout }) {
   return (
     <header className="bg-white border-bottom px-4 py-3 d-flex justify-content-between align-items-center">
       <div>
@@ -163,6 +170,15 @@ function Topbar() {
           aria-label="Notifications"
         >
           ♧
+        </button>
+
+        {/* Allow the administrator to end the current session. */}
+        <button
+          type="button"
+          className="btn btn-outline-danger"
+          onClick={onLogout}
+        >
+          Logout
         </button>
         <div className="avatar topbar-avatar">A</div>
       </div>
@@ -377,7 +393,8 @@ function Dashboard() {
                       </td>
 
                       <td>
-                        <span className="badge text-bg-light border">
+                        {/* Display the complaint status using its matching colour. */}
+                        <span className={`status-badge status-${complaint.status.toLowerCase().replaceAll('_', '-')}`}>
                           {complaint.status_label || complaint.status}
                         </span>
                       </td>
@@ -437,6 +454,16 @@ function ComplaintsPage() {
 
   // Track whether a status update request is in progress.
   const [updatingStatus, setUpdatingStatus] = useState(false)
+
+  // Store a separate administrator follow-up note.
+  const [adminNote, setAdminNote] = useState('')
+
+  // Track whether the administrator note is being saved.
+  const [savingAdminNote, setSavingAdminNote] = useState(false)
+
+  // Store administrator note success and error messages.
+  const [adminNoteMessage, setAdminNoteMessage] = useState('')
+  const [adminNoteError, setAdminNoteError] = useState('')
 
   // Store success or error messages from status updates.
   const [statusUpdateMessage, setStatusUpdateMessage] = useState('')
@@ -543,6 +570,59 @@ function ComplaintsPage() {
 
       // Allow another update attempt after the request finishes.
       setUpdatingStatus(false)
+    }
+  }
+
+
+  // Save an administrator follow-up note without changing complaint status.
+  async function handleAdminNoteSubmit() {
+
+    // Ensure a complaint is selected and the note is not empty.
+    if (!selectedComplaint || !adminNote.trim()) {
+      setAdminNoteError('Please enter an administrator note.')
+      return
+    }
+
+    // Clear previous messages and start saving.
+    setAdminNoteMessage('')
+    setAdminNoteError('')
+    setSavingAdminNote(true)
+
+    try {
+      // Send the note to the administrator-only backend endpoint.
+      const response = await api.post(
+        `/complaints/${selectedComplaint.id}/note/`,
+        {
+          note: adminNote.trim(),
+        }
+      )
+
+      // Refresh the selected complaint with its updated history.
+      setSelectedComplaint(response.data)
+
+      // Update the complaint in the admin complaints list.
+      setComplaints((previousComplaints) =>
+        previousComplaints.map((complaint) =>
+          complaint.id === response.data.id
+            ? response.data
+            : complaint
+        )
+      )
+
+      // Clear the note field and show confirmation.
+      setAdminNote('')
+      setAdminNoteMessage('Administrator note added successfully.')
+
+    } catch (err) {
+      // Display the error returned by the backend, if available.
+      setAdminNoteError(
+        err.response?.data?.detail ||
+        'Unable to save administrator note.'
+      )
+
+    } finally {
+      // Stop the saving indicator.
+      setSavingAdminNote(false)
     }
   }
 
@@ -750,7 +830,8 @@ function ComplaintsPage() {
                       </td>
 
                       <td>
-                        <span className="badge text-bg-light border">
+                        {/* Display the complaint status using its matching colour. */}
+                        <span className={`status-badge status-${complaint.status.toLowerCase().replaceAll('_', '-')}`}>
                           {complaint.status_label || complaint.status}
                         </span>
                       </td>
@@ -824,10 +905,11 @@ function ComplaintsPage() {
                     </div>
 
                     <div className="col-md-6">
-                      <small className="text-secondary">Status</small>
-                      <p className="fw-semibold mb-0">
+                      {/* Display the current complaint status with its matching colour. */}
+                      <span className={`status-badge status-${selectedComplaint.status.toLowerCase().replaceAll('_', '-')}`}>
                         {selectedComplaint.status_label || selectedComplaint.status}
-                      </p>
+                      </span> <small className="text-secondary">Status</small>
+
                     </div>
 
                     <div className="col-md-6">
@@ -844,12 +926,57 @@ function ComplaintsPage() {
                       </p>
                     </div>
 
+
                     <div className="col-md-6">
                       <small className="text-secondary">Location</small>
-                      <p className="fw-semibold mb-0">
+
+                      <p className="fw-semibold mb-2">
                         {selectedComplaint.location || 'Not provided'}
                       </p>
+
+                      {/* Display GPS coordinates when available. */}
+                      {selectedComplaint.latitude !== null &&
+                        selectedComplaint.latitude !== undefined &&
+                        selectedComplaint.latitude !== '' &&
+                        selectedComplaint.longitude !== null &&
+                        selectedComplaint.longitude !== undefined &&
+                        selectedComplaint.longitude !== '' ? (
+
+                        <div className="mt-2">
+
+                          <small className="text-secondary">
+                            GPS Coordinates
+                          </small>
+
+                          <p className="mb-1">
+                            <strong>Latitude:</strong>{' '}
+                            {selectedComplaint.latitude}
+                          </p>
+
+                          <p className="mb-2">
+                            <strong>Longitude:</strong>{' '}
+                            {selectedComplaint.longitude}
+                          </p>
+
+                          {/* Open the complaint location in Google Maps. */}
+                          <a
+                            href={`https://www.google.com/maps?q=${selectedComplaint.latitude},${selectedComplaint.longitude}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn btn-sm btn-outline-primary"
+                          >
+                            View on Google Maps
+                          </a>
+
+                        </div>
+
+                      ) : (
+                        <small className="text-secondary">
+                          GPS coordinates not available.
+                        </small>
+                      )}
                     </div>
+
 
                     <div className="col-md-6">
                       <small className="text-secondary">Date Reported</small>
@@ -937,6 +1064,67 @@ function ComplaintsPage() {
 
                   </div>
 
+
+                  {/* Allow administrators to add notes without changing status. */}
+                  <div className="border-top pt-4 mt-4">
+
+                    <h6 className="fw-bold mb-3">
+                      Administrator Follow-up Note
+                    </h6>
+
+                    <p className="text-secondary small">
+                      Record additional observations or follow-up updates
+                      without changing the complaint status.
+                    </p>
+
+                    {/* Display successful note submission feedback. */}
+                    {adminNoteMessage && (
+                      <div className="alert alert-success">
+                        {adminNoteMessage}
+                      </div>
+                    )}
+
+                    {/* Display note submission errors. */}
+                    {adminNoteError && (
+                      <div className="alert alert-danger">
+                        {adminNoteError}
+                      </div>
+                    )}
+
+                    {/* Enter an administrator follow-up note. */}
+                    <div className="mb-3">
+                      <label className="form-label fw-semibold">
+                        Follow-up Note
+                      </label>
+
+                      <textarea
+                        className="form-control"
+                        rows="3"
+                        placeholder="Enter your follow-up observations..."
+                        value={adminNote}
+                        onChange={(event) => {
+                          setAdminNote(event.target.value)
+                          setAdminNoteMessage('')
+                          setAdminNoteError('')
+                        }}
+                      />
+                    </div>
+
+                    {/* Save the note without changing complaint status. */}
+                    <button
+                      type="button"
+                      className="btn btn-outline-primary"
+                      onClick={handleAdminNoteSubmit}
+                      disabled={!adminNote.trim() || savingAdminNote}
+                    >
+                      {savingAdminNote
+                        ? 'Saving Note...'
+                        : 'Add Administrator Note'}
+                    </button>
+
+                  </div>
+
+
                   {/* AI-generated complaint analysis. */}
                   <div className="border-top pt-3">
                     <h6 className="fw-bold mb-3">
@@ -958,7 +1146,7 @@ function ComplaintsPage() {
                       </small>
                       <p className="fw-semibold mb-0">
                         {selectedComplaint.ai_confidence != null
-                          ? `${selectedComplaint.ai_confidence}%`
+                          ? `${(Number(selectedComplaint.ai_confidence) * 100).toFixed(2)}%`
                           : 'Not available'}
                       </p>
                     </div>
@@ -1012,8 +1200,9 @@ function ComplaintsPage() {
                                 </td>
 
                                 <td>
-                                  <span className="badge text-bg-light border">
-                                    {history.new_status}
+                                  {/* Display each historical status using its matching colour. */}
+                                  <span className={`status-badge status-${history.new_status.toLowerCase().replaceAll('_', '-')}`}>
+                                    {history.new_status.replaceAll('_', ' ')}
                                   </span>
                                 </td>
 
@@ -1070,6 +1259,9 @@ function App() {
 
   // Track the administrator's currently selected page.
   const [currentPage, setCurrentPage] = useState('dashboard')
+
+  // Controls whether the public citizen registration page is displayed.
+  const [showRegistration, setShowRegistration] = useState(false)
 
   // Check for an existing login session when the application loads.
   useEffect(() => {
@@ -1141,9 +1333,25 @@ function App() {
   }
 
   // Display the login page when no administrator is authenticated.
-  if (!user) {
-    return <Login onLogin={handleLogin} />
+  // Display the public citizen registration page when requested.
+  if (!user && showRegistration) {
+    return (
+      <CitizenRegistration
+        onBackToLogin={() => setShowRegistration(false)}
+      />
+    )
   }
+
+  // Otherwise, display the login page.
+  if (!user) {
+    return (
+      <Login
+        onLogin={handleLogin}
+        onRegister={() => setShowRegistration(true)}
+      />
+    )
+  }
+
   // Display the citizen portal when a citizen is authenticated.
   // Citizens must not see the administrator dashboard.
   if (user.role === 'CITIZEN') {
@@ -1176,7 +1384,7 @@ function App() {
       />
 
       <div className="main-area flex-grow-1">
-        <Topbar />
+        <Topbar onLogout={handleLogout} />
 
         {/* Display the page selected by the administrator. */}
         {currentPage === 'dashboard' && <Dashboard />}

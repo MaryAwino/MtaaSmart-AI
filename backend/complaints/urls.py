@@ -7,6 +7,13 @@ from .views import (
     ComplaintStatusUpdateView,
 )
 
+from .views import (
+    ComplaintListCreateView,
+    ComplaintDetailView,
+    ComplaintStatusUpdateView,
+    ComplaintAdminNoteView,
+)
+
 # Defines the API endpoints for complaint operations.
 urlpatterns = [
     # List complaints or submit a new complaint.
@@ -28,5 +35,12 @@ urlpatterns = [
         '<int:pk>/status/',
         ComplaintStatusUpdateView.as_view(),
         name='complaint-status-update'
+    ),
+
+    # Add an administrator note without changing complaint status.
+    path(
+        '<int:pk>/note/',
+        ComplaintAdminNoteView.as_view(),
+        name='complaint-admin-note'
     ),
 ]

@@ -40,3 +40,6 @@ Thumbs.db
 
 # Local backup files
 backend/complaints/services_backup.py
+
+# Local backup files
+frontend/src/components/*.backup.jsx

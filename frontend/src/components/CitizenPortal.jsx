@@ -1,13 +1,16 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import api from '../api/axios'
+
+// Reuse the shared notifications page for the citizen portal.
+import NotificationsPage from './NotificationsPage'
 
 // Citizen portal for submitting and tracking community complaints.
 // Receive the authenticated user's profile and shared logout function.
 function CitizenPortal({ user, onLogout }) {
 
     // Store the citizen's selected portal page.
-    const [currentPage, setCurrentPage] = useState('submit')
+    const [currentPage, setCurrentPage] = useState('dashboard') // Default to the dashboard page.
 
     // Store the complaint form information.
     const [formData, setFormData] = useState({
@@ -86,6 +89,11 @@ function CitizenPortal({ user, onLogout }) {
         }
     }
 
+    // Load the citizen's complaints automatically when the portal opens.
+    useEffect(() => {
+        fetchMyComplaints()
+    }, [])
+
     // Retrieve the full details of one selected complaint.
     async function fetchComplaintDetails(complaintId) {
 
@@ -121,6 +129,33 @@ function CitizenPortal({ user, onLogout }) {
         }
     }
 
+    // Define the stages a complaint passes through during resolution.
+    const complaintStages = [
+        'SUBMITTED',
+        'UNDER_REVIEW',
+        'ASSIGNED',
+        'IN_PROGRESS',
+        'RESOLVED',
+        'CLOSED'
+    ]
+
+    // Determine the current progress stage of a complaint.
+    function getComplaintProgress(status) {
+
+        // Rejected complaints follow a separate outcome.
+        if (status === 'REJECTED') {
+            return -1
+        }
+
+        // Reopened complaints return to the assessment stage.
+        if (status === 'REOPENED') {
+            return 1
+        }
+
+        // Find the complaint's position in the normal workflow.
+        return complaintStages.indexOf(status)
+    }
+
     // Update a form field when the citizen enters information.
     function handleChange(event) {
         const { name, value } = event.target
@@ -130,6 +165,57 @@ function CitizenPortal({ user, onLogout }) {
             [name]: value,
         }))
     }
+
+
+    // Capture the citizen's current GPS location.
+    function getCurrentLocation() {
+
+        // Check whether the browser supports GPS location access.
+        if (!navigator.geolocation) {
+            setMessage('Your browser does not support GPS location.')
+            return
+        }
+
+        // Inform the citizen that location retrieval has started.
+        setMessage('Requesting your current location...')
+
+        // Request the citizen's current geographic coordinates.
+        navigator.geolocation.getCurrentPosition(
+
+            // Execute this callback when GPS coordinates are retrieved.
+            (position) => {
+
+                // Extract latitude and longitude from the GPS response.
+                const latitude = position.coords.latitude
+                const longitude = position.coords.longitude
+
+                // Automatically update the complaint form.
+                setFormData((previousData) => ({
+                    ...previousData,
+                    latitude: latitude.toString(),
+                    longitude: longitude.toString(),
+                }))
+
+                // Confirm successful location capture.
+                setMessage('Your GPS location has been captured successfully!')
+            },
+
+            // Handle GPS permission and location retrieval errors.
+            (error) => {
+                setMessage(
+                    'Unable to retrieve your location: ' + error.message
+                )
+            },
+
+            // Configure GPS accuracy and retrieval timeout.
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0,
+            }
+        )
+    }
+
 
     // Submit the complaint and optional photograph to Django.
     async function handleSubmit(event) {
@@ -190,14 +276,20 @@ function CitizenPortal({ user, onLogout }) {
     return (
         <div className="container py-4">
 
-            {/* Citizen portal heading. */}
-            <div className="mb-4">
-                <h2 className="fw-bold">MtaaSmart AI</h2>
-                <p className="text-secondary">
-                    Welcome, {user.username}. Report and monitor community problems.
-                </p>
 
-                {/* Allow the citizen to securely end their session. */}
+            {/* Citizen portal heading and logout button. */}
+            <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+                {/* Keep the portal title and welcome message together on the left. */}
+                <div>
+                    <h2 className="fw-bold mb-1">MtaaSmart AI</h2>
+
+                    <p className="text-secondary mb-0">
+                        Welcome, {user.username}. Report and monitor community problems.
+                    </p>
+                </div>
+
+                {/* Position Logout on the far right. */}
                 <button
                     type="button"
                     className="btn btn-outline-danger"
@@ -205,12 +297,26 @@ function CitizenPortal({ user, onLogout }) {
                 >
                     Logout
                 </button>
+
             </div>
 
+
             {/* Citizen navigation. */}
-            <div className="mb-4">
+            <div className="d-flex flex-wrap gap-2 mb-4">
+
+                {/* Return to the citizen dashboard. */}
                 <button
-                    className={`btn me-2 ${currentPage === 'submit'
+                    className={`btn ${currentPage === 'dashboard'
+                        ? 'btn-primary'
+                        : 'btn-outline-primary'
+                        }`}
+                    onClick={() => setCurrentPage('dashboard')}
+                >
+                    Dashboard
+                </button>
+
+                <button
+                    className={`btn ${currentPage === 'submit'
                         ? 'btn-primary'
                         : 'btn-outline-primary'
                         }`}
@@ -235,7 +341,205 @@ function CitizenPortal({ user, onLogout }) {
                 >
                     My Complaints
                 </button>
+
+                {/* Open the citizen's notifications page. */}
+                <button
+                    className={`btn ${currentPage === 'notifications'
+                        ? 'btn-primary'
+                        : 'btn-outline-primary'
+                        }`}
+                    onClick={() => setCurrentPage('notifications')}
+                >
+                    Notifications
+                </button>
+
             </div>
+
+            {/* CITIZEN DASHBOARD */}
+            {currentPage === 'dashboard' && (
+                <div className="container-fluid py-4">
+
+                    <h3 className="mb-2">My Dashboard</h3>
+                    <p className="text-muted mb-4">
+                        Welcome, {user?.username}. Here's an overview of your community reports.
+                    </p>
+
+                    {/* Complaint statistics */}
+                    <div className="row g-3 mb-4">
+
+                        <div className="col-md-3">
+                            <div className="card shadow-sm p-3">
+                                <h6 className="text-muted">My Complaints</h6>
+                                <h3>{complaints.length}</h3>
+                            </div>
+                        </div>
+
+                        <div className="col-md-3">
+                            <div className="card shadow-sm p-3">
+                                <h6 className="text-muted">Pending Review</h6>
+                                <h3>
+                                    {complaints.filter(c =>
+                                        ['SUBMITTED', 'UNDER_REVIEW'].includes(c.status)
+                                    ).length}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div className="col-md-3">
+                            <div className="card shadow-sm p-3">
+                                <h6 className="text-muted">In Progress</h6>
+                                <h3>
+                                    {complaints.filter(c =>
+                                        c.status === 'IN_PROGRESS' || c.status === 'ASSIGNED'
+                                    ).length}
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div className="col-md-3">
+                            <div className="card shadow-sm p-3">
+                                <h6 className="text-muted">Resolved / Closed</h6>
+                                <h3>
+                                    {complaints.filter(c =>
+                                        ['RESOLVED', 'CLOSED'].includes(c.status)
+                                    ).length}
+                                </h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* Quick actions */}
+                    <div className="card shadow-sm p-4 mb-4">
+                        <h5 className="mb-3">Quick Actions</h5>
+
+                        <div className="d-flex flex-wrap gap-2">
+                            <button
+                                className="btn btn-primary"
+                                onClick={() => setCurrentPage('submit')}
+                            >
+                                Submit a Complaint
+                            </button>
+
+                            <button
+                                className="btn btn-outline-primary"
+                                onClick={() => setCurrentPage('my-complaints')}
+                            >
+                                Track My Complaints
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Complaint progress overview */}
+                    <div className="card shadow-sm p-4 mb-4">
+                        <h5 className="mb-3">Complaint Progress</h5>
+
+                        {complaints.length === 0 ? (
+                            <p className="text-muted">
+                                Your complaint progress will appear here after you submit a report.
+                            </p>
+                        ) : (
+                            complaints.map((complaint) => {
+                                const currentStage = getComplaintProgress(complaint.status)
+
+                                return (
+                                    <div key={complaint.id} className="mb-4">
+                                        {/* Display the complaint title and current status with clear spacing. */}
+                                        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+
+                                            <strong>{complaint.title}</strong>
+
+                                            <span className="badge bg-primary">
+                                                {complaint.status.replaceAll('_', ' ')}
+                                            </span>
+
+                                        </div>
+
+                                        {currentStage === -1 ? (
+                                            <div className="alert alert-danger py-2 mb-0">
+                                                This complaint has been rejected.
+                                            </div>
+                                        ) : (
+                                            <div className="d-flex flex-wrap gap-2">
+                                                {complaintStages.map((stage, index) => (
+                                                    <div
+                                                        key={stage}
+                                                        className={`text-center flex-fill p-2 rounded ${index < currentStage
+                                                            ? 'bg-success text-white'
+                                                            : index === currentStage
+                                                                ? 'bg-primary text-white fw-bold'
+                                                                : 'bg-light text-muted'
+                                                            }`}
+                                                        style={{ minWidth: '90px' }}
+                                                    >
+                                                        <small>
+                                                            {stage.replaceAll('_', ' ')}
+                                                        </small>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+
+                                        {complaint.status === 'REOPENED' && (
+                                            <small className="text-warning">
+                                                This complaint has been reopened for further review.
+                                            </small>
+                                        )}
+                                    </div>
+                                )
+                            })
+                        )}
+                    </div>
+
+                    {/* Recent complaints */}
+                    <div className="card shadow-sm p-4">
+
+                        <h5 className="mb-3">Recent Complaints</h5>
+
+                        {loadingComplaints ? (
+                            <p>Loading your complaints...</p>
+                        ) : complaints.length === 0 ? (
+                            <p className="text-muted">
+                                You haven't submitted any complaints yet.
+                            </p>
+                        ) : (
+                            <div className="table-responsive">
+                                <table className="table table-hover align-middle">
+                                    <thead>
+                                        <tr>
+                                            <th>Complaint</th>
+                                            <th>Category</th>
+                                            <th>Status</th>
+                                            <th>Date Submitted</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        {[...complaints]
+                                            .sort((a, b) =>
+                                                new Date(b.created_at) - new Date(a.created_at)
+                                            )
+                                            .slice(0, 5)
+                                            .map(complaint => (
+                                                <tr key={complaint.id}>
+                                                    <td>{complaint.title}</td>
+                                                    <td>{complaint.category}</td>
+                                                    <td>
+                                                        {complaint.status.replaceAll('_', ' ')}
+                                                    </td>
+                                                    <td>
+                                                        {new Date(complaint.created_at).toLocaleDateString()}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                    </div>
+
+                </div>
+            )}
 
             {currentPage === 'submit' && (
                 <div className="card border-0 shadow-sm">
@@ -339,37 +643,49 @@ function CitizenPortal({ user, onLogout }) {
                                 />
                             </div>
 
-                            <div className="row">
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">
-                                        Latitude (optional)
-                                    </label>
-                                    <input
-                                        type="number"
-                                        step="any"
-                                        name="latitude"
-                                        className="form-control"
-                                        value={formData.latitude}
-                                        onChange={handleChange}
-                                    />
-                                </div>
 
-                                <div className="col-md-6 mb-3">
-                                    <label className="form-label">
-                                        Longitude (optional)
-                                    </label>
-                                    <input
-                                        type="number"
-                                        step="any"
-                                        name="longitude"
-                                        className="form-control"
-                                        value={formData.longitude}
-                                        onChange={handleChange}
-                                    />
-                                </div>
+                            {/* Allow citizens to capture their current GPS location. */}
+                            <div className="d-flex flex-wrap gap-2 mb-4">
+
+                                <label className="form-label fw-semibold">
+                                    GPS Location (Optional)
+                                </label>
+
+                                <p className="text-secondary small">
+                                    Capture your current location to help administrators
+                                    identify exactly where the community problem occurred.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    className="btn btn-outline-primary"
+                                    onClick={getCurrentLocation}
+                                >
+                                    <i className="bi bi-geo-alt me-2"></i>
+                                    Use My Current Location
+                                </button>
+
+                                {/* Display the captured GPS coordinates. */}
+                                {formData.latitude && formData.longitude && (
+                                    <div className="alert alert-success mt-3 mb-0">
+
+                                        <strong>Location captured successfully!</strong>
+
+                                        <div className="small mt-2">
+                                            Latitude: {formData.latitude}
+                                        </div>
+
+                                        <div className="small">
+                                            Longitude: {formData.longitude}
+                                        </div>
+
+                                    </div>
+                                )}
+
                             </div>
 
-                            <div className="mb-4">
+
+                            <div className="d-flex flex-wrap gap-2 mb-4">
                                 <label className="form-label">
                                     Photograph (optional, maximum 5 MB)
                                 </label>
@@ -532,10 +848,61 @@ function CitizenPortal({ user, onLogout }) {
                                             {selectedComplaint.category}
                                         </p>
 
-                                        <p>
-                                            <strong>Location:</strong>{' '}
-                                            {selectedComplaint.location}
-                                        </p>
+
+                                        {/* Display the written location and saved GPS coordinates. */}
+                                        <div className="mb-3">
+
+                                            <p>
+                                                <strong>Location:</strong>{' '}
+                                                {selectedComplaint.location}
+                                            </p>
+
+                                            {/* Check whether both GPS coordinates are available. */}
+                                            {selectedComplaint.latitude !== null &&
+                                                selectedComplaint.latitude !== undefined &&
+                                                selectedComplaint.latitude !== '' &&
+                                                selectedComplaint.longitude !== null &&
+                                                selectedComplaint.longitude !== undefined &&
+                                                selectedComplaint.longitude !== '' ? (
+
+                                                <div className="alert alert-light border">
+
+                                                    <h6 className="fw-bold">
+                                                        <i className="bi bi-geo-alt me-2"></i>
+                                                        GPS Coordinates
+                                                    </h6>
+
+                                                    <p className="mb-1">
+                                                        <strong>Latitude:</strong>{' '}
+                                                        {selectedComplaint.latitude}
+                                                    </p>
+
+                                                    <p className="mb-2">
+                                                        <strong>Longitude:</strong>{' '}
+                                                        {selectedComplaint.longitude}
+                                                    </p>
+
+                                                    {/* Open the complaint coordinates in Google Maps. */}
+                                                    <a
+                                                        href={`https://www.google.com/maps?q=${selectedComplaint.latitude},${selectedComplaint.longitude}`}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="btn btn-sm btn-outline-primary"
+                                                    >
+                                                        <i className="bi bi-map me-2"></i>
+                                                        View on Google Maps
+                                                    </a>
+
+                                                </div>
+
+                                            ) : (
+                                                <p className="text-secondary small">
+                                                    GPS coordinates were not provided for this complaint.
+                                                </p>
+                                            )}
+
+                                        </div>
+
 
                                         {/* Display the uploaded complaint photograph when available. */}
                                         {selectedComplaint.image && (
@@ -686,6 +1053,11 @@ function CitizenPortal({ user, onLogout }) {
                         </div>
                     )}
                 </>
+            )}
+
+            {/* CITIZEN NOTIFICATIONS */}
+            {currentPage === 'notifications' && (
+                <NotificationsPage />
             )}
 
 

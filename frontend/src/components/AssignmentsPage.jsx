@@ -545,7 +545,8 @@ function AssignmentsPage() {
                                             </td>
 
                                             <td>
-                                                <span className="badge text-bg-light border">
+                                                {/* Display the assignment status using its matching colour. */}
+                                                <span className={`status-badge status-${assignment.status.toLowerCase()}`}>
                                                     {assignment.status_label || assignment.status}
                                                 </span>
                                             </td>

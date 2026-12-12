@@ -1,20 +1,35 @@
 
-/* Global styles for MtaaSmart AI */
+/* =========================================
+   GLOBAL STYLES - MTAASMART AI
+   ========================================= */
 
+/* Import the Inter font for a clean, modern interface. */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
+/* Define reusable application colours. */
 :root {
   font-family: 'Inter', sans-serif;
-  color: #1f2937;
-  background-color: #f8fafc;
+  color: #1e293b;
+  background-color: #f1f5f9;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  --brand-navy: #14243a;
+  --brand-teal: #0f9d8a;
+  --brand-teal-dark: #0d8175;
+  --page-background: #f1f5f9;
+  --card-background: #ffffff;
+  --border-color: #e2e8f0;
+  --text-primary: #1e293b;
+  --text-muted: #64748b;
 }
 
+/* Apply predictable sizing to every element. */
 * {
   box-sizing: border-box;
 }
 
+/* Establish the application page dimensions. */
 html,
 body,
 #root {
@@ -22,15 +37,56 @@ body,
   margin: 0;
 }
 
+/* Set the shared application background and typography. */
 body {
   min-width: 320px;
-  background-color: #f8fafc;
+  background-color: var(--page-background);
+  color: var(--text-primary);
   font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
+/* Use consistent typography in form controls. */
 button,
 input,
 select,
 textarea {
   font: inherit;
+}
+
+/* Improve heading appearance across dashboards. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--brand-navy);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+/* Use a consistent muted colour for secondary text. */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* Make keyboard focus visible and consistent. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-teal);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions for interactive elements. */
+button,
+a,
+.card,
+.form-control,
+.form-select {
+  transition: all 0.2s ease;
 }

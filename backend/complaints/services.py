@@ -13,6 +13,12 @@ from django.db import transaction
 # Import the complaint models.
 from .models import Complaint, ComplaintStatusHistory
 
+# Import the custom User model to identify administrators.
+from django.contrib.auth import get_user_model
+
+# Get the active custom user model.
+User = get_user_model()
+
 # Import the notification creation service.
 from notifications.services import create_notification
 
@@ -154,6 +160,38 @@ def change_complaint_status(complaint_id, new_status, changed_by, note=''):
                 ),
                 notification_type=notification_type
             )
+
+                        # Identify complaint updates that require administrator attention.
+            administrator_notification_statuses = [
+                Complaint.Status.IN_PROGRESS,
+                Complaint.Status.RESOLVED,
+                Complaint.Status.REJECTED,
+                Complaint.Status.REOPENED,
+            ]
+
+            # Notify administrators when important work-related updates occur.
+            if new_status in administrator_notification_statuses:
+
+                # Retrieve all active administrator accounts.
+                administrators = User.objects.filter(
+                    role=User.Role.ADMIN,
+                    is_active=True
+                )
+
+                # Send the update to every active administrator.
+                for administrator in administrators:
+                    create_notification(
+                        recipient=administrator,
+                        complaint=complaint,
+                        title='Complaint Requires Attention',
+                        message=(
+                            f'Complaint "{complaint.title}" '
+                            f'has been updated to '
+                            f'{complaint.get_status_display()} '
+                            f'by {changed_by.username}.'
+                        ),
+                        notification_type=notification_type
+                    )
             
 
         # Complete active assignments when the complaint is closed
@@ -289,7 +327,7 @@ def submit_complaint(
             # The complaint will retain empty AI recommendation fields.
             pass
 
-                # Prepare default duplicate detection results.
+        # Prepare default duplicate detection results.
         duplicate_result = {
             "is_possible_duplicate": False,
             "matches": [],
@@ -340,7 +378,7 @@ def submit_complaint(
         # Save the complaint to PostgreSQL
         complaint.save()
 
-                # Analyse the uploaded photograph if one was provided.
+        # Analyse the uploaded photograph if one was provided.
         if complaint.image:
             try:
                 # Run image recognition on the saved photograph.
@@ -400,7 +438,27 @@ def submit_complaint(
             notification_type='COMPLAINT_SUBMITTED'
         )
 
+        # Retrieve all active administrator accounts.
+        administrators = User.objects.filter(
+            role=User.Role.ADMIN,
+            is_active=True
+        )
+
+        # Notify every administrator about the newly submitted complaint.
+        for administrator in administrators:
+            create_notification(
+                recipient=administrator,
+                complaint=complaint,
+                title='New Community Complaint',
+                message=(
+                    f'A new complaint titled "{complaint.title}" '
+                    f'has been submitted by {reported_by.username} '
+                    'and is awaiting review.'
+                ),
+                notification_type='COMPLAINT_SUBMITTED'
+            )
+
         # Attach duplicate analysis results for the API response.
         complaint.duplicate_analysis = duplicate_result
-  
+
     return complaint

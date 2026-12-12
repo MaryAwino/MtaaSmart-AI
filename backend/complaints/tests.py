@@ -113,7 +113,55 @@ class SubmitComplaintTests(TestCase):
             notification.message
         )
 
-    
+    def test_submit_complaint_notifies_active_administrators(self):
+        # Create an active administrator.
+        administrator = User.objects.create_user(
+            username='test_admin',
+            password='TestPassword123!',
+            role='ADMIN',
+            is_active=True
+        )
+
+        # Submit a new complaint as the citizen.
+        complaint = submit_complaint(**self.complaint_data)
+
+        # Retrieve the administrator's notification.
+        notification = Notification.objects.get(
+            complaint=complaint,
+            recipient=administrator
+        )
+
+        # Confirm the notification title.
+        self.assertEqual(
+            notification.title,
+            'New Community Complaint'
+        )
+
+        # Confirm the notification type.
+        self.assertEqual(
+            notification.notification_type,
+            'COMPLAINT_SUBMITTED'
+        )
+
+        # Confirm the notification is initially unread.
+        self.assertFalse(notification.is_read)
+
+        # Confirm the notification identifies the complaint.
+        self.assertIn(
+            complaint.title,
+            notification.message
+        )
+
+        # Confirm the citizen still receives their confirmation.
+        self.assertTrue(
+            Notification.objects.filter(
+                complaint=complaint,
+                recipient=self.citizen,
+                title='Complaint Submitted Successfully'
+            ).exists()
+        )
+
+
     def test_submit_complaint_rejects_blank_title(self):
         # Make a copy of the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -153,7 +201,7 @@ class SubmitComplaintTests(TestCase):
             0
         )
 
-    
+
     def test_submit_complaint_rejects_blank_location(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -173,7 +221,7 @@ class SubmitComplaintTests(TestCase):
             0
         )
 
-    
+
     def test_submit_complaint_rejects_oversized_image(self):
         # Create a simulated image file larger than 5 MB.
         oversized_image = SimpleUploadedFile(
@@ -201,7 +249,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     def test_submit_complaint_rejects_incomplete_gps_coordinates(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -222,7 +270,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     def test_submit_complaint_accepts_complete_gps_coordinates(self):
         # Copy the valid complaint information.
         valid_data = self.complaint_data.copy()
@@ -250,7 +298,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     def test_submit_complaint_rejects_invalid_latitude(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -273,7 +321,7 @@ class SubmitComplaintTests(TestCase):
 
 
 
-    
+
     def test_submit_complaint_rejects_invalid_longitude(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -295,7 +343,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     def test_submit_complaint_accepts_missing_gps_coordinates(self):
         # Copy the valid complaint information.
         valid_data = self.complaint_data.copy()
@@ -316,8 +364,8 @@ class SubmitComplaintTests(TestCase):
 
         # Confirm that the location description was preserved.
         self.assertEqual(complaint.location, 'Nairobi')
-    
-    
+
+
     def test_submit_complaint_rejects_title_exceeding_max_length(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -338,7 +386,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     def test_submit_complaint_rejects_whitespace_only_description(self):
         # Copy the valid complaint information.
         invalid_data = self.complaint_data.copy()
@@ -396,7 +444,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             Complaint.objects.count(),
             0
-        )    
+        )
 
 
     def test_submit_complaint_rejects_invalid_category(self):
@@ -416,7 +464,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             Complaint.objects.count(),
             0
-        )    
+        )
 
 
     def test_submit_complaint_starts_with_submitted_status(self):
@@ -427,7 +475,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.status,
             Complaint.Status.SUBMITTED
-        )    
+        )
 
 
     def test_submit_complaint_is_linked_to_reporting_citizen(self):
@@ -438,7 +486,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.reported_by,
             self.citizen
-        )    
+        )
 
 
     def test_submit_complaint_notification_belongs_to_citizen(self):
@@ -454,7 +502,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             notification.recipient,
             self.citizen
-        )    
+        )
 
 
     def test_submit_complaint_creates_correct_notification_type(self):
@@ -470,7 +518,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             notification.notification_type,
             'COMPLAINT_SUBMITTED'
-        )    
+        )
 
 
     def test_submit_complaint_creates_correct_notification_title(self):
@@ -486,7 +534,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             notification.title,
             'Complaint Submitted Successfully'
-        )   
+        )
 
 
     def test_submit_complaint_creates_correct_notification_message(self):
@@ -508,7 +556,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             notification.message,
             expected_message
-        )     
+        )
 
 
     def test_submit_complaint_notification_is_unread(self):
@@ -521,7 +569,7 @@ class SubmitComplaintTests(TestCase):
         )
 
         # Confirm that the notification is initially unread.
-        self.assertFalse(notification.is_read)    
+        self.assertFalse(notification.is_read)
 
 
     def test_submit_complaint_creates_only_one_notification(self):
@@ -537,7 +585,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             notification_count,
             1
-        )    
+        )
 
 
     def test_submit_complaint_status_history_records_correct_user(self):
@@ -553,7 +601,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             history.changed_by,
             self.citizen
-        )    
+        )
 
 
     def test_submit_complaint_creates_correct_initial_history_note(self):
@@ -569,7 +617,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             history.note,
             'Complaint submitted.'
-        )    
+        )
 
 
     def test_submit_complaint_initial_history_has_empty_previous_status(self):
@@ -585,7 +633,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             history.previous_status,
             ''
-        ) 
+        )
 
 
     def test_submit_complaint_initial_history_has_submitted_status(self):
@@ -601,7 +649,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             history.new_status,
             Complaint.Status.SUBMITTED
-        )       
+        )
 
 
     def test_submit_complaint_creates_only_one_complaint(self):
@@ -620,7 +668,7 @@ class SubmitComplaintTests(TestCase):
         # Confirm that the returned complaint has been saved.
         self.assertTrue(
             Complaint.objects.filter(pk=complaint.pk).exists()
-        )    
+        )
 
     def test_submit_complaint_preserves_selected_category(self):
         # Submit a valid complaint.
@@ -630,9 +678,9 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.category,
             Complaint.Category.WATER
-        ) 
+        )
 
-    
+
     @patch('complaints.services.analyse_complaint')
     def test_submit_complaint_saves_ai_recommendations(
         self,
@@ -688,7 +736,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
     @patch('complaints.services.analyse_complaint')
     def test_submit_complaint_succeeds_when_ai_analysis_fails(
         self,
@@ -755,7 +803,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.title,
             'Broken public water tap'
-        )       
+        )
 
 
     def test_submit_complaint_preserves_submitted_description(self):
@@ -766,7 +814,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.description,
             'The public water tap is leaking.'
-        )    
+        )
 
 
     def test_submit_complaint_preserves_submitted_location(self):
@@ -777,7 +825,7 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             complaint.location,
             'Nairobi'
-        )  
+        )
 
 
     def test_submit_complaint_can_be_retrieved_from_database(self):
@@ -798,10 +846,10 @@ class SubmitComplaintTests(TestCase):
         self.assertEqual(
             saved_complaint.description,
             self.complaint_data['description']
-        )      
+        )
 
 
-    
+
     @patch('complaints.services.create_notification')
     def test_submit_complaint_rolls_back_when_notification_fails(
         self,
@@ -829,7 +877,7 @@ class SubmitComplaintTests(TestCase):
         )
 
 
-    
+
 class ChangeComplaintStatusTests(TestCase):
     """
     Tests the complaint status update process,
@@ -876,7 +924,7 @@ class ChangeComplaintStatusTests(TestCase):
         )
 
 
-    
+
     def test_status_change_creates_history_record(self):
         # Change the complaint status as an administrator.
         change_complaint_status(
@@ -916,7 +964,7 @@ class ChangeComplaintStatusTests(TestCase):
             'Administrator started reviewing the complaint.'
         )
 
-    
+
 
 
     def test_status_change_notifies_reporting_citizen(self):
@@ -954,9 +1002,266 @@ class ChangeComplaintStatusTests(TestCase):
 
         # Confirm that the notification is initially unread.
         self.assertFalse(notification.is_read)
-    
 
 
+    def test_status_change_notifies_administrator_when_work_starts(self):
+        # Move the complaint to UNDER_REVIEW first.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.UNDER_REVIEW,
+            changed_by=self.admin,
+            note='Complaint is being reviewed.'
+        )
+
+        # Move the complaint to ASSIGNED.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.ASSIGNED,
+            changed_by=self.admin,
+            note='Complaint assigned to field staff.'
+        )
+
+        # Create a field staff member.
+        field_staff = User.objects.create_user(
+            username='notification_test_staff',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        # Create the responsible department.
+        department = Department.objects.create(
+            department_type=Department.DepartmentType.LIGHTING,
+            name='Notification Test Lighting'
+        )
+
+        # Create an active assignment.
+        Assignment.objects.create(
+            complaint=self.complaint,
+            department=department,
+            assigned_to=field_staff,
+            assigned_by=self.admin
+        )
+
+        # Field staff starts working on the complaint.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.IN_PROGRESS,
+            changed_by=field_staff,
+            note='Repair work has started.'
+        )
+
+        # Retrieve the administrator's notification.
+        notification = Notification.objects.get(
+            complaint=self.complaint,
+            recipient=self.admin,
+            notification_type='WORK_STARTED'
+        )
+
+        # Confirm the notification title.
+        self.assertEqual(
+            notification.title,
+            'Complaint Requires Attention'
+        )
+
+        # Confirm the notification mentions the new status.
+        self.assertIn(
+            'In Progress',
+            notification.message
+        )
+
+        # Confirm the notification is initially unread.
+        self.assertFalse(notification.is_read)
+
+    def test_status_change_notifies_administrator_when_work_is_resolved(self):
+        # Move the complaint to UNDER_REVIEW.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.UNDER_REVIEW,
+            changed_by=self.admin,
+            note='Complaint is being reviewed.'
+        )
+
+        # Move the complaint to ASSIGNED.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.ASSIGNED,
+            changed_by=self.admin,
+            note='Complaint assigned to field staff.'
+        )
+
+        # Create a field staff member.
+        field_staff = User.objects.create_user(
+            username='resolved_notification_staff',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        # Create the responsible department.
+        department = Department.objects.create(
+            department_type=Department.DepartmentType.LIGHTING,
+            name='Resolved Notification Lighting'
+        )
+
+        # Create an active assignment.
+        Assignment.objects.create(
+            complaint=self.complaint,
+            department=department,
+            assigned_to=field_staff,
+            assigned_by=self.admin
+        )
+
+        # Field staff starts working.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.IN_PROGRESS,
+            changed_by=field_staff,
+            note='Repair work has started.'
+        )
+
+        # Field staff marks the complaint as resolved.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.RESOLVED,
+            changed_by=field_staff,
+            note='The streetlight has been repaired.'
+        )
+
+        # Retrieve the administrator's resolution notification.
+        notification = Notification.objects.get(
+            complaint=self.complaint,
+            recipient=self.admin,
+            notification_type='COMPLAINT_RESOLVED'
+        )
+
+        # Confirm the notification title.
+        self.assertEqual(
+            notification.title,
+            'Complaint Requires Attention'
+        )
+
+        # Confirm the notification mentions the resolved status.
+        self.assertIn(
+            'Resolved',
+            notification.message
+        )
+
+        # Confirm the notification is initially unread.
+        self.assertFalse(notification.is_read)
+
+    def test_status_change_notifies_administrator_when_complaint_is_reopened(self):
+        # Move the complaint to UNDER_REVIEW.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.UNDER_REVIEW,
+            changed_by=self.admin,
+            note='Complaint is being reviewed.'
+        )
+
+        # Move the complaint to ASSIGNED.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.ASSIGNED,
+            changed_by=self.admin,
+            note='Complaint assigned to field staff.'
+        )
+
+        # Create a field staff member.
+        field_staff = User.objects.create_user(
+            username='reopened_notification_staff',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        # Create the responsible department.
+        department = Department.objects.create(
+            department_type=Department.DepartmentType.LIGHTING,
+            name='Reopened Notification Lighting'
+        )
+
+        # Create an active assignment.
+        Assignment.objects.create(
+            complaint=self.complaint,
+            department=department,
+            assigned_to=field_staff,
+            assigned_by=self.admin
+        )
+
+        # Start work on the complaint.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.IN_PROGRESS,
+            changed_by=field_staff,
+            note='Repair work has started.'
+        )
+
+        # Mark the complaint as resolved.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.RESOLVED,
+            changed_by=field_staff,
+            note='The streetlight has been repaired.'
+        )
+
+        # Reopen the complaint as an administrator.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.REOPENED,
+            changed_by=self.admin,
+            note='The reported issue requires further attention.'
+        )
+
+        # Retrieve the administrator's reopening notification.
+        notification = Notification.objects.get(
+            complaint=self.complaint,
+            recipient=self.admin,
+            notification_type='COMPLAINT_REOPENED'
+        )
+
+        # Confirm the notification title.
+        self.assertEqual(
+            notification.title,
+            'Complaint Requires Attention'
+        )
+
+        # Confirm the notification mentions the reopened status.
+        self.assertIn(
+            'Reopened',
+            notification.message
+        )
+
+        # Confirm the notification is initially unread.
+        self.assertFalse(notification.is_read)
+
+    def test_status_change_notifies_administrator_when_complaint_is_rejected(self):
+        # Reject the submitted complaint as an administrator.
+        change_complaint_status(
+            complaint_id=self.complaint.id,
+            new_status=Complaint.Status.REJECTED,
+            changed_by=self.admin,
+            note='This complaint does not meet the reporting requirements.'
+        )
+
+        # Retrieve the administrator's rejection notification.
+        notification = Notification.objects.get(
+            complaint=self.complaint,
+            recipient=self.admin,
+            notification_type='COMPLAINT_REJECTED'
+        )
+
+        # Confirm the notification title.
+        self.assertEqual(
+            notification.title,
+            'Complaint Requires Attention'
+        )
+
+        # Confirm the notification mentions the rejected status.
+        self.assertIn(
+            'Rejected',
+            notification.message
+        )
+
+        # Confirm the notification is initially unread.
+        self.assertFalse(notification.is_read)
 
     def test_citizen_cannot_change_complaint_status(self):
         # Attempt to change the complaint status as the citizen.
@@ -987,7 +1292,7 @@ class ChangeComplaintStatusTests(TestCase):
 
 
 
-    
+
     def test_admin_cannot_make_invalid_status_transition(self):
         # Attempt an invalid transition from SUBMITTED to CLOSED.
         with self.assertRaises(PermissionError):
@@ -1092,7 +1397,7 @@ class ChangeComplaintStatusTests(TestCase):
         self.assertEqual(
             self.complaint.status,
             Complaint.Status.ASSIGNED
-        )  
+        )
 
 
     def test_assigned_field_staff_can_start_work(self):
@@ -1134,7 +1439,7 @@ class ChangeComplaintStatusTests(TestCase):
         self.assertEqual(
             self.complaint.status,
             Complaint.Status.IN_PROGRESS
-        )      
+        )
 
 
 
@@ -1357,7 +1662,7 @@ class ChangeComplaintStatusTests(TestCase):
         )
 
         # Confirm the notification is unread.
-        self.assertFalse(notification.is_read)    
+        self.assertFalse(notification.is_read)
 
         # Confirm that the notification mentions the closed status.
         self.assertIn(
@@ -1419,4 +1724,4 @@ class ChangeComplaintStatusTests(TestCase):
         self.assertEqual(
             self.complaint.status,
             Complaint.Status.REOPENED
-        )    
+        )

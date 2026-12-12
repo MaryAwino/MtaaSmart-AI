@@ -1,9 +1,16 @@
 
 import { useState, useEffect } from 'react'
 import api from '../api/axios'
+import NotificationsPage from './NotificationsPage'
 
 // Separate workspace for authenticated field staff.
 function FieldStaffPortal({ user, onLogout }) {
+
+    // Track the page currently displayed in the field staff portal.
+    const [currentPage, setCurrentPage] = useState('dashboard')
+
+    // Remember which page the staff member opened the task from.
+    const [previousPage, setPreviousPage] = useState('dashboard')
 
     // Store the assignments belonging to the logged-in staff member.
     const [assignments, setAssignments] = useState([])
@@ -24,6 +31,9 @@ function FieldStaffPortal({ user, onLogout }) {
     // Store the complaint selected by the field staff member.
     const [selectedComplaint, setSelectedComplaint] = useState(null)
 
+    // Store the assignment linked to the selected complaint.
+    const [selectedAssignment, setSelectedAssignment] = useState(null)
+
     // Track the loading state while complaint details are retrieved.
     const [loadingDetails, setLoadingDetails] = useState(false)
 
@@ -35,6 +45,15 @@ function FieldStaffPortal({ user, onLogout }) {
     // Retrieve the full complaint details for a selected assignment.
     const handleViewComplaint = async (assignment) => {
 
+        // Remember the current page before opening complaint details.
+        setPreviousPage(currentPage)
+
+        // Remember the assignment whose complaint details are being opened.
+        setSelectedAssignment(assignment)
+
+        // Open the dedicated complaint details page.
+        setCurrentPage('details')
+
         // Clear any previous complaint details or errors.
         setSelectedComplaint(null)
         setDetailsError('')
@@ -45,6 +64,9 @@ function FieldStaffPortal({ user, onLogout }) {
         try {
 
             // Request the complaint linked to this assignment.
+
+            console.log('Selected assignment:', assignment)
+            console.log('Complaint ID:', assignment.complaint)
             const response = await api.get(
                 `/complaints/${assignment.complaint}/`
             )
@@ -214,183 +236,237 @@ function FieldStaffPortal({ user, onLogout }) {
 
             </div>
 
+            {/* Navigation buttons for the field staff portal. */}
+            <nav className="d-flex flex-wrap gap-2 mb-4">
 
-            {/* Assignment statistics */}
-            <section className="row g-3 mb-4">
+                {/* Open the field staff dashboard. */}
+                <button
+                    className={`btn ${currentPage === 'dashboard' ? 'btn-primary' : 'btn-outline-primary'}`}
+                    onClick={() => setCurrentPage('dashboard')}
+                >
+                    Dashboard
+                </button>
 
-                {/* Total assignments */}
-                <div className="col-12 col-md-6 col-xl-3">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-body">
-                            <p className="text-secondary small mb-1">
-                                Total Assignments
-                            </p>
-                            <h3 className="fw-bold mb-0">
-                                {loading ? '...' : totalAssignments}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
+                {/* Open the staff member's assigned tasks. */}
+                <button
+                    className={`btn ${currentPage === 'assignments' ? 'btn-primary' : 'btn-outline-primary'}`}
+                    onClick={() => setCurrentPage('assignments')}
+                >
+                    My Assignments
+                </button>
 
-                {/* Active assignments */}
-                <div className="col-12 col-md-6 col-xl-3">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-body">
-                            <p className="text-secondary small mb-1">
-                                Active Assignments
-                            </p>
-                            <h3 className="fw-bold mb-0">
-                                {loading ? '...' : activeAssignments}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
+                {/* Open notifications belonging to the logged-in staff member. */}
+                <button
+                    className={`btn ${currentPage === 'notifications' ? 'btn-primary' : 'btn-outline-primary'}`}
+                    onClick={() => setCurrentPage('notifications')}
+                >
+                    Notifications
+                </button>
 
-                {/* Completed assignments */}
-                <div className="col-12 col-md-6 col-xl-3">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-body">
-                            <p className="text-secondary small mb-1">
-                                Completed Assignments
-                            </p>
-                            <h3 className="fw-bold mb-0">
-                                {loading ? '...' : completedAssignments}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
+            </nav>
 
-                {/* Cancelled assignments */}
-                <div className="col-12 col-md-6 col-xl-3">
-                    <div className="card border-0 shadow-sm h-100">
-                        <div className="card-body">
-                            <p className="text-secondary small mb-1">
-                                Cancelled Assignments
-                            </p>
-                            <h3 className="fw-bold mb-0">
-                                {loading ? '...' : cancelledAssignments}
-                            </h3>
-                        </div>
-                    </div>
-                </div>
 
-            </section>
+            {/* Display dashboard content only when Dashboard is selected. */}
+            {currentPage === 'dashboard' && (
+                <>
+                    {/* Assignment statistics */}
+                    <section className="row g-3 mb-4">
 
-            {/* List of assignments belonging to the logged-in field staff member */}
-            <section className="mb-4">
-
-                <h4 className="fw-bold mb-3">My Assigned Tasks</h4>
-
-                {/* Display a loading message while assignments are retrieved */}
-                {loading && (
-                    <p className="text-secondary">
-                        Loading your assignments...
-                    </p>
-                )}
-
-                {/* Display an error if assignments could not be retrieved */}
-                {!loading && error && (
-                    <div className="alert alert-danger">
-                        {error}
-                    </div>
-                )}
-
-                {/* Display a message when the staff member has no assignments */}
-                {!loading && !error && assignments.length === 0 && (
-                    <div className="alert alert-info">
-                        You do not have any assignments yet.
-                    </div>
-                )}
-
-                {/* Display each assignment as an individual card */}
-                <div className="row g-3">
-
-                    {assignments.map((assignment) => (
-
-                        <div className="col-12 col-lg-6" key={assignment.id}>
-
+                        {/* Total assignments */}
+                        <div className="col-12 col-md-6 col-xl-3">
                             <div className="card border-0 shadow-sm h-100">
-
                                 <div className="card-body">
+                                    <p className="text-secondary small mb-1">
+                                        Total Assignments
+                                    </p>
+                                    <h3 className="fw-bold mb-0">
+                                        {loading ? '...' : totalAssignments}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
 
-                                    <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        {/* Active assignments */}
+                        <div className="col-12 col-md-6 col-xl-3">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body">
+                                    <p className="text-secondary small mb-1">
+                                        Active Assignments
+                                    </p>
+                                    <h3 className="fw-bold mb-0">
+                                        {loading ? '...' : activeAssignments}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
 
-                                        <h5 className="fw-bold mb-0">
-                                            {assignment.complaint_title}
-                                        </h5>
+                        {/* Completed assignments */}
+                        <div className="col-12 col-md-6 col-xl-3">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body">
+                                    <p className="text-secondary small mb-1">
+                                        Completed Assignments
+                                    </p>
+                                    <h3 className="fw-bold mb-0">
+                                        {loading ? '...' : completedAssignments}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
 
-                                        <span className="badge bg-primary">
-                                            {assignment.status_label || assignment.status}
-                                        </span>
+                        {/* Cancelled assignments */}
+                        <div className="col-12 col-md-6 col-xl-3">
+                            <div className="card border-0 shadow-sm h-100">
+                                <div className="card-body">
+                                    <p className="text-secondary small mb-1">
+                                        Cancelled Assignments
+                                    </p>
+                                    <h3 className="fw-bold mb-0">
+                                        {loading ? '...' : cancelledAssignments}
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                    </section>
+
+
+                    {/* Display active work on the dashboard instead of every assignment. */}
+                    <section className="mb-4">
+
+                        <div className="d-flex justify-content-between align-items-center mb-3">
+
+                            <div>
+                                <h4 className="fw-bold mb-1">My Active Work</h4>
+                                <p className="text-secondary mb-0">
+                                    Tasks currently assigned to you.
+                                </p>
+                            </div>
+
+                            <button
+                                className="btn btn-outline-primary btn-sm"
+                                onClick={() => setCurrentPage('assignments')}
+                            >
+                                View All Assignments
+                            </button>
+
+                        </div>
+
+                        {/* Display a loading message while assignments are retrieved. */}
+                        {loading && (
+                            <p className="text-secondary">
+                                Loading your active tasks...
+                            </p>
+                        )}
+
+                        {/* Display an error if assignments could not be retrieved. */}
+                        {!loading && error && (
+                            <div className="alert alert-danger">
+                                {error}
+                            </div>
+                        )}
+
+                        {/* Display a message when there are no active assignments. */}
+                        {!loading && !error && activeAssignments === 0 && (
+                            <div className="alert alert-info">
+                                You currently have no active assignments.
+                                Your completed and cancelled assignments remain available
+                                under My Assignments.
+                            </div>
+                        )}
+
+                        {/* Display only assignments that are still active. */}
+                        <div className="row g-3">
+
+                            {assignments
+                                .filter((assignment) => assignment.status === 'ACTIVE')
+                                .map((assignment) => (
+
+                                    <div className="col-12 col-lg-6" key={assignment.id}>
+
+                                        <div className="card border-0 shadow-sm h-100">
+
+                                            <div className="card-body">
+
+                                                <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+
+                                                    <h5 className="fw-bold mb-0">
+                                                        {assignment.complaint_title}
+                                                    </h5>
+
+                                                    <span className="badge bg-success">
+                                                        Active
+                                                    </span>
+
+                                                </div>
+
+                                                <p className="mb-2">
+                                                    <strong>Assignment ID:</strong> #{assignment.id}
+                                                </p>
+
+                                                <p className="mb-2">
+                                                    <strong>Department:</strong>{' '}
+                                                    {assignment.department_name}
+                                                </p>
+
+                                                <p className="mb-2">
+                                                    <strong>Due date:</strong>{' '}
+                                                    {assignment.due_date || 'Not specified'}
+                                                </p>
+
+                                                <p className="mb-3">
+                                                    <strong>Instructions:</strong>{' '}
+                                                    {assignment.notes || 'No additional instructions.'}
+                                                </p>
+
+                                                <button
+                                                    className="btn btn-primary"
+                                                    onClick={() => handleViewComplaint(assignment)}
+                                                >
+                                                    View Task Details
+                                                </button>
+
+                                            </div>
+
+                                        </div>
 
                                     </div>
 
-                                    <p className="mb-2">
-                                        <strong>Assignment ID:</strong> #{assignment.id}
-                                    </p>
-
-                                    <p className="mb-2">
-                                        <strong>Department:</strong>{' '}
-                                        {assignment.department_name}
-                                    </p>
-
-                                    <p className="mb-2">
-                                        <strong>Assigned by:</strong>{' '}
-                                        {assignment.assigned_by_username}
-                                    </p>
-
-                                    <p className="mb-2">
-                                        <strong>Due date:</strong>{' '}
-                                        {assignment.due_date || 'Not specified'}
-                                    </p>
-
-                                    <p className="mb-3">
-                                        <strong>Instructions:</strong>{' '}
-                                        {assignment.notes || 'No additional instructions.'}
-                                    </p>
-
-                                    <button
-                                        className="btn btn-outline-primary"
-                                        onClick={() => handleViewComplaint(assignment)}
-                                    >
-                                        View Complaint
-                                    </button>
-
-                                </div>
-
-                            </div>
+                                ))}
 
                         </div>
 
-                    ))}
+                    </section>
 
-                </div>
 
-            </section>
 
-            {/* Display feedback while retrieving complaint details */}
-            {loadingDetails && (
+
+                </>
+            )}
+
+            {/* Display feedback while the dedicated details page loads. */}
+            {currentPage === 'details' && loadingDetails && (
                 <div className="alert alert-info">
                     Loading complaint details...
                 </div>
             )}
 
-            {/* Display an error if complaint details cannot be retrieved */}
-            {detailsError && (
+            {/* Display errors encountered while retrieving complaint details. */}
+            {currentPage === 'details' && detailsError && (
                 <div className="alert alert-danger">
                     {detailsError}
                 </div>
             )}
 
-            {/* Display confirmation after a successful status update */}
-            {successMessage && (
+            {/* Display confirmation after a successful status update. */}
+            {currentPage === 'details' && successMessage && (
                 <div className="alert alert-success">
                     {successMessage}
                 </div>
             )}
 
-            {/* Display the selected complaint's full information */}
-            {selectedComplaint && (
+            {/* Display complaint details only on the dedicated details page. */}
+            {currentPage === 'details' && selectedComplaint && (
 
                 <section className="card border-0 shadow-sm mt-4">
 
@@ -424,10 +500,36 @@ function FieldStaffPortal({ user, onLogout }) {
                             {selectedComplaint.status_label || selectedComplaint.status}
                         </p>
 
+                        {/* Display the written location provided by the citizen. */}
                         <p>
                             <strong>Location:</strong>{' '}
                             {selectedComplaint.location || 'Not provided'}
                         </p>
+
+                        {/* Display GPS coordinates when available. */}
+                        {selectedComplaint.latitude && selectedComplaint.longitude && (
+                            <div className="mb-3">
+                                <p>
+                                    <strong>GPS Latitude:</strong>{' '}
+                                    {selectedComplaint.latitude}
+                                </p>
+
+                                <p>
+                                    <strong>GPS Longitude:</strong>{' '}
+                                    {selectedComplaint.longitude}
+                                </p>
+
+                                {/* Allow field staff to open the reported location in Google Maps. */}
+                                <a
+                                    href={`https://www.google.com/maps?q=${selectedComplaint.latitude},${selectedComplaint.longitude}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="btn btn-outline-primary btn-sm"
+                                >
+                                    View Location on Google Maps
+                                </a>
+                            </div>
+                        )}
 
                         {/* Display the photograph submitted by the citizen */}
                         {selectedComplaint.image && (
@@ -462,12 +564,58 @@ function FieldStaffPortal({ user, onLogout }) {
                             {selectedComplaint.department_name || 'Not assigned'}
                         </p>
 
-                        {/* Allow field staff to record notes about their work */}
-                        <hr />
+                        {/* Only allow progress updates for active assignments. */}
+                        {selectedAssignment?.status === 'ACTIVE' && (
+                            <>
+                                <hr />
 
-                        <h5 className="fw-bold mb-3">
-                            Work Progress Update
-                        </h5>
+                                <h5 className="fw-bold mb-3">
+                                    Work Progress Update
+                                </h5>
+
+                                <div className="mb-3">
+
+                                    <label className="form-label">
+                                        Progress Note
+                                    </label>
+
+                                    <textarea
+                                        className="form-control"
+                                        rows="3"
+                                        value={statusNote}
+                                        onChange={(event) => setStatusNote(event.target.value)}
+                                        placeholder="Describe the work performed or the issue encountered..."
+                                    />
+
+                                    <small className="text-secondary">
+                                        Your note will be saved in the complaint status history.
+                                    </small>
+
+                                </div>
+
+                                {/* Allow staff to start work when the complaint is assigned. */}
+                                {selectedComplaint.status === 'ASSIGNED' && (
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => handleStatusUpdate('IN_PROGRESS')}
+                                        disabled={updatingAssignment !== null}
+                                    >
+                                        {updatingAssignment !== null ? 'Starting Work...' : 'Start Work'}
+                                    </button>
+                                )}
+
+                                {/* Allow staff to mark work as resolved when it is in progress. */}
+                                {selectedComplaint.status === 'IN_PROGRESS' && (
+                                    <button
+                                        className="btn btn-success"
+                                        onClick={() => handleStatusUpdate('RESOLVED')}
+                                        disabled={updatingAssignment !== null}
+                                    >
+                                        {updatingAssignment !== null ? 'Updating...' : 'Mark Resolved'}
+                                    </button>
+                                )}
+                            </>
+                        )}
 
                         <div className="mb-3">
 
@@ -619,7 +767,13 @@ function FieldStaffPortal({ user, onLogout }) {
                                 // Clear the selected complaint.
                                 setSelectedComplaint(null)
 
-                                // Clear any previous errors or success messages.
+                                // Clear the selected assignment.
+                                setSelectedAssignment(null)
+
+                                // Return to the page from which the complaint was opened.
+                                setCurrentPage(previousPage)
+
+                                // Clear previous messages and notes.
                                 setDetailsError('')
                                 setSuccessMessage('')
                                 setStatusNote('')
@@ -636,6 +790,75 @@ function FieldStaffPortal({ user, onLogout }) {
 
             )}
 
+            {/* Display the assignment list when My Assignments is selected. */}
+            {currentPage === 'assignments' && (
+                <section className="mb-4">
+
+                    <h4 className="fw-bold mb-3">
+                        My Assigned Tasks
+                    </h4>
+
+                    {loading && (
+                        <p className="text-secondary">
+                            Loading your assignments...
+                        </p>
+                    )}
+
+                    {!loading && error && (
+                        <div className="alert alert-danger">
+                            {error}
+                        </div>
+                    )}
+
+                    {!loading && !error && assignments.length === 0 && (
+                        <div className="alert alert-info">
+                            You do not have any assignments yet.
+                        </div>
+                    )}
+
+                    <div className="row g-3">
+                        {assignments.map((assignment) => (
+                            <div className="col-12 col-lg-6" key={assignment.id}>
+                                <div className="card border-0 shadow-sm h-100">
+                                    <div className="card-body">
+
+                                        <h5 className="fw-bold">
+                                            {assignment.complaint_title}
+                                        </h5>
+
+                                        <p>
+                                            <strong>Assignment ID:</strong> #{assignment.id}
+                                        </p>
+
+                                        <p>
+                                            <strong>Department:</strong> {assignment.department_name}
+                                        </p>
+
+                                        <p>
+                                            <strong>Due date:</strong> {assignment.due_date || 'Not specified'}
+                                        </p>
+
+                                        <button
+                                            className="btn btn-outline-primary"
+                                            onClick={() => handleViewComplaint(assignment)}
+                                        >
+                                            View Complaint
+                                        </button>
+
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                </section>
+            )}
+
+
+            {/* Display notifications for the logged-in field staff member. */}
+            {currentPage === 'notifications' && (
+                <NotificationsPage />
+            )}
 
         </main>
     )

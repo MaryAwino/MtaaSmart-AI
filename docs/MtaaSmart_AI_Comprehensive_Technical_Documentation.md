@@ -3232,132 +3232,139 @@ The written test results are documented in Section 13. A complete screenshot col
 
 Screenshots can therefore be captured and organised as a separate documentation improvement after the main technical documentation has been completed.
 
-
 ## 16. Overall Project Status and Remaining Work
 
 ### 16.1 Current Project Status
 
-MtaaSmart AI has progressed through the development of its core backend architecture and several important complaint management features.
+MtaaSmart AI has progressed from its initial backend implementation into an integrated web application with citizen, administrator and field staff interfaces.
 
-The backend supports user roles, department management, complaint lifecycle management, assignment workflows, and notifications.
+The application supports the reporting and management of community complaints, department management, staff assignments, complaint status tracking, notifications, AI-assisted analysis and administrative reporting.
 
-The implementation has been tested using Django's system checks, database queries, Django shell operations, and Django REST Framework's API testing tools.
+The backend is built using Django and Django REST Framework, while the frontend uses React and JavaScript. PostgreSQL provides relational database storage, with Docker used during local database development.
 
-The project is still under development. Completing the backend functionality does not automatically mean that the entire AI-powered platform is finished.
+The project has been pushed to GitHub and submitted through the eMobilis Projects platform. Further development and improvements will continue beyond the initial submission.
 
-### 16.2 Implemented Backend Features
+### 16.2 Implemented Application Features
 
 The following components have been implemented:
 
 | Component | Implementation status |
 |---|---|
-| Django backend setup | Implemented |
-| PostgreSQL database integration | Implemented and connection verified |
-| Docker database container | Configured and tested |
+| Django backend and REST APIs | Implemented |
+| React frontend | Implemented |
+| PostgreSQL database integration | Implemented |
+| Docker database configuration | Configured |
 | Custom user model | Implemented |
-| User roles | CITIZEN, ADMIN and FIELD_STAFF |
-| Role-based access control | Implemented in tested operations |
+| User roles: CITIZEN, ADMIN and FIELD_STAFF | Implemented |
+| Role-based access control | Implemented |
 | Department management | Implemented |
-| Complaint categorisation | Implemented |
-| Complaint submission | Implemented |
-| Complaint status lifecycle | Implemented |
-| Complaint status history | Integrated into status changes |
+| Complaint submission and categorisation | Implemented |
+| Complaint status lifecycle and history | Implemented |
 | Assignment management | Implemented |
-| Department validation during assignment | Implemented |
-| Field staff assignment ownership checks | Implemented |
-| Notification model and service | Implemented |
-| Notification API endpoints | Implemented |
-| Notification ownership protection | Implemented and tested |
-| Database migrations | Applied and verified |
+| Field staff task management | Implemented |
+| Notification system | Implemented |
+| Citizen complaint tracking | Implemented |
+| Complaint image upload interface | Implemented |
+| AI text classification | Implemented |
+| AI image recognition | Implemented |
+| Duplicate complaint detection | Implemented |
+| Department recommendations | Implemented |
+| Administrative reports and analytics | Implemented |
+| CSV report export | Implemented |
+| JWT authentication | Implemented |
+| Automated backend tests | Implemented and executed |
 
 ### 16.3 Verified Testing Results
 
-The following results were observed during development:
+Testing was carried out during development to verify important application behaviours.
 
-1. PostgreSQL database connectivity was successfully verified.
+The following results were achieved:
+
+1. PostgreSQL database connectivity was verified.
 2. Django system checks completed without errors.
-3. Complaint submission generated a citizen notification.
-4. Complaint review, rejection, reopening, assignment, work commencement, resolution and closure generated the expected notification events during the tested lifecycle.
-5. Assignment creation generated a notification for the assigned field staff member.
-6. Complaint closure changed the related assignment status to `COMPLETED`.
-7. Citizens could retrieve their own notifications.
-8. The unread notification count endpoint returned the expected count.
-9. Marking a notification as read updated its database record.
-10. Attempting to access another user's notification returned HTTP 404, demonstrating notification ownership protection.
+3. The backend test suite completed successfully with **102 tests passing**.
+4. Assignment-specific tests completed successfully after workflow corrections.
+5. Complaint submission, status transitions and assignment workflows were tested.
+6. Role-based access and notification ownership protections were tested.
+7. Frontend production builds completed successfully.
+8. Citizen, administrator and field staff interfaces were integrated with backend functionality.
+9. AI-assisted complaint analysis and duplicate detection were exercised during development.
 
-These results demonstrate that important backend workflows are functioning. They do not establish that every possible application scenario has been tested.
+These results provide evidence that important application components are functioning. Additional end-to-end testing, production testing and performance evaluation remain necessary.
 
-### 16.4 Planned AI Features
+### 16.4 Implemented AI Capabilities
 
-AI is a major part of the project's intended functionality. However, the following features remain planned unless separately implemented and verified:
+Artificial intelligence is integrated into MtaaSmart AI to assist with complaint analysis and management.
 
-**1. Image Recognition**
+The implemented capabilities include:
 
-Analyse uploaded complaint photographs to identify visible community problems, such as damaged roads, overflowing waste or blocked drainage.
+**1. AI Complaint Classification**
 
-**2. AI Complaint Classification**
+Analyses complaint descriptions and suggests relevant complaint categories.
 
-Analyse complaint descriptions and suggest appropriate categories or departments.
+**2. Image Recognition**
 
-**3. AI Chatbot**
+Uses a computer vision model to analyse uploaded complaint images and suggest relevant categories.
 
-Provide a conversational interface to help citizens understand how to report problems and follow up on complaints.
+**3. Duplicate Complaint Detection**
 
-**4. Duplicate Complaint Detection**
+Uses text similarity and geographical proximity to identify potentially related complaints.
 
-Identify potentially similar complaints submitted for the same or nearby locations.
+**4. Department Recommendations**
 
-**5. AI-Powered Reports**
+Supports administrators by suggesting appropriate departments for reported problems.
 
-Analyse complaint records and generate useful summaries and insights for administrators.
+AI outputs are intended to support decision-making. Administrators remain responsible for reviewing complaints and making management decisions.
 
-**6. Predictive Hotspot Analysis**
+The following advanced AI capabilities remain future development:
 
-Use historical complaint data to identify areas where certain community problems occur frequently and may require attention.
-
-These features will require additional implementation, integration, testing and evaluation.
+- Conversational AI chatbot for citizen assistance.
+- Predictive analytics for identifying recurring community problems.
+- Expanded model evaluation using additional real-world complaint data.
 
 ### 16.5 Remaining Development Work
 
-The following areas require further work or verification:
+Although the main application features have been implemented, several areas require further improvement or verification.
 
 | Area | Remaining work |
 |---|---|
-| Frontend | Complete and verify the citizen, administrator and field staff interfaces |
-| Frontend-backend integration | Connect frontend functionality to the backend APIs |
-| AI integration | Implement and test the planned AI features |
-| Automated testing | Expand tests to cover models, services, permissions, APIs and edge cases |
-| File uploads | Implement and verify image upload handling, validation and storage |
-| Security | Review configuration, permissions, input validation and production secrets |
-| User experience | Improve feedback, error handling and navigation |
-| Deployment | Prepare and deploy the application in an appropriate hosting environment |
-| Documentation evidence | Capture and organise relevant screenshots |
-| Final verification | Perform end-to-end testing across the complete application |
+| AI development | Improve model evaluation and expand training and test data |
+| Chatbot | Develop a conversational citizen support assistant |
+| Predictive analytics | Explore historical complaint patterns and hotspots |
+| Security | Conduct further security reviews and strengthen production configuration |
+| Deployment | Deploy the application to a suitable production environment |
+| Performance | Improve frontend loading and application scalability |
+| End-to-end testing | Expand testing across complete user workflows |
+| Documentation evidence | Organise genuine application screenshots and supporting evidence |
+| User experience | Continue improving navigation, feedback and accessibility |
+| Monitoring | Introduce production logging, monitoring and backup procedures |
 
 ### 16.6 Current Development Assessment
 
-The strongest completed part of the project is the backend foundation, particularly the complaint lifecycle, assignment workflow, role-based access control and notification system.
+MtaaSmart AI has developed into a functional AI-assisted community complaint reporting and management application.
 
-The project has moved beyond basic Django setup into implementing business rules and testing interactions between different components.
+Its major components include the Django REST API, PostgreSQL database, React frontend, role-based user interfaces, complaint and assignment workflows, notification functionality, AI-assisted analysis and administrative reporting.
 
-However, the complete MtaaSmart AI solution still requires frontend completion or verification, AI feature development, broader automated testing, security review and deployment work.
+The successful execution of 102 backend tests provides important verification of the implemented backend functionality.
+
+The project has also been pushed to GitHub and submitted through the eMobilis Projects platform.
+
+However, local development and successful tests do not automatically establish production readiness. Security hardening, deployment, monitoring, broader end-to-end testing and continued AI evaluation remain important areas of work.
 
 ### 16.7 Next Development Priorities
 
-The recommended development sequence is:
+The next development priorities are:
 
-1. Review the existing backend and identify any unfinished functionality.
-2. Complete and test the remaining backend requirements.
-3. Develop the frontend interfaces.
-4. Integrate the frontend with the backend APIs.
-5. Implement the planned AI features incrementally.
-6. Expand automated and end-to-end testing.
-7. Review security and application configuration.
-8. Deploy the application and perform final verification.
-9. Prepare the final project demonstration and supporting evidence.
+1. Review and improve the existing application based on testing and practical use.
+2. Organise genuine screenshots and supporting technical evidence.
+3. Improve technical documentation and the GitHub repository presentation.
+4. Conduct further security and end-to-end testing.
+5. Evaluate AI classification and image recognition performance.
+6. Improve application performance and user experience.
+7. Explore chatbot and predictive analytics capabilities.
+8. Prepare production deployment, monitoring and backup procedures.
 
-This staged approach helps ensure that the core complaint management system remains reliable before advanced AI functionality is introduced.
-
+These priorities will guide the continued development of MtaaSmart AI beyond its initial project submission.
 
 ## 17. Conclusion and Future Development
 
@@ -3401,28 +3408,44 @@ The project also reinforced the importance of understanding why particular techn
 
 ### 17.3 Future Development
 
-The next stage of MtaaSmart AI will focus on completing the frontend and integrating the planned AI capabilities.
+MtaaSmart AI has progressed beyond its initial backend implementation. The project now includes integrated citizen, administrator and field staff interfaces, together with AI-assisted complaint analysis and reporting capabilities.
 
-Future improvements include:
+The implemented AI features include:
 
-1. **AI-powered complaint analysis:** Automatically analyse complaint descriptions and recommend suitable categories.
-2. **Image recognition:** Extract useful information from photographs submitted with complaints.
-3. **Intelligent chatbot:** Help citizens navigate the reporting and complaint-follow-up process.
-4. **Duplicate detection:** Identify complaints that may refer to the same underlying problem.
-5. **Predictive analytics:** Analyse historical reports to identify recurring community problems and potential hotspots.
-6. **Reporting dashboard:** Provide administrators with visual summaries of complaint volumes, categories, departments and resolution progress.
-7. **Deployment and scalability:** Prepare the application for a secure production environment and future growth.
+1. **AI complaint classification:** Analyses complaint descriptions and suggests relevant complaint categories.
+2. **Image recognition:** Uses a vision model to analyse uploaded complaint images and suggest relevant categories.
+3. **Duplicate complaint detection:** Identifies potentially similar complaints using text similarity and geographical proximity.
+4. **Department recommendations:** Supports the process of directing complaints to appropriate departments.
+5. **AI-assisted reporting:** Works alongside the reporting dashboard to support the analysis of complaint information.
 
-These improvements will be developed and tested progressively.
+The application also provides complaint submission and tracking, assignment management, field staff task updates, notifications, complaint history and administrative reports.
+
+Further development will focus on:
+
+1. **AI chatbot:** Introduce a conversational assistant to help citizens report problems and understand complaint progress.
+2. **Predictive analytics:** Analyse historical complaint data to identify recurring community problems and potential hotspots.
+3. **AI model evaluation:** Improve model performance and evaluate classification and image recognition results using additional real-world data.
+4. **Production deployment:** Configure secure hosting, production database management and reliable application deployment.
+5. **Security improvements:** Conduct further security reviews, strengthen configuration and validate access controls.
+6. **Performance and scalability:** Improve application performance and prepare the platform to support more users and complaint records.
+7. **End-to-end testing:** Expand testing across the citizen, administrator and field staff workflows.
+
+These improvements will be implemented progressively as the project continues to develop.
 
 ### 17.4 Final Reflection
 
-MtaaSmart AI represents a practical application of software engineering principles to a real-world community challenge.
+MtaaSmart AI represents a practical application of software engineering and artificial intelligence to a real-world community challenge.
 
-The development journey involved more than creating database models and API endpoints. It required understanding relationships between users, complaints, departments, assignments and notifications, then translating those relationships into reliable application behaviour.
+The development journey involved designing a structured backend, implementing database relationships, developing REST APIs, integrating a React frontend and introducing AI-assisted functionality.
 
-The project also demonstrated the importance of testing individual features, investigating errors, validating permissions and documenting technical decisions.
+It also involved solving practical challenges related to authentication, role-based permissions, complaint status transitions, assignment validation, database transactions, frontend integration and AI model execution.
 
-Although further development is required before the complete AI-powered platform is ready for use, the backend foundation provides a starting point for building the remaining functionality.
+Testing played an important role in improving the reliability of the application. The backend test suite successfully completed 102 tests, providing verification of important application behaviours.
 
-The overall goal is to develop a reliable, secure and intelligent community problem management platform that makes reporting easier, improves accountability and supports more effective responses to local community challenges.
+The project provided practical experience in Python, Django, Django REST Framework, React, JavaScript, PostgreSQL, Docker, machine learning, API integration, debugging and technical documentation.
+
+Beyond the technical skills gained, MtaaSmart AI demonstrates how technology can help improve communication between citizens and service providers, strengthen accountability and support more organised responses to community problems.
+
+Although further improvements and production deployment remain necessary, the project has developed into a working AI-assisted community complaint reporting and management application.
+
+The long-term goal is to make community problem reporting more accessible, improve the monitoring of public service concerns and support more efficient resolution of issues affecting local communities.

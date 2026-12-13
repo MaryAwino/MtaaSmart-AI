@@ -364,132 +364,322 @@ function CitizenPortal({ user, onLogout }) {
                         Welcome, {user?.username}. Here's an overview of your community reports.
                     </p>
 
+
                     {/* Complaint statistics */}
                     <div className="row g-3 mb-4">
 
+                        {/* Total complaints card - blue theme. */}
                         <div className="col-md-3">
-                            <div className="card shadow-sm p-3">
-                                <h6 className="text-muted">My Complaints</h6>
-                                <h3>{complaints.length}</h3>
+                            <div className="card border-0 shadow-sm p-3 h-100"
+                                style={{ backgroundColor: '#e0f2fe', borderRadius: '12px' }}>
+
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 style={{ color: '#0369a1' }}>My Complaints</h6>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#0c4a6e' }}>
+                                            {complaints.length}
+                                        </h3>
+                                    </div>
+
+                                    <i className="bi bi-file-earmark-text"
+                                        style={{ fontSize: '2rem', color: '#0284c7' }}></i>
+                                </div>
                             </div>
                         </div>
 
+                        {/* Pending complaints card - amber theme. */}
                         <div className="col-md-3">
-                            <div className="card shadow-sm p-3">
-                                <h6 className="text-muted">Pending Review</h6>
-                                <h3>
-                                    {complaints.filter(c =>
-                                        ['SUBMITTED', 'UNDER_REVIEW'].includes(c.status)
-                                    ).length}
-                                </h3>
+                            <div className="card border-0 shadow-sm p-3 h-100"
+                                style={{ backgroundColor: '#fef3c7', borderRadius: '12px' }}>
+
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 style={{ color: '#b45309' }}>Pending Review</h6>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#78350f' }}>
+                                            {complaints.filter(c =>
+                                                ['SUBMITTED', 'UNDER_REVIEW'].includes(c.status)
+                                            ).length}
+                                        </h3>
+                                    </div>
+
+                                    <i className="bi bi-clock-history"
+                                        style={{ fontSize: '2rem', color: '#d97706' }}></i>
+                                </div>
                             </div>
                         </div>
 
+                        {/* In-progress complaints card - teal theme. */}
                         <div className="col-md-3">
-                            <div className="card shadow-sm p-3">
-                                <h6 className="text-muted">In Progress</h6>
-                                <h3>
-                                    {complaints.filter(c =>
-                                        c.status === 'IN_PROGRESS' || c.status === 'ASSIGNED'
-                                    ).length}
-                                </h3>
+                            <div className="card border-0 shadow-sm p-3 h-100"
+                                style={{ backgroundColor: '#ccfbf1', borderRadius: '12px' }}>
+
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 style={{ color: '#0f766e' }}>In Progress</h6>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#134e4a' }}>
+                                            {complaints.filter(c =>
+                                                c.status === 'IN_PROGRESS' || c.status === 'ASSIGNED'
+                                            ).length}
+                                        </h3>
+                                    </div>
+
+                                    <i className="bi bi-arrow-repeat"
+                                        style={{ fontSize: '2rem', color: '#0d9488' }}></i>
+                                </div>
                             </div>
                         </div>
 
+                        {/* Resolved complaints card - green theme. */}
                         <div className="col-md-3">
-                            <div className="card shadow-sm p-3">
-                                <h6 className="text-muted">Resolved / Closed</h6>
-                                <h3>
-                                    {complaints.filter(c =>
-                                        ['RESOLVED', 'CLOSED'].includes(c.status)
-                                    ).length}
-                                </h3>
+                            <div className="card border-0 shadow-sm p-3 h-100"
+                                style={{ backgroundColor: '#dcfce7', borderRadius: '12px' }}>
+
+                                <div className="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 style={{ color: '#15803d' }}>Resolved / Closed</h6>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#14532d' }}>
+                                            {complaints.filter(c =>
+                                                ['RESOLVED', 'CLOSED'].includes(c.status)
+                                            ).length}
+                                        </h3>
+                                    </div>
+
+                                    <i className="bi bi-check-circle"
+                                        style={{ fontSize: '2rem', color: '#16a34a' }}></i>
+                                </div>
                             </div>
                         </div>
 
                     </div>
+
+
 
                     {/* Quick actions */}
-                    <div className="card shadow-sm p-4 mb-4">
-                        <h5 className="mb-3">Quick Actions</h5>
+                    <div className="card border-0 shadow-sm p-4 mb-4">
 
-                        <div className="d-flex flex-wrap gap-2">
-                            <button
-                                className="btn btn-primary"
-                                onClick={() => setCurrentPage('submit')}
-                            >
-                                Submit a Complaint
-                            </button>
+                        <h5 className="fw-bold mb-3">Quick Actions</h5>
 
-                            <button
-                                className="btn btn-outline-primary"
-                                onClick={() => setCurrentPage('my-complaints')}
-                            >
-                                Track My Complaints
-                            </button>
+                        <div className="row g-3">
+
+                            {/* Submit Complaint - blue theme. */}
+                            <div className="col-md-4">
+                                <button
+                                    type="button"
+                                    className="btn w-100 d-flex align-items-center gap-3 p-3 text-start"
+                                    style={{
+                                        backgroundColor: '#e0f2fe',
+                                        color: '#075985',
+                                        border: '1px solid #bae6fd',
+                                        borderRadius: '10px'
+                                    }}
+                                    onClick={() => setCurrentPage('submit')}
+                                >
+                                    <i className="bi bi-plus-circle"
+                                        style={{ fontSize: '1.8rem' }}></i>
+
+                                    <span>
+                                        <strong className="d-block">Submit Complaint</strong>
+                                        <small>Report a community problem</small>
+                                    </span>
+                                </button>
+                            </div>
+
+                            {/* Track Complaints - teal theme. */}
+                            <div className="col-md-4">
+                                <button
+                                    type="button"
+                                    className="btn w-100 d-flex align-items-center gap-3 p-3 text-start"
+                                    style={{
+                                        backgroundColor: '#ccfbf1',
+                                        color: '#115e59',
+                                        border: '1px solid #99f6e4',
+                                        borderRadius: '10px'
+                                    }}
+                                    onClick={() => {
+                                        setCurrentPage('my-complaints')
+                                        fetchMyComplaints()
+                                    }}
+                                >
+                                    <i className="bi bi-clipboard2-check"
+                                        style={{ fontSize: '1.8rem' }}></i>
+
+                                    <span>
+                                        <strong className="d-block">Track Complaints</strong>
+                                        <small>Check your report progress</small>
+                                    </span>
+                                </button>
+                            </div>
+
+                            {/* Notifications - amber theme. */}
+                            <div className="col-md-4">
+                                <button
+                                    type="button"
+                                    className="btn w-100 d-flex align-items-center gap-3 p-3 text-start"
+                                    style={{
+                                        backgroundColor: '#fef3c7',
+                                        color: '#92400e',
+                                        border: '1px solid #fde68a',
+                                        borderRadius: '10px'
+                                    }}
+                                    onClick={() => setCurrentPage('notifications')}
+                                >
+                                    <i className="bi bi-bell"
+                                        style={{ fontSize: '1.8rem' }}></i>
+
+                                    <span>
+                                        <strong className="d-block">Notifications</strong>
+                                        <small>View your latest updates</small>
+                                    </span>
+                                </button>
+                            </div>
+
                         </div>
                     </div>
 
+
+
                     {/* Complaint progress overview */}
-                    <div className="card shadow-sm p-4 mb-4">
-                        <h5 className="mb-3">Complaint Progress</h5>
+                    <div className="card border-0 shadow-sm p-4 mb-4">
+
+                        <h5 className="fw-bold mb-1">Complaint Progress</h5>
+
+                        <p className="text-muted small mb-4">
+                            Follow the progress of your community reports through each resolution stage.
+                        </p>
 
                         {complaints.length === 0 ? (
-                            <p className="text-muted">
-                                Your complaint progress will appear here after you submit a report.
-                            </p>
+
+                            <div className="text-center py-4">
+                                <i className="bi bi-clipboard-data text-muted"
+                                    style={{ fontSize: '2.5rem' }}></i>
+
+                                <p className="text-muted mt-2 mb-0">
+                                    Your complaint progress will appear here after you submit a report.
+                                </p>
+                            </div>
+
                         ) : (
+
                             complaints.map((complaint) => {
+
+                                // Determine the current stage without changing the workflow.
                                 const currentStage = getComplaintProgress(complaint.status)
 
                                 return (
-                                    <div key={complaint.id} className="mb-4">
-                                        {/* Display the complaint title and current status with clear spacing. */}
-                                        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                                    <div
+                                        key={complaint.id}
+                                        className="p-3 mb-3 rounded border"
+                                        style={{ backgroundColor: '#f8fafc' }}
+                                    >
 
-                                            <strong>{complaint.title}</strong>
+                                        {/* Complaint title and current status. */}
+                                        <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
-                                            <span className="badge bg-primary">
+                                            <strong className="text-dark">
+                                                #{complaint.id} - {complaint.title}
+                                            </strong>
+
+                                            <span className={`badge ${complaint.status === 'CLOSED' || complaint.status === 'RESOLVED'
+                                                    ? 'bg-success'
+                                                    : complaint.status === 'REJECTED'
+                                                        ? 'bg-danger'
+                                                        : complaint.status === 'IN_PROGRESS'
+                                                            ? 'bg-info text-dark'
+                                                            : 'bg-primary'
+                                                }`}>
                                                 {complaint.status.replaceAll('_', ' ')}
                                             </span>
 
                                         </div>
 
+                                        {/* Display a separate message for rejected complaints. */}
                                         {currentStage === -1 ? (
+
                                             <div className="alert alert-danger py-2 mb-0">
+                                                <i className="bi bi-exclamation-circle me-2"></i>
                                                 This complaint has been rejected.
                                             </div>
+
                                         ) : (
-                                            <div className="d-flex flex-wrap gap-2">
-                                                {complaintStages.map((stage, index) => (
-                                                    <div
-                                                        key={stage}
-                                                        className={`text-center flex-fill p-2 rounded ${index < currentStage
-                                                            ? 'bg-success text-white'
-                                                            : index === currentStage
-                                                                ? 'bg-primary text-white fw-bold'
-                                                                : 'bg-light text-muted'
-                                                            }`}
-                                                        style={{ minWidth: '90px' }}
-                                                    >
-                                                        <small>
-                                                            {stage.replaceAll('_', ' ')}
-                                                        </small>
-                                                    </div>
-                                                ))}
+
+                                            <div className="row g-2">
+
+                                                {complaintStages.map((stage, index) => {
+
+                                                    // Identify completed, current, and upcoming stages.
+                                                    const isCompleted = index < currentStage
+                                                    const isCurrent = index === currentStage
+
+                                                    return (
+                                                        <div className="col-6 col-md-4 col-lg-2" key={stage}>
+
+                                                            <div
+                                                                className="text-center p-2 rounded h-100"
+                                                                style={{
+                                                                    backgroundColor: isCompleted
+                                                                        ? '#dcfce7'
+                                                                        : isCurrent
+                                                                            ? '#ccfbf1'
+                                                                            : '#e2e8f0',
+
+                                                                    color: isCompleted
+                                                                        ? '#166534'
+                                                                        : isCurrent
+                                                                            ? '#115e59'
+                                                                            : '#64748b',
+
+                                                                    border: isCurrent
+                                                                        ? '2px solid #0f9d8a'
+                                                                        : '1px solid transparent'
+                                                                }}
+                                                            >
+
+                                                                <i className={`bi ${isCompleted
+                                                                        ? 'bi-check-circle-fill'
+                                                                        : isCurrent
+                                                                            ? 'bi-record-circle'
+                                                                            : 'bi-circle'
+                                                                    }`}
+                                                                    style={{ fontSize: '1.1rem' }}>
+                                                                </i>
+
+                                                                <small className="d-block mt-1 fw-semibold">
+                                                                    {stage.replaceAll('_', ' ')}
+                                                                </small>
+
+                                                                <small>
+                                                                    {isCompleted
+                                                                        ? 'Completed'
+                                                                        : isCurrent
+                                                                            ? 'Current'
+                                                                            : 'Upcoming'}
+                                                                </small>
+
+                                                            </div>
+
+                                                        </div>
+                                                    )
+                                                })}
+
                                             </div>
                                         )}
 
+                                        {/* Explain when a complaint has been reopened. */}
                                         {complaint.status === 'REOPENED' && (
-                                            <small className="text-warning">
+                                            <div className="alert alert-warning py-2 mt-3 mb-0">
+                                                <i className="bi bi-arrow-counterclockwise me-2"></i>
                                                 This complaint has been reopened for further review.
-                                            </small>
+                                            </div>
                                         )}
+
                                     </div>
                                 )
                             })
+
                         )}
+
                     </div>
+
 
                     {/* Recent complaints */}
                     <div className="card shadow-sm p-4">
@@ -525,7 +715,24 @@ function CitizenPortal({ user, onLogout }) {
                                                     <td>{complaint.title}</td>
                                                     <td>{complaint.category}</td>
                                                     <td>
-                                                        {complaint.status.replaceAll('_', ' ')}
+                                                        <span
+                                                            className={`badge ${complaint.status === 'CLOSED' || complaint.status === 'RESOLVED'
+                                                                    ? 'status-resolved'
+                                                                    : complaint.status === 'REJECTED'
+                                                                        ? 'status-rejected'
+                                                                        : complaint.status === 'IN_PROGRESS'
+                                                                            ? 'status-in-progress'
+                                                                            : complaint.status === 'ASSIGNED'
+                                                                                ? 'status-assigned'
+                                                                                : complaint.status === 'UNDER_REVIEW'
+                                                                                    ? 'status-under-review'
+                                                                                    : complaint.status === 'REOPENED'
+                                                                                        ? 'status-reopened'
+                                                                                        : 'status-submitted'
+                                                                }`}
+                                                        >
+                                                            {complaint.status.replaceAll('_', ' ')}
+                                                        </span>
                                                     </td>
                                                     <td>
                                                         {new Date(complaint.created_at).toLocaleDateString()}
@@ -941,10 +1148,16 @@ function CitizenPortal({ user, onLogout }) {
                                                 </p>
 
                                                 <p>
-                                                    <strong>Confidence Score:</strong>{' '}
+                                                    <strong>Text Analysis Score:</strong>{' '}
                                                     {selectedComplaint.ai_confidence !== null
                                                         ? `${(Number(selectedComplaint.ai_confidence) * 100).toFixed(2)}%`
                                                         : 'Unavailable'}
+                                                </p>
+
+                                                <p className="small text-muted">
+                                                    This score represents the AI model's assessment of the written
+                                                    complaint against the available categories. It is not a calibrated
+                                                    probability or a guarantee that the suggested category is correct.
                                                 </p>
 
                                                 <p className="mb-0">
@@ -964,10 +1177,16 @@ function CitizenPortal({ user, onLogout }) {
                                                 </p>
 
                                                 <p>
-                                                    <strong>Similarity Score:</strong>{' '}
+                                                    <strong>Relative Similarity Score:</strong>{' '}
                                                     {selectedComplaint.ai_image_confidence !== null
                                                         ? `${(Number(selectedComplaint.ai_image_confidence) * 100).toFixed(2)}%`
                                                         : 'Unavailable'}
+                                                </p>
+
+                                                <p className="small text-muted">
+                                                    This score represents relative similarity between the submitted
+                                                    photograph and the available category descriptions. It is not a
+                                                    calibrated probability or a guarantee that the predicted category is correct.
                                                 </p>
 
                                                 <p className="mb-0">

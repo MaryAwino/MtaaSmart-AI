@@ -269,61 +269,86 @@ function FieldStaffPortal({ user, onLogout }) {
             {/* Display dashboard content only when Dashboard is selected. */}
             {currentPage === 'dashboard' && (
                 <>
+
                     {/* Assignment statistics */}
                     <section className="row g-3 mb-4">
 
-                        {/* Total assignments */}
+                        {/* Total assignments - soft blue */}
                         <div className="col-12 col-md-6 col-xl-3">
-                            <div className="card border-0 shadow-sm h-100">
-                                <div className="card-body">
-                                    <p className="text-secondary small mb-1">
-                                        Total Assignments
-                                    </p>
-                                    <h3 className="fw-bold mb-0">
-                                        {loading ? '...' : totalAssignments}
-                                    </h3>
+                            <div
+                                className="card border-0 shadow-sm h-100"
+                                style={{ backgroundColor: '#e0f2fe', borderRadius: '12px' }}
+                            >
+                                <div className="card-body d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <p className="small mb-1" style={{ color: '#0369a1' }}>
+                                            Total Assignments
+                                        </p>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#075985' }}>
+                                            {loading ? '...' : totalAssignments}
+                                        </h3>
+                                    </div>
+                                    <i className="bi bi-clipboard-data fs-2" style={{ color: '#0284c7' }}></i>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Active assignments */}
+                        {/* Active assignments - soft amber */}
                         <div className="col-12 col-md-6 col-xl-3">
-                            <div className="card border-0 shadow-sm h-100">
-                                <div className="card-body">
-                                    <p className="text-secondary small mb-1">
-                                        Active Assignments
-                                    </p>
-                                    <h3 className="fw-bold mb-0">
-                                        {loading ? '...' : activeAssignments}
-                                    </h3>
+                            <div
+                                className="card border-0 shadow-sm h-100"
+                                style={{ backgroundColor: '#fef3c7', borderRadius: '12px' }}
+                            >
+                                <div className="card-body d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <p className="small mb-1" style={{ color: '#b45309' }}>
+                                            Active Assignments
+                                        </p>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#92400e' }}>
+                                            {loading ? '...' : activeAssignments}
+                                        </h3>
+                                    </div>
+                                    <i className="bi bi-clock-history fs-2" style={{ color: '#d97706' }}></i>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Completed assignments */}
+                        {/* Completed assignments - soft green */}
                         <div className="col-12 col-md-6 col-xl-3">
-                            <div className="card border-0 shadow-sm h-100">
-                                <div className="card-body">
-                                    <p className="text-secondary small mb-1">
-                                        Completed Assignments
-                                    </p>
-                                    <h3 className="fw-bold mb-0">
-                                        {loading ? '...' : completedAssignments}
-                                    </h3>
+                            <div
+                                className="card border-0 shadow-sm h-100"
+                                style={{ backgroundColor: '#dcfce7', borderRadius: '12px' }}
+                            >
+                                <div className="card-body d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <p className="small mb-1" style={{ color: '#15803d' }}>
+                                            Completed Assignments
+                                        </p>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#166534' }}>
+                                            {loading ? '...' : completedAssignments}
+                                        </h3>
+                                    </div>
+                                    <i className="bi bi-check-circle fs-2" style={{ color: '#16a34a' }}></i>
                                 </div>
                             </div>
                         </div>
 
-                        {/* Cancelled assignments */}
+                        {/* Cancelled assignments - soft rose */}
                         <div className="col-12 col-md-6 col-xl-3">
-                            <div className="card border-0 shadow-sm h-100">
-                                <div className="card-body">
-                                    <p className="text-secondary small mb-1">
-                                        Cancelled Assignments
-                                    </p>
-                                    <h3 className="fw-bold mb-0">
-                                        {loading ? '...' : cancelledAssignments}
-                                    </h3>
+                            <div
+                                className="card border-0 shadow-sm h-100"
+                                style={{ backgroundColor: '#ffe4e6', borderRadius: '12px' }}
+                            >
+                                <div className="card-body d-flex align-items-center justify-content-between">
+                                    <div>
+                                        <p className="small mb-1" style={{ color: '#be123c' }}>
+                                            Cancelled Assignments
+                                        </p>
+                                        <h3 className="fw-bold mb-0" style={{ color: '#9f1239' }}>
+                                            {loading ? '...' : cancelledAssignments}
+                                        </h3>
+                                    </div>
+                                    <i className="bi bi-x-circle fs-2" style={{ color: '#e11d48' }}></i>
                                 </div>
                             </div>
                         </div>
@@ -331,11 +356,13 @@ function FieldStaffPortal({ user, onLogout }) {
                     </section>
 
 
+
+
                     {/* Display active work on the dashboard instead of every assignment. */}
                     <section className="mb-4">
 
-                        <div className="d-flex justify-content-between align-items-center mb-3">
-
+                        {/* Section heading and navigation to all assignments */}
+                        <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
                             <div>
                                 <h4 className="fw-bold mb-1">My Active Work</h4>
                                 <p className="text-secondary mb-0">
@@ -343,39 +370,46 @@ function FieldStaffPortal({ user, onLogout }) {
                                 </p>
                             </div>
 
+                            {/* Open the complete assignment list */}
                             <button
                                 className="btn btn-outline-primary btn-sm"
                                 onClick={() => setCurrentPage('assignments')}
                             >
                                 View All Assignments
                             </button>
-
                         </div>
 
-                        {/* Display a loading message while assignments are retrieved. */}
+                        {/* Display loading feedback */}
                         {loading && (
                             <p className="text-secondary">
                                 Loading your active tasks...
                             </p>
                         )}
 
-                        {/* Display an error if assignments could not be retrieved. */}
+                        {/* Display errors returned by the backend */}
                         {!loading && error && (
                             <div className="alert alert-danger">
                                 {error}
                             </div>
                         )}
 
-                        {/* Display a message when there are no active assignments. */}
+                        {/* Display a friendly message when no active work exists */}
                         {!loading && !error && activeAssignments === 0 && (
-                            <div className="alert alert-info">
-                                You currently have no active assignments.
-                                Your completed and cancelled assignments remain available
-                                under My Assignments.
+                            <div
+                                className="card border-0 shadow-sm p-4 text-center"
+                                style={{ backgroundColor: '#f1f5f9', borderRadius: '12px' }}
+                            >
+                                <i className="bi bi-clipboard-check fs-1 text-secondary mb-2"></i>
+                                <h5 className="fw-bold">No Active Assignments</h5>
+                                <p className="text-secondary mb-0">
+                                    You currently have no active assignments.
+                                    Your completed and cancelled assignments remain available
+                                    under My Assignments.
+                                </p>
                             </div>
                         )}
 
-                        {/* Display only assignments that are still active. */}
+                        {/* Display only assignments that are still active */}
                         <div className="row g-3">
 
                             {assignments
@@ -384,50 +418,72 @@ function FieldStaffPortal({ user, onLogout }) {
 
                                     <div className="col-12 col-lg-6" key={assignment.id}>
 
-                                        <div className="card border-0 shadow-sm h-100">
+                                        {/* Individual active assignment card */}
+                                        <div
+                                            className="card border-0 shadow-sm h-100"
+                                            style={{ borderRadius: '12px', borderLeft: '4px solid #0f9d8a' }}
+                                        >
+                                            <div className="card-body p-4">
 
-                                            <div className="card-body">
-
+                                                {/* Assignment title and active status */}
                                                 <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
-
                                                     <h5 className="fw-bold mb-0">
                                                         {assignment.complaint_title}
                                                     </h5>
 
-                                                    <span className="badge bg-success">
+                                                    <span
+                                                        className="badge rounded-pill"
+                                                        style={{
+                                                            backgroundColor: '#ccfbf1',
+                                                            color: '#0f766e'
+                                                        }}
+                                                    >
+                                                        <i className="bi bi-circle-fill me-1"></i>
                                                         Active
                                                     </span>
-
                                                 </div>
 
+                                                {/* Assignment identification */}
                                                 <p className="mb-2">
+                                                    <i className="bi bi-hash me-2 text-secondary"></i>
                                                     <strong>Assignment ID:</strong> #{assignment.id}
                                                 </p>
 
+                                                {/* Department responsible for the work */}
                                                 <p className="mb-2">
+                                                    <i className="bi bi-building me-2 text-secondary"></i>
                                                     <strong>Department:</strong>{' '}
                                                     {assignment.department_name}
                                                 </p>
 
+                                                {/* Assignment deadline */}
                                                 <p className="mb-2">
+                                                    <i className="bi bi-calendar-event me-2 text-secondary"></i>
                                                     <strong>Due date:</strong>{' '}
                                                     {assignment.due_date || 'Not specified'}
                                                 </p>
 
-                                                <p className="mb-3">
-                                                    <strong>Instructions:</strong>{' '}
-                                                    {assignment.notes || 'No additional instructions.'}
-                                                </p>
+                                                {/* Instructions provided by the administrator */}
+                                                <div className="mb-3">
+                                                    <strong>
+                                                        <i className="bi bi-info-circle me-2 text-secondary"></i>
+                                                        Instructions
+                                                    </strong>
+                                                    <p className="text-secondary mb-0 mt-1">
+                                                        {assignment.notes || 'No additional instructions.'}
+                                                    </p>
+                                                </div>
 
+                                                {/* Open the complaint and update work progress */}
                                                 <button
                                                     className="btn btn-primary"
                                                     onClick={() => handleViewComplaint(assignment)}
                                                 >
+                                                    <i className="bi bi-eye me-2"></i>
                                                     View Task Details
                                                 </button>
 
                                             </div>
-
                                         </div>
 
                                     </div>
@@ -437,8 +493,6 @@ function FieldStaffPortal({ user, onLogout }) {
                         </div>
 
                     </section>
-
-
 
 
                 </>
@@ -465,117 +519,188 @@ function FieldStaffPortal({ user, onLogout }) {
                 </div>
             )}
 
-            {/* Display complaint details only on the dedicated details page. */}
+            {/* Display the redesigned complaint details page. */}
             {currentPage === 'details' && selectedComplaint && (
 
-                <section className="card border-0 shadow-sm mt-4">
+                <section className="mt-4">
 
-                    <div className="card-body">
+                    {/* Complaint details heading and current status */}
+                    <div className="card border-0 shadow-sm mb-4"
+                        style={{ borderRadius: '12px' }}>
+                        <div className="card-body p-4">
 
-                        <h4 className="fw-bold mb-3">
-                            Complaint Details
-                        </h4>
+                            <div className="d-flex flex-wrap justify-content-between align-items-start gap-3">
 
-                        <h5 className="mb-3">
-                            {selectedComplaint.title}
-                        </h5>
+                                <div>
+                                    <p className="small text-secondary mb-1">
+                                        COMPLAINT #{selectedComplaint.id}
+                                    </p>
 
-                        <p>
-                            <strong>Complaint ID:</strong>{' '}
-                            #{selectedComplaint.id}
-                        </p>
+                                    <h4 className="fw-bold mb-2">
+                                        {selectedComplaint.title}
+                                    </h4>
 
-                        <p>
-                            <strong>Description:</strong>{' '}
-                            {selectedComplaint.description}
-                        </p>
+                                    <p className="text-secondary mb-0">
+                                        Complaint Details and Work Management
+                                    </p>
+                                </div>
 
-                        <p>
-                            <strong>Category:</strong>{' '}
-                            {selectedComplaint.category}
-                        </p>
+                                {/* Colour-coded complaint status */}
+                                <span className={`status-badge status-${(selectedComplaint.status || 'submitted').toLowerCase().replaceAll('_', '-')}`}>
+                                    {selectedComplaint.status_label || selectedComplaint.status}
+                                </span>
 
-                        <p>
-                            <strong>Status:</strong>{' '}
-                            {selectedComplaint.status_label || selectedComplaint.status}
-                        </p>
-
-                        {/* Display the written location provided by the citizen. */}
-                        <p>
-                            <strong>Location:</strong>{' '}
-                            {selectedComplaint.location || 'Not provided'}
-                        </p>
-
-                        {/* Display GPS coordinates when available. */}
-                        {selectedComplaint.latitude && selectedComplaint.longitude && (
-                            <div className="mb-3">
-                                <p>
-                                    <strong>GPS Latitude:</strong>{' '}
-                                    {selectedComplaint.latitude}
-                                </p>
-
-                                <p>
-                                    <strong>GPS Longitude:</strong>{' '}
-                                    {selectedComplaint.longitude}
-                                </p>
-
-                                {/* Allow field staff to open the reported location in Google Maps. */}
-                                <a
-                                    href={`https://www.google.com/maps?q=${selectedComplaint.latitude},${selectedComplaint.longitude}`}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="btn btn-outline-primary btn-sm"
-                                >
-                                    View Location on Google Maps
-                                </a>
                             </div>
-                        )}
 
-                        {/* Display the photograph submitted by the citizen */}
-                        {selectedComplaint.image && (
-                            <div className="mb-3">
+                        </div>
+                    </div>
 
-                                <strong>Submitted Photograph:</strong>
+                    {/* Complaint description and general information */}
+                    <div className="card border-0 shadow-sm mb-4"
+                        style={{ borderRadius: '12px' }}>
+                        <div className="card-body p-4">
 
-                                <div className="mt-2">
+                            <h5 className="fw-bold mb-3">
+                                <i className="bi bi-info-circle me-2 text-primary"></i>
+                                Complaint Information
+                            </h5>
 
-                                    <img
-                                        src={selectedComplaint.image}
-                                        alt="Photograph submitted with this complaint"
-                                        className="img-fluid rounded"
-                                        style={{
-                                            maxWidth: '400px',
-                                            maxHeight: '300px'
-                                        }}
-                                    />
+                            <div className="row g-3">
 
+                                <div className="col-12">
+                                    <p className="small text-secondary mb-1">Description</p>
+                                    <p className="mb-0">
+                                        {selectedComplaint.description}
+                                    </p>
+                                </div>
+
+                                <div className="col-md-6">
+                                    <p className="small text-secondary mb-1">Category</p>
+                                    <strong>{selectedComplaint.category}</strong>
+                                </div>
+
+                                <div className="col-md-6">
+                                    <p className="small text-secondary mb-1">Reported By</p>
+                                    <strong>
+                                        {selectedComplaint.reported_by_username || 'Not available'}
+                                    </strong>
+                                </div>
+
+                                <div className="col-md-6">
+                                    <p className="small text-secondary mb-1">Department</p>
+                                    <strong>
+                                        {selectedComplaint.department_name || 'Not assigned'}
+                                    </strong>
                                 </div>
 
                             </div>
-                        )}
 
-                        <p>
-                            <strong>Reported by:</strong>{' '}
-                            {selectedComplaint.reported_by_username || 'Not available'}
-                        </p>
+                        </div>
+                    </div>
 
-                        <p>
-                            <strong>Department:</strong>{' '}
-                            {selectedComplaint.department_name || 'Not assigned'}
-                        </p>
+                    {/* Reported location and GPS information */}
+                    <div className="card border-0 shadow-sm mb-4"
+                        style={{ borderRadius: '12px' }}>
+                        <div className="card-body p-4">
 
-                        {/* Only allow progress updates for active assignments. */}
-                        {selectedAssignment?.status === 'ACTIVE' && (
-                            <>
-                                <hr />
+                            <h5 className="fw-bold mb-3">
+                                <i className="bi bi-geo-alt me-2 text-danger"></i>
+                                Reported Location
+                            </h5>
+
+                            <p className="mb-3">
+                                {selectedComplaint.location || 'Location not provided'}
+                            </p>
+
+                            {/* Show GPS coordinates when available */}
+                            {selectedComplaint.latitude != null &&
+                                selectedComplaint.longitude != null && (
+                                    <div className="rounded p-3 mb-3"
+                                        style={{ backgroundColor: '#f1f5f9' }}>
+
+                                        <div className="row g-2">
+                                            <div className="col-md-6">
+                                                <small className="text-secondary">Latitude</small>
+                                                <p className="fw-semibold mb-0">
+                                                    {selectedComplaint.latitude}
+                                                </p>
+                                            </div>
+
+                                            <div className="col-md-6">
+                                                <small className="text-secondary">Longitude</small>
+                                                <p className="fw-semibold mb-0">
+                                                    {selectedComplaint.longitude}
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                )}
+
+                            {/* Open the complaint location in Google Maps */}
+                            {selectedComplaint.latitude != null &&
+                                selectedComplaint.longitude != null && (
+                                    <a
+                                        href={`https://www.google.com/maps?q=${selectedComplaint.latitude},${selectedComplaint.longitude}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="btn btn-outline-primary btn-sm"
+                                    >
+                                        <i className="bi bi-map me-2"></i>
+                                        View Location on Google Maps
+                                    </a>
+                                )}
+
+                        </div>
+                    </div>
+
+                    {/* Photograph submitted by the citizen */}
+                    {selectedComplaint.image && (
+                        <div className="card border-0 shadow-sm mb-4"
+                            style={{ borderRadius: '12px' }}>
+                            <div className="card-body p-4">
 
                                 <h5 className="fw-bold mb-3">
+                                    <i className="bi bi-image me-2 text-primary"></i>
+                                    Submitted Photograph
+                                </h5>
+
+                                <img
+                                    src={selectedComplaint.image}
+                                    alt="Photograph submitted with this complaint"
+                                    className="img-fluid rounded"
+                                    style={{
+                                        maxWidth: '500px',
+                                        maxHeight: '350px',
+                                        objectFit: 'contain'
+                                    }}
+                                />
+
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Work progress update section for active assignments */}
+                    {selectedAssignment?.status === 'ACTIVE' && (
+                        <div className="card border-0 shadow-sm mb-4"
+                            style={{
+                                borderRadius: '12px',
+                                borderLeft: '4px solid #0f9d8a'
+                            }}>
+                            <div className="card-body p-4">
+
+                                <h5 className="fw-bold mb-2">
+                                    <i className="bi bi-tools me-2 text-success"></i>
                                     Work Progress Update
                                 </h5>
 
+                                <p className="text-secondary small mb-3">
+                                    Record the work performed or any challenges encountered.
+                                </p>
+
                                 <div className="mb-3">
 
-                                    <label className="form-label">
+                                    <label className="form-label fw-semibold">
                                         Progress Note
                                     </label>
 
@@ -593,266 +718,325 @@ function FieldStaffPortal({ user, onLogout }) {
 
                                 </div>
 
-                                {/* Allow staff to start work when the complaint is assigned. */}
+                                {/* Start work when the complaint is assigned */}
                                 {selectedComplaint.status === 'ASSIGNED' && (
                                     <button
                                         className="btn btn-primary"
                                         onClick={() => handleStatusUpdate('IN_PROGRESS')}
                                         disabled={updatingAssignment !== null}
                                     >
+                                        <i className="bi bi-play-circle me-2"></i>
                                         {updatingAssignment !== null ? 'Starting Work...' : 'Start Work'}
                                     </button>
                                 )}
 
-                                {/* Allow staff to mark work as resolved when it is in progress. */}
+                                {/* Mark the complaint resolved after completing the physical work */}
                                 {selectedComplaint.status === 'IN_PROGRESS' && (
                                     <button
                                         className="btn btn-success"
                                         onClick={() => handleStatusUpdate('RESOLVED')}
                                         disabled={updatingAssignment !== null}
                                     >
+                                        <i className="bi bi-check-circle me-2"></i>
                                         {updatingAssignment !== null ? 'Updating...' : 'Mark Resolved'}
                                     </button>
                                 )}
-                            </>
-                        )}
 
-                        <div className="mb-3">
+                            </div>
+                        </div>
+                    )}
 
-                            <label className="form-label">
-                                Progress Note
-                            </label>
+                    {/* Complaint status history */}
+                    <div className="card border-0 shadow-sm mb-4"
+                        style={{ borderRadius: '12px' }}>
+                        <div className="card-body p-4">
 
-                            <textarea
-                                className="form-control"
-                                rows="3"
-                                value={statusNote}
-                                onChange={(event) => setStatusNote(event.target.value)}
-                                placeholder="Describe the work performed or the issue encountered..."
-                            />
+                            <h5 className="fw-bold mb-3">
+                                <i className="bi bi-clock-history me-2 text-primary"></i>
+                                Complaint Status History
+                            </h5>
 
-                            <small className="text-secondary">
-                                Your note will be saved in the complaint status history.
-                            </small>
+                            {selectedComplaint.status_history?.length > 0 ? (
+
+                                <div className="list-group list-group-flush">
+
+                                    {selectedComplaint.status_history.map((history) => (
+
+                                        <div
+                                            className="list-group-item px-0 py-3"
+                                            key={history.id}
+                                        >
+
+                                            <p className="fw-bold mb-1">
+                                                {history.previous_status || 'Initial'}{' '}
+                                                → {history.new_status}
+                                            </p>
+
+                                            <p className="small text-secondary mb-1">
+                                                Changed by: {history.changed_by_username}
+                                            </p>
+
+                                            <p className="small mb-1">
+                                                Note: {history.note || 'No note provided'}
+                                            </p>
+
+                                            <p className="small text-secondary mb-0">
+                                                <i className="bi bi-calendar3 me-2"></i>
+                                                {new Date(history.created_at).toLocaleString()}
+                                            </p>
+
+                                        </div>
+
+                                    ))}
+
+                                </div>
+
+                            ) : (
+
+                                <p className="text-secondary mb-0">
+                                    No status history is available.
+                                </p>
+
+                            )}
 
                         </div>
+                    </div>
 
-                        {/* Allow field staff to start work on an assigned complaint */}
-                        {selectedComplaint.status === 'ASSIGNED' && (
+                    {/* AI-generated complaint analysis */}
+                    <div className="card border-0 shadow-sm mb-4"
+                        style={{ borderRadius: '12px' }}>
+                        <div className="card-body p-4">
 
-                            <button
-                                className="btn btn-primary"
-                                onClick={() => handleStatusUpdate('IN_PROGRESS')}
-                                disabled={updatingAssignment !== null}
-                            >
-                                {updatingAssignment !== null
-                                    ? 'Starting Work...'
-                                    : 'Start Work'}
-                            </button>
+                            <h5 className="fw-bold mb-3">
+                                <i className="bi bi-robot me-2 text-primary"></i>
+                                AI Analysis
+                            </h5>
 
-                        )}
+                            {/* Text classification results */}
+                            <div className="rounded p-3 mb-3"
+                                style={{ backgroundColor: '#eff6ff' }}>
 
+                                <h6 className="fw-bold mb-3">
+                                    <i className="bi bi-file-text me-2 text-primary"></i>
+                                    Text Analysis
+                                </h6>
 
-                        {/* Allow field staff to mark work as resolved */}
-                        {selectedComplaint.status === 'IN_PROGRESS' && (
+                                <p>
+                                    <strong>Suggested Category:</strong>{' '}
+                                    {selectedComplaint.ai_suggested_category || 'Not available'}
+                                </p>
 
-                            <button
-                                className="btn btn-success"
-                                onClick={() => handleStatusUpdate('RESOLVED')}
-                                disabled={updatingAssignment !== null}
-                            >
-                                {updatingAssignment !== null
-                                    ? 'Updating...'
-                                    : 'Mark Resolved'}
-                            </button>
+                                <p>
+                                    <strong>Text Analysis Score:</strong>{' '}
+                                    {selectedComplaint.ai_confidence !== null &&
+                                        selectedComplaint.ai_confidence !== undefined
+                                        ? `${(Number(selectedComplaint.ai_confidence) * 100).toFixed(2)}%`
+                                        : 'Not available'}
+                                </p>
 
-                        )}
+                                <p>
+                                    <strong>Suggested Department:</strong>{' '}
+                                    {selectedComplaint.ai_suggested_department_name || 'Not available'}
+                                </p>
 
-
-
-                        {/* Show the history of complaint status changes */}
-                        <hr />
-
-                        <h5 className="fw-bold mb-3">
-                            Complaint Status History
-                        </h5>
-
-                        {selectedComplaint.status_history?.length > 0 ? (
-
-                            <div className="list-group">
-
-                                {selectedComplaint.status_history.map((history) => (
-
-                                    <div
-                                        className="list-group-item"
-                                        key={history.id}
-                                    >
-
-                                        <p className="fw-bold mb-1">
-                                            {history.previous_status || 'Initial'}{' '}
-                                            → {history.new_status}
-                                        </p>
-
-                                        <p className="small text-secondary mb-1">
-                                            Changed by: {history.changed_by_username}
-                                        </p>
-
-                                        <p className="small mb-1">
-                                            Note: {history.note || 'No note provided'}
-                                        </p>
-
-                                        <p className="small text-secondary mb-0">
-                                            {new Date(history.created_at).toLocaleString()}
-                                        </p>
-
-                                    </div>
-
-                                ))}
+                                <p className="small text-secondary mb-0">
+                                    {selectedComplaint.ai_analysis_notes ||
+                                        'No text analysis explanation is available.'}
+                                </p>
 
                             </div>
 
-                        ) : (
+                            {/* Image recognition results */}
+                            <div className="rounded p-3"
+                                style={{ backgroundColor: '#f0fdfa' }}>
 
-                            <p className="text-secondary">
-                                No status history is available.
-                            </p>
+                                <h6 className="fw-bold mb-3">
+                                    <i className="bi bi-image me-2 text-success"></i>
+                                    Image Recognition
+                                </h6>
 
-                        )}
+                                <p>
+                                    <strong>Detected Image Category:</strong>{' '}
+                                    {selectedComplaint.ai_image_category || 'Not available'}
+                                </p>
 
-                        {/* Display AI-generated complaint analysis */}
-                        <hr />
+                                <p>
+                                    <strong>Relative Similarity Score:</strong>{' '}
+                                    {selectedComplaint.ai_image_confidence !== null &&
+                                        selectedComplaint.ai_image_confidence !== undefined
+                                        ? `${(Number(selectedComplaint.ai_image_confidence) * 100).toFixed(2)}%`
+                                        : 'Not available'}
+                                </p>
 
-                        <h5 className="fw-bold mb-3">
-                            AI Analysis
-                        </h5>
+                                {/* Explain the limitations of CLIP similarity scores */}
+                                <div className="alert alert-info py-2">
+                                    <small>
+                                        This score represents relative similarity between the submitted
+                                        photograph and the available category descriptions. It is not a
+                                        calibrated probability or a guarantee that the predicted category
+                                        is correct.
+                                    </small>
+                                </div>
 
-                        <p>
-                            <strong>AI Suggested Category:</strong>{' '}
-                            {selectedComplaint.ai_suggested_category || 'Not available'}
-                        </p>
+                                <p className="small mb-0">
+                                    <strong>Analysis Explanation:</strong><br />
+                                    {selectedComplaint.ai_image_analysis_notes ||
+                                        'Image analysis explanation is not available.'}
+                                </p>
 
-                        <p>
-                            <strong>AI Confidence:</strong>{' '}
-                            {selectedComplaint.ai_confidence !== null &&
-                                selectedComplaint.ai_confidence !== undefined
-                                ? `${(selectedComplaint.ai_confidence * 100).toFixed(2)}%`
-                                : 'Not available'}
-                        </p>
+                            </div>
 
-                        <p>
-                            <strong>AI Suggested Department:</strong>{' '}
-                            {selectedComplaint.ai_suggested_department || 'Not available'}
-                        </p>
-
-                        <p>
-                            <strong>Image Category:</strong>{' '}
-                            {selectedComplaint.ai_image_category || 'Not available'}
-                        </p>
-
-                        <p>
-                            <strong>Image Confidence:</strong>{' '}
-                            {selectedComplaint.ai_image_confidence !== null &&
-                                selectedComplaint.ai_image_confidence !== undefined
-                                ? `${(selectedComplaint.ai_image_confidence * 100).toFixed(2)}%`
-                                : 'Not available'}
-                        </p>
-
-                        <p className="mb-0">
-                            <strong>AI Analysis Notes:</strong>{' '}
-                            {selectedComplaint.ai_analysis_notes || 'No analysis notes available.'}
-                        </p>                        {/* Allow field staff to close the complaint details panel */}
-                        <button
-                            className="btn btn-outline-secondary mt-3"
-                            onClick={() => {
-                                // Clear the selected complaint.
-                                setSelectedComplaint(null)
-
-                                // Clear the selected assignment.
-                                setSelectedAssignment(null)
-
-                                // Return to the page from which the complaint was opened.
-                                setCurrentPage(previousPage)
-
-                                // Clear previous messages and notes.
-                                setDetailsError('')
-                                setSuccessMessage('')
-                                setStatusNote('')
-                            }}
-                        >
-                            Close Details
-                        </button>
-
-
-
+                        </div>
                     </div>
+
+                    {/* Return to the previous portal page */}
+                    <button
+                        className="btn btn-outline-secondary mb-4"
+                        onClick={() => {
+
+                            // Clear the selected complaint and assignment.
+                            setSelectedComplaint(null)
+                            setSelectedAssignment(null)
+
+                            // Return to the previous portal page.
+                            setCurrentPage(previousPage)
+
+                            // Clear previous messages and notes.
+                            setDetailsError('')
+                            setSuccessMessage('')
+                            setStatusNote('')
+                        }}
+                    >
+                        <i className="bi bi-arrow-left me-2"></i>
+                        Close Details
+                    </button>
 
                 </section>
 
             )}
 
+
             {/* Display the assignment list when My Assignments is selected. */}
             {currentPage === 'assignments' && (
                 <section className="mb-4">
 
-                    <h4 className="fw-bold mb-3">
-                        My Assigned Tasks
-                    </h4>
+                    {/* Page heading and description */}
+                    <div className="mb-4">
+                        <h4 className="fw-bold mb-1">My Assigned Tasks</h4>
+                        <p className="text-secondary mb-0">
+                            View and manage all community tasks assigned to you.
+                        </p>
+                    </div>
 
+                    {/* Display loading feedback */}
                     {loading && (
                         <p className="text-secondary">
                             Loading your assignments...
                         </p>
                     )}
 
+                    {/* Display backend errors */}
                     {!loading && error && (
                         <div className="alert alert-danger">
                             {error}
                         </div>
                     )}
 
+                    {/* Display an empty state when no assignments exist */}
                     {!loading && !error && assignments.length === 0 && (
-                        <div className="alert alert-info">
-                            You do not have any assignments yet.
+                        <div
+                            className="card border-0 shadow-sm p-4 text-center"
+                            style={{ backgroundColor: '#f1f5f9', borderRadius: '12px' }}
+                        >
+                            <i className="bi bi-clipboard-x fs-1 text-secondary mb-2"></i>
+                            <h5 className="fw-bold">No Assignments Yet</h5>
+                            <p className="text-secondary mb-0">
+                                Your assigned community tasks will appear here.
+                            </p>
                         </div>
                     )}
 
+                    {/* Display all assignments belonging to the logged-in staff member */}
                     <div className="row g-3">
+
                         {assignments.map((assignment) => (
+
                             <div className="col-12 col-lg-6" key={assignment.id}>
-                                <div className="card border-0 shadow-sm h-100">
-                                    <div className="card-body">
 
-                                        <h5 className="fw-bold">
-                                            {assignment.complaint_title}
-                                        </h5>
+                                {/* Individual assignment card */}
+                                <div
+                                    className="card border-0 shadow-sm h-100"
+                                    style={{ borderRadius: '12px' }}
+                                >
+                                    <div className="card-body p-4">
 
-                                        <p>
+                                        {/* Assignment title and status badge */}
+                                        <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+
+                                            <h5 className="fw-bold mb-0">
+                                                {assignment.complaint_title}
+                                            </h5>
+
+                                            {/* Use a different soft colour for each assignment status */}
+                                            <span
+                                                className="badge rounded-pill"
+                                                style={{
+                                                    backgroundColor:
+                                                        assignment.status === 'ACTIVE' ? '#ccfbf1' :
+                                                            assignment.status === 'COMPLETED' ? '#dcfce7' :
+                                                                '#ffe4e6',
+                                                    color:
+                                                        assignment.status === 'ACTIVE' ? '#0f766e' :
+                                                            assignment.status === 'COMPLETED' ? '#166534' :
+                                                                '#be123c'
+                                                }}
+                                            >
+                                                {assignment.status.replaceAll('_', ' ')}
+                                            </span>
+
+                                        </div>
+
+                                        {/* Assignment identification */}
+                                        <p className="mb-2">
+                                            <i className="bi bi-hash me-2 text-secondary"></i>
                                             <strong>Assignment ID:</strong> #{assignment.id}
                                         </p>
 
-                                        <p>
-                                            <strong>Department:</strong> {assignment.department_name}
+                                        {/* Responsible department */}
+                                        <p className="mb-2">
+                                            <i className="bi bi-building me-2 text-secondary"></i>
+                                            <strong>Department:</strong>{' '}
+                                            {assignment.department_name}
                                         </p>
 
-                                        <p>
-                                            <strong>Due date:</strong> {assignment.due_date || 'Not specified'}
+                                        {/* Assignment deadline */}
+                                        <p className="mb-3">
+                                            <i className="bi bi-calendar-event me-2 text-secondary"></i>
+                                            <strong>Due date:</strong>{' '}
+                                            {assignment.due_date || 'Not specified'}
                                         </p>
 
+                                        {/* Open the related complaint and its details */}
                                         <button
                                             className="btn btn-outline-primary"
                                             onClick={() => handleViewComplaint(assignment)}
                                         >
+                                            <i className="bi bi-eye me-2"></i>
                                             View Complaint
                                         </button>
 
                                     </div>
                                 </div>
+
                             </div>
+
                         ))}
+
                     </div>
 
                 </section>
             )}
+
 
 
             {/* Display notifications for the logged-in field staff member. */}

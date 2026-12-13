@@ -128,7 +128,7 @@ class Complaint(models.Model):
         related_name='ai_suggested_complaints'
     )
 
-        # AI category predicted from the uploaded complaint photograph
+    # AI category predicted from the uploaded complaint photograph
     ai_image_category = models.CharField(
         max_length=20,
         choices=Category.choices,

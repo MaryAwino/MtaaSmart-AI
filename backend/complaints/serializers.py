@@ -50,6 +50,14 @@ class ComplaintSerializer(serializers.ModelSerializer):
         allow_null=True
     )
 
+    # Return the AI-recommended department's readable name.
+    # This prevents the frontend from displaying only its database ID.
+    ai_suggested_department_name = serializers.CharField(
+        source='ai_suggested_department.name',
+        read_only=True,
+        allow_null=True
+    )
+
     status_label = serializers.CharField(
         source='get_status_display',
         read_only=True
@@ -85,6 +93,7 @@ class ComplaintSerializer(serializers.ModelSerializer):
             'ai_confidence',
             'ai_analysis_notes',
             'ai_suggested_department',
+            'ai_suggested_department_name',
             'ai_image_category',
             'ai_image_confidence',
             'ai_image_analysis_notes',
@@ -105,6 +114,7 @@ class ComplaintSerializer(serializers.ModelSerializer):
             'ai_confidence',
             'ai_analysis_notes',
             'ai_suggested_department',
+            'ai_suggested_department_name',
             'ai_image_category',
             'ai_image_confidence',
             'ai_image_analysis_notes',

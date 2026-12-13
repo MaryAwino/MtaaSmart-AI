@@ -1,3 +1,4 @@
+
 from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
 from decimal import Decimal
@@ -12,6 +13,9 @@ from complaints.services import (
 from assignments.models import Assignment
 from departments.models import Department
 from notifications.models import Notification
+from io import BytesIO
+from PIL import Image
+import torch
 
 
 class SubmitComplaintTests(TestCase):
@@ -37,6 +41,154 @@ class SubmitComplaintTests(TestCase):
             'location': 'Nairobi',
             'reported_by': self.citizen
         }
+
+
+    def create_test_image(self):
+        """
+        Creates a small valid PNG image for image-analysis tests.
+        This avoids needing an actual photograph or loading CLIP.
+        """
+        image_buffer = BytesIO()
+
+        # Create a small RGB image.
+        Image.new("RGB", (10, 10), color="green").save(
+            image_buffer,
+            format="PNG"
+        )
+
+        # Return the image as a Django uploaded file.
+        return SimpleUploadedFile(
+            "test_vegetation.png",
+            image_buffer.getvalue(),
+            content_type="image/png"
+        )
+
+    @patch('complaints.services.recognise_complaint_image')
+    def test_submit_complaint_saves_image_ai_analysis(
+        self,
+        mock_image_recognition
+    ):
+        """
+        Verify that image AI predictions are saved when
+        a citizen submits a complaint with a photograph.
+        """
+
+        # Mock the image recognition result.
+        mock_image_recognition.return_value ={
+    "category": "ENVIRONMENT",
+    "confidence": 0.82,
+    "top_categories": [
+        {"category": "ENVIRONMENT", "score": 0.82},
+        {"category": "WASTE", "score": 0.10},
+        {"category": "ROADS", "score": 0.04}
+    ],
+    "score_margin": 0.02,
+    "is_uncertain": True
+}
+
+
+        # Prepare complaint data with a valid image.
+        complaint_data = self.complaint_data.copy()
+        complaint_data["image"] = self.create_test_image()
+
+        # Submit the complaint.
+        complaint = submit_complaint(**complaint_data)
+
+        # Verify that image recognition was called.
+        mock_image_recognition.assert_called_once()
+
+        # Verify that the predicted category was saved.
+        self.assertEqual(
+            complaint.ai_image_category,
+            "ENVIRONMENT"
+        )
+
+        # Verify that the similarity score was saved.
+        self.assertEqual(
+            complaint.ai_image_confidence,
+            Decimal("0.82")
+        )
+
+        # Verify that the explanation was saved.
+        self.assertIn(
+            "relative similarity score of 82.00%",
+            complaint.ai_image_analysis_notes
+        )
+
+
+        # Confirm that the image analysis explanation includes
+        # the top category predictions.
+        self.assertIn(
+            "Top category predictions:",
+            complaint.ai_image_analysis_notes
+        )
+
+        # Confirm that uncertain image predictions include a warning.
+        self.assertIn(
+            "The prediction is uncertain",
+            complaint.ai_image_analysis_notes
+        )
+
+    @patch('complaints.services.recognise_complaint_image')
+    def test_submit_complaint_succeeds_when_image_analysis_fails(
+        self,
+        mock_image_recognition
+    ):
+        """
+        Verify that complaint submission continues even when
+        the image recognition service fails.
+        """
+
+        # Simulate an image recognition failure.
+        mock_image_recognition.side_effect = Exception(
+            'Image recognition service unavailable.'
+        )
+
+        # Prepare complaint data with a valid image.
+        complaint_data = self.complaint_data.copy()
+        complaint_data["image"] = self.create_test_image()
+
+        # Submit the complaint.
+        complaint = submit_complaint(**complaint_data)
+
+        # Confirm that the complaint was still saved.
+        self.assertIsNotNone(complaint.id)
+
+        # Confirm that the citizen's selected category is preserved.
+        self.assertEqual(
+            complaint.category,
+            Complaint.Category.WATER
+        )
+
+        # Confirm that image AI results were not saved.
+        self.assertFalse(complaint.ai_image_category)
+        self.assertIsNone(complaint.ai_image_confidence)
+
+        # Confirm that image recognition was attempted.
+        mock_image_recognition.assert_called_once()
+
+    @patch('complaints.services.recognise_complaint_image')
+    def test_submit_complaint_without_image_skips_image_analysis(
+        self,
+        mock_image_recognition
+    ):
+        """
+        Verify that image recognition is skipped when
+        a citizen submits a complaint without an image.
+        """
+
+        # Submit a complaint without an image.
+        complaint = submit_complaint(**self.complaint_data)
+
+        # Confirm that the complaint was successfully saved.
+        self.assertIsNotNone(complaint.id)
+
+        # Confirm that image recognition was not called.
+        mock_image_recognition.assert_not_called()
+
+        # Confirm that image AI results remain empty.
+        self.assertFalse(complaint.ai_image_category)
+        self.assertIsNone(complaint.ai_image_confidence)
 
     def test_submit_complaint_creates_complaint_successfully(self):
         # Submit a new complaint.
@@ -1725,3 +1877,232 @@ class ChangeComplaintStatusTests(TestCase):
             self.complaint.status,
             Complaint.Status.REOPENED
         )
+
+
+class ImageRecognitionTests(TestCase):
+    """
+    Tests the CLIP image recognition prediction logic.
+
+    These tests use mocked model outputs, so they do not
+    download or load the actual pretrained CLIP model.
+    """
+
+    @patch('complaints.ai.image_recognition.load_image_model')
+    def test_image_recognition_returns_top_three_categories(
+        self,
+        mock_load_model
+    ):
+        """
+        Verify that image recognition returns the three
+        highest-scoring complaint categories.
+        """
+
+        # Import the image recognition function and category names.
+        from complaints.ai.image_recognition import (
+            recognise_complaint_image,
+            CATEGORY_NAMES
+        )
+
+
+        # Create a mock image processor.
+        mock_processor = lambda **kwargs: {}
+
+        # Create mock model outputs with eight category scores.
+        mock_outputs = type(
+            'MockOutputs',
+            (),
+            {
+                'logits_per_image': torch.tensor([[
+                    1.0, 2.0, 8.0, 3.0,
+                    0.5, 0.2, 4.0, 0.1
+                ]])
+            }
+        )()
+
+        # Create a mock model that returns the prepared scores.
+        mock_model = lambda **kwargs: mock_outputs
+
+        # Make the model loader return our mock objects.
+        mock_load_model.return_value = (
+            mock_model,
+            mock_processor
+        )
+
+        # Create a small valid image for the test.
+        image_buffer = BytesIO()
+        Image.new("RGB", (10, 10), color="green").save(
+            image_buffer,
+            format="PNG"
+        )
+        image_buffer.seek(0)
+
+
+        # Run image recognition using the test PNG image.
+        result = recognise_complaint_image(image_buffer)
+
+        # Confirm that the highest-scoring category is WATER.
+        self.assertEqual(result['category'], 'WATER')
+
+        # Confirm that exactly three predictions are returned.
+        self.assertEqual(len(result['top_categories']), 3)
+
+        # Confirm the top three categories are correctly ordered.
+        self.assertEqual(
+            [item['category'] for item in result['top_categories']],
+            ['WATER', 'ENVIRONMENT', 'DRAINAGE']
+        )
+
+        # Calculate the expected softmax scores independently.
+        expected_scores = torch.softmax(
+            torch.tensor([
+                1.0, 2.0, 8.0, 3.0,
+                0.5, 0.2, 4.0, 0.1
+            ]),
+            dim=0
+        )
+
+        # Confirm that the highest confidence score is correct.
+        self.assertAlmostEqual(
+            result['confidence'],
+            expected_scores[2].item(),
+            places=4
+        )
+
+        # Confirm that the uncertainty indicator is returned.
+        self.assertIn("is_uncertain", result)
+
+        # Confirm that the uncertainty indicator is a Boolean.
+        self.assertIsInstance(result["is_uncertain"], bool)
+
+        # Confirm that the score margin is returned.
+        self.assertIn("score_margin", result)
+
+        # Confirm that the score margin is the actual difference
+        # between the highest and second-highest softmax scores.
+        expected_margin = (
+            expected_scores[2] - expected_scores[6]
+        ).item()
+
+        self.assertAlmostEqual(
+            result['score_margin'],
+            expected_margin,
+            places=4
+        )
+
+        # Confirm that all returned categories are valid.
+        for prediction in result['top_categories']:
+            self.assertIn(
+                prediction['category'],
+                CATEGORY_NAMES
+            )
+
+        # Confirm that the existing confidence key is preserved.
+        self.assertAlmostEqual(
+            result['confidence'],
+            result['top_categories'][0]['score'],
+            places=4
+        )
+
+    @patch('complaints.ai.image_recognition.load_image_model')
+    def test_image_recognition_flags_close_predictions_as_uncertain(
+            self,
+            mock_load_model
+        ):
+            """Verify that close category scores are flagged as uncertain."""
+
+            from complaints.ai.image_recognition import recognise_complaint_image
+
+            # Create a mock processor.
+            mock_processor = lambda **kwargs: {}
+
+            # Give WATER and ENVIRONMENT very similar scores.
+            mock_outputs = type(
+                'MockOutputs',
+                (),
+                {
+                    'logits_per_image': torch.tensor([[
+                        5.0, 1.0, 5.05, 2.0,
+                        0.5, 0.2, 1.0, 0.1
+                    ]])
+                }
+            )()
+
+            # Create a mock model that returns the prepared scores.
+            mock_model = lambda **kwargs: mock_outputs
+
+            # Supply the mock model and processor.
+            mock_load_model.return_value = (
+                mock_model,
+                mock_processor
+            )
+
+            # Create a small test image.
+            image_buffer = BytesIO()
+            Image.new("RGB", (10, 10), color="green").save(
+                image_buffer,
+                format="PNG"
+            )
+            image_buffer.seek(0)
+
+            # Analyse the image.
+            result = recognise_complaint_image(image_buffer)
+
+            # Confirm that the prediction is marked uncertain.
+            self.assertTrue(result["is_uncertain"])
+
+            # Confirm that the score margin is below the threshold.
+            self.assertLess(result["score_margin"], 0.10)
+
+
+    @patch('complaints.ai.image_recognition.load_image_model')
+    def test_image_recognition_accepts_clear_prediction(
+        self,
+        mock_load_model
+    ):
+        """Verify that a clear category prediction is not flagged as uncertain."""
+
+        from complaints.ai.image_recognition import recognise_complaint_image
+
+        # Create a mock processor.
+        mock_processor = lambda **kwargs: {}
+
+        # Give WATER a significantly higher score than other categories.
+        mock_outputs = type(
+            'MockOutputs',
+            (),
+            {
+                'logits_per_image': torch.tensor([[
+                    1.0, 2.0, 8.0, 3.0,
+                    0.5, 0.2, 4.0, 0.1
+                ]])
+            }
+        )()
+
+        # Create a mock model.
+        mock_model = lambda **kwargs: mock_outputs
+
+        # Supply the mock model and processor.
+        mock_load_model.return_value = (
+            mock_model,
+            mock_processor
+        )
+
+        # Create a small test image.
+        image_buffer = BytesIO()
+        Image.new("RGB", (10, 10), color="green").save(
+            image_buffer,
+            format="PNG"
+        )
+        image_buffer.seek(0)
+
+        # Analyse the image.
+        result = recognise_complaint_image(image_buffer)
+
+        # Confirm that WATER is the predicted category.
+        self.assertEqual(result["category"], "WATER")
+
+        # Confirm that the prediction is not uncertain.
+        self.assertFalse(result["is_uncertain"])
+
+        # Confirm that the score margin exceeds the threshold.
+        self.assertGreater(result["score_margin"], 0.10)

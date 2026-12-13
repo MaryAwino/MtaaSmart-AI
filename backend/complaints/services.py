@@ -297,6 +297,12 @@ def submit_complaint(
         ai_image_confidence = None
         ai_image_notes = 'Image analysis is currently unavailable.'
 
+        # Store additional information about the image prediction.
+        ai_image_top_categories = []
+        ai_image_score_margin = None
+        ai_image_is_uncertain = False
+
+
         try:
             # Analyse the complaint using the machine-learning model.
             ai_result = analyse_complaint(
@@ -392,12 +398,56 @@ def submit_complaint(
                     str(image_result["confidence"])
                 )
 
-                # Explain the image-based AI recommendation.
+                                # Extract the three highest-scoring category predictions.
+                ai_image_top_categories = image_result.get(
+                    "top_categories", []
+                )
+
+                # Extract the difference between the two highest scores.
+                ai_image_score_margin = image_result.get(
+                    "score_margin"
+                )
+
+                # Determine whether the prediction is uncertain.
+                ai_image_is_uncertain = image_result.get(
+                    "is_uncertain", False
+                )
+
+                                # Format the top category predictions for display.
+                top_categories_note = ", ".join(
+                    f"{item['category']} ({item['score']:.2%})"
+                    for item in ai_image_top_categories
+                )
+
+                # Explain whether the AI prediction is uncertain.
+                if ai_image_is_uncertain:
+                    uncertainty_note = (
+                        " The prediction is uncertain because the "
+                        "two highest category scores are close. "
+                        "Please review the suggested category."
+                    )
+                else:
+                    uncertainty_note = (
+                        " The prediction has a clear leading category "
+                        "based on the current comparison."
+                    )
+
+                # Build a detailed explanation of the image analysis.
                 ai_image_notes = (
                     f"CLIP image analysis suggests {ai_image_category} "
                     f"with a relative similarity score of "
                     f"{ai_image_confidence:.2%}."
                 )
+
+                # Include the top predictions when available.
+                if top_categories_note:
+                    ai_image_notes += (
+                        f" Top category predictions: "
+                        f"{top_categories_note}."
+                    )
+
+                # Include the uncertainty explanation.
+                ai_image_notes += uncertainty_note
 
                 # Store the image AI results on the complaint.
                 complaint.ai_image_category = ai_image_category

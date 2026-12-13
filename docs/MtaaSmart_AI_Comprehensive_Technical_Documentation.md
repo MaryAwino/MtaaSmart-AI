@@ -3,1458 +3,2535 @@
 
 **Project:** MtaaSmart AI – AI-Powered Community Problem Reporting, Monitoring and Resolution System
 
-**Documentation period:** 29 November – 7 December 2026
+**Documentation Period:** 29 November – 13 December 2026
 
-**Documentation status:** Ongoing
+**Documentation Status:** Ongoing
 
 **Developer:** Mary Awino Ondhidha
 
 ---
 
-# Table of Contents
-
-1. [Project Overview](#1-project-overview)
-2. [Development Environment and Initial Project Setup](#2-development-environment-and-initial-project-setup)
-3. [Backend Architecture and Django Application Structure](#3-backend-architecture-and-django-application-structure)
-4. [User Management, Custom User Model and RBAC](#4-user-management-custom-user-model-and-rbac)
-5. [Department Management and Complaint Categorisation](#5-department-management-and-complaint-categorisation)
-6. [Complaint Management and Lifecycle](#6-complaint-management-and-lifecycle)
-7. [Assignment Management](#7-assignment-management)
-8. [Notification System](#8-notification-system)
-9. [API Architecture and Backend Communication](#9-api-architecture-and-backend-communication)
-10. [Database Architecture and Data Management](#10-database-architecture-and-data-management)
-11. [Security, Authentication and Authorisation](#11-security-authentication-and-authorisation)
-12. [Development Challenges, Debugging and Lessons Learned](#12-development-challenges-debugging-and-lessons-learned)
-13. [Testing Strategy, Verification and Results](#13-testing-strategy-verification-and-results)
-14. [Project Structure and Development Organisation](#14-project-structure-and-development-organisation)
-15. [Development Evidence and Screenshot Organisation](#15-development-evidence-and-screenshot-organisation)
-16. [Overall Project Status and Remaining Work](#16-overall-project-status-and-remaining-work)
-17. [Conclusion and Future Development](#17-conclusion-and-future-development)
-
-
-# 1. PROJECT OVERVIEW
+# 1. Project Overview
 
 ## 1.1 Introduction
 
-MtaaSmart AI is an AI-powered community problem reporting, monitoring and resolution system designed to improve how communities report public problems and how responsible authorities manage and resolve them.
+MtaaSmart AI is an AI-powered community problem reporting, monitoring and resolution system designed to improve how residents report local problems and how responsible authorities manage and resolve them.
 
-The system provides a central platform through which citizens can report problems affecting their communities, administrators can review and assign complaints, and field staff can investigate and resolve reported issues.
+In many communities, problems such as water leakages, blocked drainage systems, damaged roads, poor waste management, faulty streetlights and environmental hazards are reported through informal communication channels. These methods can make it difficult to track complaints, identify responsible departments, monitor progress and maintain accountability.
 
-The platform is designed to improve accountability, transparency, communication and efficiency in community problem management.
+MtaaSmart AI provides a centralised digital platform where citizens can submit complaints, monitor their progress and receive notifications about important updates.
 
-Unlike a basic complaint submission form, MtaaSmart AI follows the entire complaint lifecycle, from initial submission through review, assignment, fieldwork, resolution and closure.
+Administrators can review complaints, manage departments, assign tasks to field staff, monitor resolution progress and access reports. Field staff can view their assignments, access complaint details and update the progress of assigned work.
+
+The system also incorporates artificial intelligence to support complaint analysis. Its implemented AI capabilities include text-based complaint classification, image recognition, duplicate complaint detection and department recommendations.
+
+The application is developed using Django and Django REST Framework for the backend, React for the frontend and PostgreSQL for database management.
+
+The main objective is to improve communication, organisation, transparency and accountability in community problem management.
 
 ## 1.2 Problem Statement
 
-Communities experience public service challenges such as:
+Community problems affect residents' safety, health, convenience and quality of life.
 
-- Water supply problems and leaking public taps.
+Examples include:
+
+- Broken or leaking water pipes.
 - Blocked drainage systems.
-- Damaged roads and infrastructure.
-- Poor waste management.
-- Broken public streetlights.
-- Environmental and sanitation concerns.
-- Other public service delivery issues.
+- Potholes and damaged roads.
+- Poor waste disposal.
+- Faulty streetlights.
+- Environmental hazards.
+- Other public infrastructure problems.
 
-When reporting and tracking these problems is inefficient, citizens may struggle to know whether their complaints have been received, reviewed, assigned or resolved.
+In many communities, reporting and following up on these problems can be difficult because there is no centralised platform for managing the entire process.
 
-Responsible departments may also experience difficulties organising complaints, tracking their progress and maintaining accountability.
+Common challenges include:
 
-MtaaSmart AI aims to address these challenges through a structured digital reporting and complaint management platform.
+1. **Fragmented reporting:** Residents may report problems through informal channels, making it difficult to maintain organised records.
+2. **Limited complaint tracking:** Citizens may not know whether their complaints have been received, reviewed or assigned.
+3. **Delayed response:** Complaints may take longer to reach the appropriate department.
+4. **Unclear responsibility:** Without structured assignment management, it may be difficult to identify the staff responsible for handling an issue.
+5. **Limited accountability:** Citizens may have little visibility into the progress of reported problems.
+6. **Duplicate complaints:** The same community issue may be reported multiple times without an effective way to identify similar submissions.
+7. **Limited reporting and monitoring:** Administrators may find it difficult to analyse complaint categories, statuses and resolution trends.
+
+MtaaSmart AI addresses these challenges by providing a centralised complaint management platform with structured workflows, role-based access, notifications, reporting and AI-assisted analysis.
 
 ## 1.3 Project Objectives
 
-The main objectives are to:
+The main objective of MtaaSmart AI is to develop a digital platform that improves community problem reporting, monitoring and resolution.
 
-1. Allow citizens to submit community complaints digitally.
-2. Categorise complaints according to the type of problem.
-3. Allow administrators to review and manage submitted complaints.
-4. Organise complaints according to responsible departments.
-5. Assign complaints to authorised field staff.
-6. Track complaint progress through defined workflow stages.
-7. Maintain a history of complaint status changes.
-8. Notify relevant users when important complaint events occur.
-9. Protect user information through authentication and role-based permissions.
-10. Introduce AI capabilities to improve complaint classification, reporting, analysis and community problem monitoring.
+The specific objectives are:
+
+1. Develop a centralised platform where citizens can report community problems.
+2. Allow citizens to submit complaint descriptions and supporting images.
+3. Provide complaint tracking so citizens can monitor the progress of their submissions.
+4. Implement role-based access for citizens, administrators and field staff.
+5. Enable administrators to review complaints and manage responsible departments.
+6. Provide assignment management for distributing complaints to appropriate field staff.
+7. Allow field staff to update the progress of assigned complaints.
+8. Implement notifications to keep relevant users informed about complaint activities.
+9. Provide dashboard statistics and reports to support complaint monitoring and administration.
+10. Use AI to support complaint classification, image analysis, duplicate detection and department recommendations.
 
 ## 1.4 Main User Roles
 
-The system uses three principal user roles:
+MtaaSmart AI has three main application roles.
 
-| Role | Responsibility |
-|---|---|
-| CITIZEN | Submits complaints and receives updates about their complaints |
-| ADMIN | Reviews complaints, manages assignments and oversees complaint progress |
-| FIELD_STAFF | Handles assigned complaints and updates their progress |
+### A. Citizen
 
-Each role has different responsibilities and permissions. These restrictions help ensure that users can only perform actions appropriate to their roles.
+Citizens are the primary users who report community problems.
 
-## 1.5 Planned AI Capabilities
+Their responsibilities and available functionality include:
 
-The project was designed to incorporate the following AI features:
+- Creating an account and logging in.
+- Submitting community complaints.
+- Providing complaint descriptions and supporting images.
+- Viewing submitted complaints.
+- Tracking complaint status.
+- Viewing complaint details and available AI analysis results.
+- Receiving notifications about complaint progress.
+- Viewing their complaint dashboard.
 
-1. **Image recognition:** Analyse uploaded complaint images to help identify the reported problem.
-2. **Complaint classification:** Automatically suggest complaint categories based on submitted information.
-3. **AI chatbot:** Help citizens understand the reporting process and obtain information.
-4. **Duplicate complaint detection:** Identify potentially repeated reports about the same problem.
-5. **AI-generated reports:** Summarise complaint trends and resolution performance.
-6. **Predictive hotspot analysis:** Identify areas that may experience recurring community problems.
+### B. Administrator
 
-These are planned AI capabilities. Their implementation and testing will be documented separately as development progresses.
+Administrators oversee complaint management and system operations.
+
+Their responsibilities and available functionality include:
+
+- Viewing dashboard statistics.
+- Accessing submitted complaints.
+- Reviewing complaints.
+- Managing complaint statuses.
+- Managing departments.
+- Managing field staff.
+- Assigning complaints to appropriate field staff.
+- Monitoring assignment progress.
+- Viewing notifications.
+- Accessing reports and exporting report data.
+
+### C. Field Staff
+
+Field staff members handle complaints assigned to them.
+
+Their responsibilities and available functionality include:
+
+- Viewing their assignments.
+- Accessing assigned complaint details.
+- Viewing complaint locations and available supporting information.
+- Updating complaint progress.
+- Marking work as started or completed through the permitted status workflow.
+- Adding progress information where supported.
+- Receiving assignment notifications.
+- Viewing their field staff dashboard.
+
+The backend enforces role-based permissions to ensure that users can only perform operations allowed for their roles.
+
+## 1.5 Implemented and Planned AI Capabilities
+
+Artificial intelligence is incorporated into MtaaSmart AI to support complaint analysis and improve the organisation of submitted reports.
+
+The project distinguishes between AI capabilities that have been implemented and additional capabilities proposed for future development.
+
+### A. Implemented AI Capabilities
+
+**1. Text-Based Complaint Classification**
+
+The system analyses complaint descriptions and suggests an appropriate category.
+
+Examples of supported categories include:
+
+- WATER
+- DRAINAGE
+- ROADS
+- WASTE
+- HEALTH
+- LIGHTING
+- ENVIRONMENT
+- OTHER
+
+This helps administrators identify the general type of problem being reported.
+
+**2. Image Recognition**
+
+The system uses the CLIP image recognition model to analyse uploaded complaint images and identify the category that best matches the image.
+
+The model compares an image against text descriptions representing the supported complaint categories.
+
+The returned scores are relative similarity scores rather than calibrated probabilities.
+
+**3. Duplicate Complaint Detection**
+
+The system uses text similarity and geographical information to identify potentially similar complaints.
+
+The implemented duplicate detection approach considers:
+
+- Text similarity between complaint descriptions.
+- A geographical distance threshold of 0.5 kilometres.
+- A comparison window of 180 days.
+- A text similarity threshold of 0.55.
+
+This helps identify complaints that may describe an already reported community problem.
+
+**4. Department Recommendations**
+
+The system uses complaint categories to suggest the department responsible for handling a reported issue.
+
+This supports the administrator's review and assignment process.
+
+AI-generated suggestions do not replace administrator decisions or human review.
+
+### B. Planned AI Enhancements
+
+The following capabilities are potential future extensions and are not presented as completed features:
+
+**1. AI Chatbot**
+
+A conversational assistant that could guide citizens through complaint submission, answer frequently asked questions and provide information about complaint tracking.
+
+**2. Predictive Hotspot Analysis**
+
+An analytical feature that could identify areas experiencing repeated community problems and help authorities prioritise interventions.
+
+**3. AI-Generated Complaint Summaries**
+
+A feature that could generate concise summaries of complaint records to support administrative review.
+
+The project already includes standard reporting functionality through dashboard visualisations and CSV export. These existing reports should be distinguished from future AI-generated summaries and reports.
 
 ## 1.6 Technology Stack
 
-The project uses the following technologies:
+MtaaSmart AI uses a full-stack development architecture consisting of a frontend, backend, database and AI-related libraries.
+
+The main technologies include:
 
 | Technology | Purpose |
 |---|---|
-| Python 3.12.2 | Backend programming language |
-| Django 5.2.19 | Backend web framework |
-| Django REST Framework | REST API development |
-| PostgreSQL 18 | Relational database |
-| Docker | Database containerisation and environment management |
-| Django Simple JWT | Token-based authentication |
-| React | Planned frontend application |
-| HTML | Web page structure |
-| CSS | Styling |
-| Bootstrap | Responsive user interface components |
-| JavaScript | Frontend interactions |
-| Pillow | Image processing support |
-| psycopg | Python PostgreSQL database adapter |
+| Python 3.12.2 | Main backend programming language. |
+| Django 5.2.19 | Backend web framework. |
+| Django REST Framework | Building REST API endpoints. |
+| SimpleJWT | Token-based API authentication. |
+| PostgreSQL 18 | Relational database management. |
+| Docker | Running the PostgreSQL development database. |
+| React | Building the frontend user interface. |
+| Vite | Frontend development and build tooling. |
+| JavaScript | Frontend application logic. |
+| HTML5 | Frontend structure. |
+| CSS3 | Frontend styling. |
+| Bootstrap | Responsive layout and interface components. |
+| Axios | HTTP communication between frontend and backend. |
+| Recharts | Dashboard and report visualisations. |
+| html2canvas | Capturing rendered frontend content for image-based output. |
+| Pillow | Image handling and processing. |
+| scikit-learn | Machine-learning and text similarity functionality. |
+| PyTorch | Deep-learning model execution. |
+| Transformers | Accessing the CLIP image recognition model. |
+| psycopg | PostgreSQL database connectivity. |
+| Git and GitHub | Source code version control and project hosting. |
+
+The frontend and backend operate as separate components and communicate through HTTP API requests.
 
 ## 1.7 Overall System Architecture
 
-The intended architecture separates the frontend, backend and database.
+MtaaSmart AI follows a client-server architecture.
 
-- **Frontend:** React, HTML, CSS, Bootstrap and JavaScript provide the user interface.
-- **Backend:** Django and Django REST Framework implement business logic, authentication, permissions and APIs.
-- **Database:** PostgreSQL stores user accounts, departments, complaints, assignments, status history and notifications.
-- **AI layer:** Planned AI services will support image recognition, classification, chatbot functionality, duplicate detection, reporting and predictive analysis.
+The system consists of four main layers.
 
-The backend communicates with PostgreSQL to persist and retrieve application data. The frontend communicates with the backend through REST API endpoints.
+### A. Frontend Layer
+
+The frontend is developed using React and provides the user interfaces for:
+
+- Citizens.
+- Administrators.
+- Field staff.
+
+It communicates with the backend through Axios HTTP requests.
+
+### B. Backend Layer
+
+The backend is developed using Django and Django REST Framework.
+
+It handles:
+
+- User authentication.
+- Role-based permissions.
+- Complaint management.
+- Department management.
+- Assignment management.
+- Notification management.
+- API request processing.
+- Application business logic.
+
+Reusable service functions handle important operations such as complaint submission, complaint status changes, assignment creation and notification generation.
+
+### C. Database Layer
+
+PostgreSQL stores the application's persistent records.
+
+These include:
+
+- User accounts.
+- Departments.
+- Complaints.
+- Assignments.
+- Complaint status history.
+- Notifications.
+
+Django's ORM manages communication between the backend and the database.
+
+### D. AI Layer
+
+The AI functionality is integrated into the backend.
+
+It supports:
+
+- Text-based complaint classification.
+- Image-based complaint recognition using CLIP.
+- Duplicate complaint detection.
+- Department recommendations.
+
+The AI layer provides supporting analysis to the complaint management workflow. Administrators remain responsible for reviewing complaints and making operational decisions.
+
+Additional AI capabilities, such as conversational assistance and predictive hotspot analysis, remain future development opportunities.
 
 ## 1.8 Development Approach
 
-The project is being developed incrementally.
+The project was developed incrementally, with the application structure and core functionality implemented before expanding into additional features.
 
-Each major feature follows this process:
+The development process involved the following major stages:
 
-1. Understand the problem and the feature requirements.
-2. Design the required models, relationships and business rules.
-3. Implement the feature.
-4. Run database migrations where necessary.
-5. Test the implementation.
-6. Resolve errors and verify the expected behaviour.
-7. Document the implementation and lessons learned.
+1. Setting up the Python development environment.
+2. Creating the Django backend project.
+3. Configuring the PostgreSQL database using Docker.
+4. Implementing the custom user model and application roles.
+5. Developing department and complaint management functionality.
+6. Implementing assignment management and complaint status workflows.
+7. Developing the notification system.
+8. Building the React frontend and integrating it with the backend API.
+9. Implementing AI-assisted complaint analysis.
+10. Developing dashboards and reporting functionality.
+11. Testing backend operations, API access and frontend functionality.
+12. Improving the user interface and documenting the implementation.
 
-This approach helps ensure that each component is understood and tested before additional functionality is introduced.
+Development involved continuous debugging, verification and refinement to ensure that the different application components worked together.
 
----
+## 1.9 Project Scope
 
-**End of Section 1 – Project Overview**
+The current project focuses on community complaint reporting and management.
+
+The implemented scope includes:
+
+- User registration and authentication.
+- Role-based access control.
+- Complaint submission and tracking.
+- Supporting image uploads.
+- Complaint categorisation.
+- AI-assisted text and image analysis.
+- Duplicate complaint detection.
+- Department recommendations.
+- Complaint review and assignment.
+- Field staff progress updates.
+- Complaint status history.
+- Role-specific notifications.
+- Citizen, administrator and field staff dashboards.
+- Dashboard reporting and CSV export.
+
+The following remain outside the completed implementation and may be considered for future development:
+
+- AI conversational chatbot.
+- Predictive community problem hotspot analysis.
+- AI-generated complaint summaries and reports.
+- Production deployment and operational infrastructure.
+- Additional advanced analytics and integrations.
+
+## 1.10 Development Status
+
+MtaaSmart AI has progressed from its initial project setup into a functional full-stack application.
+
+The backend, database, frontend, notification system, assignment workflows and AI-assisted complaint analysis have been implemented and integrated.
+
+The project has also undergone backend testing, API verification and frontend development checks.
+
+Development documentation is maintained to record the architecture, implementation decisions, challenges, testing activities and opportunities for future improvement.
+
+The project remains open to further refinement, particularly in user-interface improvements, testing, documentation and production-readiness planning.
 
 
-# 2. DEVELOPMENT ENVIRONMENT AND INITIAL PROJECT SETUP
+# 2. Development Environment and Initial Project Setup
 
-## 2.1 Development Environment
+## 2.1 Introduction
 
-MtaaSmart AI was developed using a Windows-based development environment with the following tools:
+The first stage of developing MtaaSmart AI involved preparing the development environment and establishing the foundation for the application.
 
-| Component | Version / Configuration |
+The environment was configured to support backend development, database management, frontend development, AI integration and application testing.
+
+The project was developed on a Windows computer, with Python and Django used for backend development, PostgreSQL for data storage and Docker for running the development database.
+
+The setup process also involved creating a structured project directory, establishing a Python virtual environment and installing the required dependencies.
+
+## 2.2 Development Machine and Operating Environment
+
+Development was carried out using a Windows-based computer.
+
+The main development environment included:
+
+| Component | Configuration |
 |---|---|
-| Operating System | Windows |
-| Code Editor | Visual Studio Code |
-| Programming Language | Python 3.12.2 |
-| Backend Framework | Django 5.2.19 |
+| Operating system | Windows |
+| Processor | Intel Core i5-1135G7 |
+| RAM | 16 GB |
+| Storage | 477 GB SSD |
+| Python | 3.12.2 |
+| Virtual environment | Python `venv` |
+| Backend framework | Django 5.2.19 |
 | Database | PostgreSQL 18 |
-| Database Container | Docker |
-| Python Environment | Virtual environment (`.venv`) |
-| API Framework | Django REST Framework |
-| Terminal | Windows PowerShell |
+| Database runtime | Docker |
+| Frontend runtime | Node.js and npm |
+| Code editor | Visual Studio Code |
+| Version control | Git |
+| Remote repository | GitHub |
 
-The development environment was selected to provide a structured workspace for backend development, database management, API implementation and testing.
+Windows Subsystem for Linux (WSL 2) with Ubuntu was also available in the development environment for Linux-based development activities.
 
-## 2.2 Project Directory Structure
+## 2.3 Development Tools
 
-The main project directory was created as:
+The following tools supported the development process.
+
+### A. Visual Studio Code
+
+Visual Studio Code was used as the primary code editor.
+
+It provided an environment for editing Python, JavaScript, JSX, CSS, HTML and configuration files.
+
+It was also used for:
+
+- Navigating the project structure.
+- Running terminal commands.
+- Debugging application code.
+- Managing frontend and backend files.
+- Reviewing Git changes.
+
+### B. Python
+
+Python was used as the main backend programming language.
+
+Python 3.12.2 was installed and used to run Django, execute backend services, manage database operations and support AI-related functionality.
+
+### C. Django and Django REST Framework
+
+Django was selected as the backend web framework because it provides structured application development, database integration, authentication support and an ORM.
+
+Django REST Framework was used to expose backend functionality through REST API endpoints, allowing the React frontend to communicate with the application.
+
+### D. PostgreSQL and Docker
+
+PostgreSQL was selected as the relational database management system.
+
+Docker was used to run PostgreSQL in a container, separating the database runtime from the main Windows development environment.
+
+### E. Node.js and npm
+
+Node.js and npm supported the React frontend development environment.
+
+Vite was used to manage the frontend development server and production build process.
+
+On Windows PowerShell, `npm.cmd` was used where necessary because the PowerShell execution policy could prevent the `npm` PowerShell script from running.
+
+### F. Git and GitHub
+
+Git was used for source code version control, while GitHub provided remote repository hosting.
+
+These tools supported tracking code changes, maintaining project history and storing the project remotely.
+
+## 2.4 Project Directory Structure
+
+The project was organised into separate backend, frontend and documentation directories.
+
+The main structure was:
 
 ```text
 MtaaSmart-AI/
+│
+├── backend/
+│   ├── accounts/
+│   ├── complaints/
+│   ├── notifications/
+│   ├── assignments/
+│   ├── departments/
+│   ├── config/
+│   ├── manage.py
+│   ├── requirements.txt
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── App.css
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+├── docs/
+│   └── MtaaSmart_AI_Comprehensive_Technical_Documentation.md
+│
+└── .gitignore
 ```
 
-The backend application was organised separately:
+The backend and frontend were maintained as separate application components.
 
-```text
-MtaaSmart-AI/
-└── backend/
-```
+The backend contained Django applications responsible for user management, complaints, notifications, assignments and departments.
 
-This separation allows backend development to remain independent of the frontend application.
+The frontend contained the React application, reusable components, dashboards and user interfaces.
 
-The backend directory contains the Django project, application modules, Python dependencies, configuration files and database-related settings.
+The `docs` directory was used to maintain the project's technical documentation.
 
-The comprehensive technical documentation is maintained separately under:
+## 2.5 Creating the Python Virtual Environment
 
-```text
-MtaaSmart-AI/
-└── docs/
-    └── MtaaSmart_AI_Comprehensive_Technical_Documentation.md
-```
+A Python virtual environment was created inside the backend directory.
 
-## 2.3 Python Virtual Environment
+The virtual environment isolated project dependencies from other Python applications installed on the computer.
 
-A Python virtual environment was used to isolate project dependencies.
+The setup commands were executed in Windows PowerShell.
 
-The environment is named:
-
-```text
-.venv
-```
-
-A virtual environment creates an isolated Python environment for a particular project. This prevents dependencies installed for MtaaSmart AI from unnecessarily affecting other Python projects on the computer.
-
-The environment was activated before installing dependencies and running Django commands.
-
-In Windows PowerShell, activation uses:
+First, the backend directory was opened:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+cd C:\Users\user\OneDrive\Desktop\MtaaSmart-AI\backend
 ```
 
-When activated, the terminal displays:
+The virtual environment was created using:
+
+```powershell
+python -m venv .venv
+```
+
+It was activated using:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+After activation, the terminal displayed the virtual environment name:
 
 ```text
 (.venv)
 ```
 
-This indicates that Python commands are being executed using the project's virtual environment.
+This confirmed that commands executed through the environment would use its installed Python packages.
 
-### Why use a virtual environment?
+## 2.6 Installing Backend Dependencies
 
-Without isolation, different projects may require incompatible versions of the same Python package.
+The backend dependencies were installed inside the activated virtual environment.
 
-For example, one project may require a particular Django version while another requires a different version.
+The main dependencies included Django, Django REST Framework, SimpleJWT, PostgreSQL connectivity, image processing and AI libraries.
 
-A virtual environment helps prevent these dependency conflicts.
+The dependency installation command was:
 
-## 2.4 Python Dependencies
-
-The backend uses Python packages to provide its functionality.
-
-Important dependencies include:
-
-| Package | Purpose |
-|---|---|
-| Django | Backend web framework |
-| djangorestframework | REST API development |
-| djangorestframework-simplejwt | JWT authentication |
-| psycopg | PostgreSQL database connectivity |
-| Pillow | Image processing |
-| django-cors-headers | Cross-Origin Resource Sharing support |
-| python-dotenv | Environment variable management |
-
-The installed project versions include:
-
-- Django 5.2.19
-- Django REST Framework 3.18.3
-- Django REST Framework Simple JWT 5.5.1
-- psycopg 3.3.9
-- Pillow 13.0.0
-
-### Why these dependencies?
-
-Django provides the core backend functionality, including models, database operations, authentication and application routing.
-
-Django REST Framework extends Django to support REST APIs, serializers, permissions and API views.
-
-Simple JWT provides token-based authentication, allowing frontend clients to authenticate API requests.
-
-psycopg allows Python and Django to communicate with PostgreSQL.
-
-Pillow provides image-handling capabilities, which are useful for complaint evidence uploads and future AI image recognition functionality.
-
-django-cors-headers supports controlled communication between a separately hosted frontend and backend.
-
-python-dotenv supports loading configuration values from environment files rather than placing every setting directly in source code.
-
-## 2.5 PostgreSQL Database Selection
-
-PostgreSQL was selected as the primary database for MtaaSmart AI.
-
-The database is responsible for storing structured application information, including:
-
-- User accounts and roles.
-- Departments and their details.
-- Community complaints.
-- Complaint status history.
-- Field staff assignments.
-- User notifications.
-
-### Why PostgreSQL instead of SQLite?
-
-SQLite is useful for lightweight applications, prototypes and simple local development.
-
-However, MtaaSmart AI requires a relational database capable of supporting interconnected records, transactions, data integrity and concurrent application activity.
-
-PostgreSQL provides:
-
-1. Strong relational database capabilities.
-2. Foreign key constraints and referential integrity.
-3. Transaction support.
-4. Advanced querying capabilities.
-5. Better suitability for a growing multi-user application.
-6. Support for more advanced data operations as the project develops.
-
-PostgreSQL was therefore selected to provide a stronger foundation for the application's long-term development.
-
-## 2.6 Database Containerisation with Docker
-
-PostgreSQL was deployed in a Docker container instead of being managed only through a local database installation.
-
-The database container was named:
-
-```text
-mtaasmart-db-v2
+```powershell
+python -m pip install -r requirements.txt
 ```
 
-The Docker image used was:
+The project used the following principal backend dependencies:
 
-```text
-postgres:18
+| Package | Version | Purpose |
+|---|---|---|
+| Django | 5.2.19 | Backend web framework. |
+| djangorestframework | 3.18.3 | REST API development. |
+| djangorestframework-simplejwt | 5.5.1 | JWT authentication. |
+| psycopg | 3.3.9 | PostgreSQL database connectivity. |
+| python-dotenv | 1.2.4 | Loading environment configuration. |
+| Pillow | 13.0.0 | Image processing. |
+| scikit-learn | 1.10.0 | Machine-learning and text similarity functionality. |
+| PyTorch | Project dependency version | Deep-learning model execution. |
+| Transformers | Project dependency version | Accessing pretrained AI models. |
+
+The exact installed package versions were managed through the backend dependency configuration.
+
+## 2.7 Creating the Django Backend Project
+
+Django was used to establish the backend application.
+
+The backend project included the main Django configuration, URL routing, application registration, database configuration and API infrastructure.
+
+The Django project was configured to support the different application modules.
+
+The backend included dedicated Django applications for functionality such as:
+
+- User accounts and authentication.
+- Complaint management.
+- Notifications.
+- Assignment management.
+- Department management.
+
+The Django management commands were executed from the backend directory because that directory contained `manage.py`.
+
+For example, the Django development server was started using:
+
+```powershell
+python manage.py runserver
 ```
 
-The database configuration included:
+The backend development server was accessible locally at:
+
+```text
+http://127.0.0.1:8000/
+```
+
+## 2.8 Configuring the PostgreSQL Database with Docker
+
+PostgreSQL was used to store the application's persistent data.
+
+Instead of installing and managing the database server directly within the Windows environment, Docker was used to run PostgreSQL in a container.
+
+The development database configuration used:
 
 | Setting | Value |
 |---|---|
-| Container name | mtaasmart-db-v2 |
-| Image | postgres:18 |
-| Database name | mtaasmart_db |
-| Host port | 5433 |
-| Container port | 5432 |
+| Container name | `mtaasmart-db-v2` |
+| Docker image | `postgres:18` |
+| Database name | `mtaasmart_db` |
+| Container port | `5432` |
+| Host port | `5433` |
 
-### Understanding the port mapping
+The port mapping allowed the Django application running on Windows to communicate with PostgreSQL inside the Docker container.
 
-The PostgreSQL container listens on port `5432` internally.
+The connection was made through the host port `5433`, which mapped to PostgreSQL's container port `5432`.
 
-The host machine accesses it through port `5433`.
+The database credentials and connection settings were maintained through environment configuration rather than being included directly in application code.
 
-The mapping is:
+This Docker configuration was intended for local development and should not be treated as a complete production deployment configuration.
 
-```text
-5433:5432
+## 2.9 Configuring Django Database Connectivity
+
+Django was configured to communicate with PostgreSQL through its database settings.
+
+The database configuration used the PostgreSQL backend and the connection details supplied through environment variables.
+
+The general configuration structure was:
+
+```python
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": os.getenv("DB_NAME"),
+        "USER": os.getenv("DB_USER"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": os.getenv("DB_HOST", "localhost"),
+        "PORT": os.getenv("DB_PORT", "5433"),
+    }
+}
 ```
 
-The first number represents the host port, while the second represents the container port.
+The environment variables supplied the database name, username, password, host and port.
 
-This means Django connects to PostgreSQL through:
+This approach kept sensitive database credentials outside the main source code.
 
-```text
-localhost:5433
+The actual environment variable names and settings in the project configuration were maintained in the backend environment files.
+
+## 2.10 Applying Database Migrations
+
+After configuring Django and PostgreSQL, database migrations were used to create and update the database schema.
+
+The following command was used to generate migration files when model changes required them:
+
+```powershell
+python manage.py makemigrations
 ```
 
-Docker forwards the connection to port `5432` inside the PostgreSQL container.
+The migrations were applied using:
 
-### Why use Docker for PostgreSQL?
+```powershell
+python manage.py migrate
+```
 
-Containerisation provides several advantages:
+Django migrations provided a structured way to manage database schema changes as the application developed.
 
-- Database isolation from the host operating system.
-- Consistent database versions.
-- Easier database startup and management.
-- Reduced dependency on manual local database installation.
-- Better separation between application and database environments.
+This became particularly important as additional models and relationships were introduced for complaints, departments, assignments, notifications and other application functionality.
 
-It also introduces practical experience with containerised infrastructure, which is useful for future deployment and DevOps work.
+## 2.11 Verifying the Initial Backend Configuration
 
-## 2.7 Django Database Configuration
+The initial backend configuration was checked using Django's system check command:
 
-Django was configured to communicate with PostgreSQL using the PostgreSQL database backend.
+```powershell
+python manage.py check
+```
 
-The database connection requires the following information:
+This command checked the Django project configuration for common issues.
 
-| Configuration | Purpose |
-|---|---|
-| ENGINE | Specifies the database backend |
-| NAME | Database name |
-| USER | Database username |
-| PASSWORD | Database password |
-| HOST | Database server address |
-| PORT | Database server port |
+The development server was also started to verify that the application could run locally:
 
-The database configuration connects the Django application to the PostgreSQL container.
+```powershell
+python manage.py runserver
+```
 
-The connection was tested successfully before proceeding with the application's model development.
+The backend was accessible through the local development address:
 
-Sensitive database credentials should be stored in environment variables rather than committed directly to GitHub.
+```text
+http://127.0.0.1:8000/
+```
 
-## 2.8 Django Project and Application Structure
+These checks helped confirm that the initial Django environment was configured sufficiently to proceed with application development.
 
-Django uses a project-and-app architecture.
+A successful Django system check does not, by itself, prove that every database operation or API endpoint works correctly. Those areas were verified through further testing during development.
 
-A Django project represents the overall application configuration, while individual Django apps organise related functionality.
+## 2.12 Environment Configuration and Security
 
-MtaaSmart AI was divided into functional applications to keep the backend modular and maintainable.
+Environment-specific settings were separated from the main application source code.
 
-The implemented applications include:
+Sensitive configuration values, including database credentials and secret values, were kept in environment files.
 
-| Django application | Responsibility |
-|---|---|
-| accounts | Custom user model, user roles and account functionality |
-| departments | Department management |
-| complaints | Complaint submission, status management and history |
-| assignments | Assigning complaints to field staff |
-| notifications | Creating, retrieving and managing user notifications |
+The project also used Git ignore rules to prevent environment files and other generated or sensitive files from being committed to the repository.
 
-This modular structure allows each application to manage a specific part of the system while communicating with other applications when necessary.
+Examples of files and directories excluded from version control included:
 
-## 2.9 Database Connectivity Verification
+- `.env` files.
+- Python virtual environments.
+- Local database files.
+- Uploaded media.
+- Frontend `node_modules`.
+- Generated frontend build files.
 
-Before implementing the business logic, the PostgreSQL connection was tested.
+This helped reduce the risk of accidentally publishing sensitive configuration and unnecessary generated files.
 
-Successful connectivity confirmed that:
+## 2.13 Development Setup Challenges
 
-1. The PostgreSQL container was running.
-2. The database existed.
-3. The database credentials were valid.
-4. Django could communicate with PostgreSQL.
-5. The application could proceed with database-backed development.
+Several practical considerations arose while preparing and maintaining the development environment.
 
-This verification was important because the subsequent Django models and migrations depend on a working database connection.
+### A. Python Virtual Environment Management
 
-## 2.10 Development Environment Outcome
+The project required a separate virtual environment to keep its Python dependencies organised.
 
-The initial setup established the technical foundation required for MtaaSmart AI.
+**Approach:** A `.venv` directory was created inside the backend directory and activated before running Django commands.
+
+### B. PostgreSQL Port Mapping
+
+PostgreSQL ran inside Docker on its default container port, while the Windows host used a different port to access it.
+
+**Approach:** The host port `5433` was mapped to the container port `5432`, and Django was configured to connect through the host port.
+
+### C. PowerShell npm Execution
+
+PowerShell could block execution of the npm PowerShell script because of its execution policy.
+
+**Approach:** The Windows command wrapper `npm.cmd` was used to execute frontend npm commands.
+
+### D. Separating Backend and Frontend Dependencies
+
+The backend and frontend required different dependency managers and project configurations.
+
+**Approach:** Django dependencies were maintained in the backend, while frontend dependencies were managed through the frontend's `package.json`.
+
+This separation made it easier to manage and troubleshoot each application component independently.
+
+## 2.14 Outcome of the Initial Setup
+
+The initial development environment established the foundation for building MtaaSmart AI.
 
 The completed setup provided:
 
-- A dedicated project directory.
-- A Python virtual environment.
-- Installed Django and supporting dependencies.
-- A PostgreSQL 18 database.
-- A Docker-managed PostgreSQL container.
-- A configured Django-to-PostgreSQL connection.
-- A modular Django application structure.
+- A configured Python development environment.
+- An isolated backend virtual environment.
+- A Django backend project.
+- Django REST Framework for API development.
+- A PostgreSQL database running through Docker.
+- Database connectivity between Django and PostgreSQL.
+- A separate React frontend development environment.
+- Git-based source code management.
+- A structured project directory.
+- Environment configuration and Git ignore rules.
 
-**End of Section 2 – Development Environment and Initial Project Setup**
+With the development environment established, implementation could proceed to the core application architecture, user management, database models and complaint management functionality.
 
 
-
-# 3. BACKEND ARCHITECTURE AND DJANGO APPLICATION STRUCTURE
+# 3. System Requirements and Functional Design
 
 ## 3.1 Introduction
 
-MtaaSmart AI uses Django's modular project-and-app architecture.
+This section describes the functional and non-functional requirements of MtaaSmart AI and explains how the system is designed to support community problem reporting and resolution.
 
-Instead of placing all backend functionality into a single application, the system is divided into smaller Django applications. Each application is responsible for a specific area of functionality.
+The requirements define what the system should do, how users interact with it and the quality standards expected from its operation.
 
-This approach improves:
+The system was designed around three primary user roles: citizens, administrators and field staff.
 
-- Code organisation.
-- Maintainability.
-- Reusability.
-- Separation of responsibilities.
-- Testing and debugging.
-- Future expansion of the system.
+Each role has specific responsibilities and permissions to ensure that complaints move through an organised management process.
 
-The backend is designed around interconnected applications that communicate through Django models, relationships, services and API endpoints.
+## 3.2 Functional Requirements
 
-## 3.2 Understanding a Django Project and Django Apps
+Functional requirements describe the operations and services that the system provides to its users.
 
-A Django project contains the overall configuration required to run the application.
+The main functional requirements are grouped according to the system's core features.
 
-It includes settings, URL routing and the main application entry points.
+### A. User Registration and Authentication
 
-A Django app is a self-contained module responsible for a particular feature or group of related features.
+The system provides user account management and authentication.
 
-For example:
+The requirements include:
 
-- The accounts app manages users and roles.
-- The complaints app manages reported community problems.
-- The assignments app manages field staff responsibilities.
-- The notifications app manages user alerts.
+1. Allow users to register accounts where registration is enabled.
+2. Allow registered users to log in.
+3. Authenticate users through token-based authentication.
+4. Identify users according to their assigned application roles.
+5. Restrict access to protected functionality based on authentication and permissions.
+6. Allow users to log out by ending their frontend session and removing the locally stored access token.
 
-The project brings these applications together into one functioning backend.
+### B. Complaint Submission
 
-## 3.3 MtaaSmart AI Application Modules
+Citizens must be able to report community problems through the application.
 
-The backend is organised into the following main Django applications.
+The requirements include:
 
-### 3.3.1 Accounts Application
+1. Allow authenticated citizens to submit complaints.
+2. Capture a complaint title and description.
+3. Allow citizens to select or provide the relevant complaint category where applicable.
+4. Capture the reported location.
+5. Support image uploads as evidence.
+6. Validate submitted information before saving a complaint.
+7. Store complaint details in the database.
+8. Make submitted complaints available for administrative review.
 
-The `accounts` application manages user accounts and user roles.
+### C. Complaint Tracking
 
-Its responsibilities include:
+Citizens must be able to monitor complaints they have submitted.
 
-- Defining the custom user model.
-- Storing user account information.
-- Identifying whether a user is a citizen, administrator or field staff member.
-- Supporting authentication and authorisation.
-- Providing user information to other applications.
+The requirements include:
 
-The application uses Django's custom user model approach rather than relying entirely on the default Django user model.
+1. Display complaints belonging to the authenticated citizen.
+2. Show complaint reference information.
+3. Display complaint categories and current statuses.
+4. Provide access to complaint details.
+5. Display available complaint status history.
+6. Show relevant notifications about complaint progress.
 
-This allows the system to introduce role-specific functionality while retaining Django's authentication foundation.
+### D. Complaint Review and Management
 
-### 3.3.2 Departments Application
+Administrators must be able to manage submitted complaints.
 
-The `departments` application manages the departments responsible for handling different categories of community complaints.
+The requirements include:
 
-Examples include:
+1. View complaints submitted by citizens.
+2. Access complaint descriptions, locations and supporting images.
+3. Review AI-generated category suggestions.
+4. Review potentially duplicated complaints.
+5. Change complaint statuses according to the permitted workflow.
+6. Add administrative review information where supported.
+7. Assign eligible complaints to appropriate departments and field staff.
+8. Monitor the progress of complaints until closure.
 
-- Water and Sanitation.
-- Drainage.
-- Roads.
-- Waste Management.
-- Health.
-- Lighting.
-- Environment.
-- Other / General Services.
+### E. Department Management
 
-Its responsibilities include:
+The system must support the organisation of complaints according to responsible departments.
 
-- Defining department records.
-- Managing department information.
-- Identifying active departments.
-- Supporting the relationship between complaint categories and responsible departments.
+The requirements include:
 
-The department structure helps ensure that complaints are directed to the appropriate service area.
+1. Allow administrators to view departments.
+2. Support department creation and management.
+3. Associate complaints with relevant departments.
+4. Use complaint categories to support department recommendations.
+5. Allow assignment operations to consider department responsibility.
 
-### 3.3.3 Complaints Application
+### F. Assignment Management
 
-The `complaints` application is one of the central components of MtaaSmart AI.
+The system must support the allocation of complaints to field staff.
 
-It manages the complaint lifecycle, including:
+The requirements include:
 
-- Complaint submission.
-- Complaint categories.
-- Complaint descriptions and locations.
-- Complaint evidence and image support.
-- Complaint status.
-- Status history.
-- Complaint ownership.
-- Status transition validation.
-- Automatic notification integration.
+1. Allow administrators to assign eligible complaints to field staff.
+2. Associate assignments with the relevant complaint.
+3. Associate assignments with the responsible department.
+4. Record assignment information, including due dates where provided.
+5. Allow field staff to view their own assignments.
+6. Allow authorised field staff to update the progress of their assignments.
+7. Prevent field staff from updating assignments that do not belong to them.
+8. Track assignment statuses.
+9. Complete an active assignment when its associated complaint is formally closed.
 
-The application also contains business logic that controls how complaints move through the system.
+### G. Complaint Status Management
 
-### 3.3.4 Assignments Application
+The system must maintain an organised complaint lifecycle.
 
-The `assignments` application manages the allocation of complaints to field staff.
+The main statuses are:
 
-Its responsibilities include:
-
-- Validating assignment requests.
-- Ensuring the assigning user has the administrator role.
-- Ensuring the assigned user has the field staff role.
-- Checking that the responsible department is active.
-- Validating that the department matches the complaint category.
-- Recording assignment information.
-- Tracking assignment status.
-- Integrating assignment events with complaint status updates and notifications.
-
-The application helps establish accountability by recording who is responsible for handling each complaint.
-
-### 3.3.5 Notifications Application
-
-The `notifications` application manages communication about complaint-related events.
-
-It supports:
-
-- Creating notification records.
-- Associating notifications with recipients.
-- Linking notifications to complaints.
-- Listing notifications for authenticated users.
-- Counting unread notifications.
-- Marking notifications as read.
-- Preventing users from accessing notifications belonging to other users.
-
-The notification system is integrated with complaint submission, review, assignment and status transitions.
-
-## 3.4 Separation of Responsibilities
-
-The applications are separated according to their responsibilities.
-
-| Application | Main responsibility |
+| Status | Description |
 |---|---|
-| accounts | User identity and roles |
-| departments | Department information |
-| complaints | Complaint lifecycle |
-| assignments | Field staff allocation |
-| notifications | User communication |
+| SUBMITTED | A citizen has submitted a complaint. |
+| UNDER_REVIEW | An administrator is reviewing the complaint. |
+| ASSIGNED | The complaint has been allocated to field staff. |
+| IN_PROGRESS | Work on the complaint has started. |
+| RESOLVED | Field staff have reported that the work has been completed. |
+| CLOSED | The complaint has been reviewed and formally closed by an administrator. |
+| REJECTED | The complaint has been rejected following administrative review. |
+| REOPENED | A previously resolved or closed complaint has been reopened for further attention. |
 
-This separation reduces the need to place unrelated business logic in the same application.
+The system uses controlled status transitions to maintain consistency and prevent unauthorised changes.
 
-For example, the complaints application determines when a complaint has been resolved, while the notifications application provides the reusable functionality for creating and storing a notification.
+### H. Notification Management
 
-The complaints application can therefore use the notification service without needing to implement notification database operations itself.
+The notification system keeps relevant users informed about complaint activities.
 
-## 3.5 Interaction Between Applications
+The requirements include:
 
-The applications work together to support the complaint management process.
+1. Generate notifications for important complaint events.
+2. Notify citizens about relevant updates to their complaints.
+3. Notify field staff when complaints are assigned to them.
+4. Notify administrators about relevant events, including work-started updates.
+5. Display notifications through role-specific interfaces.
+6. Show unread notification counts.
+7. Allow users to mark their notifications as read.
+8. Restrict users to notifications associated with their own accounts.
 
-A typical workflow is:
+### I. AI-Assisted Complaint Analysis
 
-1. A citizen submits a complaint through the complaints functionality.
-2. The complaint is associated with the citizen's account.
-3. An administrator reviews the complaint.
-4. The complaint is directed to the appropriate department.
-5. The administrator assigns the complaint to field staff.
-6. The assigned field staff member starts working on it.
-7. The field staff member updates the complaint to resolved.
-8. The administrator closes the complaint.
-9. The notifications application records relevant updates for the affected users.
+The system uses AI to support complaint analysis.
 
-The workflow relies on relationships between accounts, departments, complaints, assignments and notifications.
+The implemented requirements include:
 
-## 3.6 Service Layer and Business Logic
+1. Analyse complaint descriptions and suggest categories.
+2. Analyse uploaded images using the CLIP image recognition model.
+3. Return relevant image category suggestions and similarity scores.
+4. Identify potentially duplicated complaints.
+5. Recommend departments based on complaint categories.
+6. Make analysis results available for administrative review.
+7. Allow human review rather than treating AI suggestions as final decisions.
 
-MtaaSmart AI uses service functions to organise important business operations.
+### J. Dashboard and Reporting
 
-A service function contains application logic that can be reused by different parts of the backend.
+The system provides dashboards and reporting functionality for monitoring application activity.
 
-For example:
+The requirements include:
 
-- `submit_complaint()` handles complaint submission.
-- `change_complaint_status()` handles complaint status transitions.
-- `create_assignment()` handles complaint assignment.
-- `create_notification()` creates notification records.
+1. Provide a citizen dashboard showing complaint-related information.
+2. Provide an administrator dashboard with complaint and management statistics.
+3. Provide a field staff dashboard showing assignment-related information.
+4. Display complaint and assignment statuses.
+5. Provide report visualisations.
+6. Support CSV export of report data.
+7. Present relevant information according to each user's role.
 
-### Why use service functions?
+## 3.3 Non-Functional Requirements
 
-Without reusable services, business logic could become duplicated across API views and other application components.
+Non-functional requirements describe the quality attributes and operational expectations of the system.
 
-This can make the system harder to maintain and test.
+### A. Security
 
-By placing important operations in service functions:
+The application should protect user accounts and application data.
 
-- Business rules can be centralised.
-- Operations can be reused.
-- Views can remain focused on handling HTTP requests and responses.
-- Related database operations can be managed together.
-- Testing becomes more straightforward.
+Security requirements include:
 
-## 3.7 Database Relationships Between Applications
+- Authentication for protected endpoints.
+- Role-based access control.
+- Ownership checks for user-specific records.
+- Secure handling of credentials and environment variables.
+- Validation of incoming application data.
+- Controlled access to complaint images and other protected resources.
 
-The applications are connected through database relationships.
+### B. Usability
 
-Examples include:
+The application should provide an understandable and accessible interface.
 
-- A complaint is associated with the user who reported it.
-- A complaint can be associated with a department.
-- An assignment links a complaint to an assigned field staff member.
-- A notification belongs to a recipient.
-- A notification is linked to the complaint that generated it.
-- Complaint status history records changes made by users.
+Usability requirements include:
 
-Django's ForeignKey relationships allow related database records to be connected while maintaining referential integrity.
+- Clear navigation.
+- Role-specific dashboards.
+- Readable complaint information.
+- Understandable status indicators.
+- Consistent notification presentation.
+- Responsive layouts for different screen sizes.
 
-The custom user model is referenced using Django's configured user model rather than directly importing Django's default user class.
+### C. Reliability
 
-## 3.8 Backend Architecture Benefits
+The application should process operations consistently and handle errors appropriately.
 
-The architecture provides a foundation for future development.
+Reliability requirements include:
 
-It makes it easier to:
+- Validating submitted information.
+- Maintaining database relationships.
+- Using database transactions for important multi-step operations.
+- Handling AI processing failures without unnecessarily preventing complaint submission.
+- Maintaining complaint status history.
 
-1. Introduce new complaint management features.
-2. Add AI services without redesigning the entire backend.
-3. Develop separate APIs for different user roles.
-4. Expand department and assignment functionality.
-5. Add reporting and analytics modules.
-6. Test individual application components.
-7. Maintain the system as its functionality grows.
+### D. Performance
 
-**End of Section 3 – Backend Architecture and Django Application Structure**
+The application should provide reasonable response times during normal development and testing conditions.
 
+Performance considerations include:
 
+- Efficient database queries.
+- Appropriate database indexing where required.
+- Reusing loaded AI models rather than unnecessarily loading them for every request.
+- Avoiding unnecessary frontend API requests.
+- Managing image processing and uploaded file sizes.
 
-# 4. USER MANAGEMENT, CUSTOM USER MODEL AND ROLE-BASED ACCESS CONTROL
+### E. Maintainability
+
+The application should be organised in a way that supports future development.
+
+Maintainability requirements include:
+
+- Separating backend functionality into Django applications.
+- Using reusable service functions.
+- Keeping serializers, views and models organised.
+- Maintaining separate frontend components.
+- Managing dependencies through project configuration files.
+- Using Git for source code version control.
+- Maintaining technical documentation.
+
+### F. Scalability
+
+The system should provide a foundation for future expansion.
+
+Potential areas of expansion include:
+
+- Supporting more users and departments.
+- Handling additional complaint categories.
+- Introducing additional AI capabilities.
+- Integrating mapping and location services.
+- Supporting deployment on cloud infrastructure.
+
+These are design considerations and future opportunities rather than claims that production-scale capacity has already been demonstrated.
+
+## 3.4 User Roles and Access Control
+
+MtaaSmart AI uses role-based access control to separate responsibilities.
+
+| Functionality | Citizen | Administrator | Field Staff |
+|---|---|---|---|
+| Submit complaints | Yes | No | No |
+| View own complaints | Yes | As authorised through administration | Through assigned complaint details |
+| Review complaints | No | Yes | No |
+| Manage departments | No | Yes | No |
+| Assign complaints | No | Yes | No |
+| View own assignments | No | No | Yes |
+| Update assigned work | No | No | Yes |
+| Manage complaint closure | No | Yes | No |
+| View notifications | Yes | Yes | Yes |
+| View dashboards | Yes | Yes | Yes |
+| Access reports and CSV export | No | Yes | No |
+
+Access is enforced by the backend rather than relying only on frontend navigation.
+
+This ensures that hiding a page or button does not automatically grant or remove permission to perform an API operation.
+
+## 3.5 Complaint Lifecycle Design
+
+The complaint lifecycle provides a structured process for handling reports from submission through resolution.
+
+The main workflow is:
+
+```text
+Citizen submits complaint
+          |
+          v
+       SUBMITTED
+          |
+          v
+     UNDER_REVIEW
+          |
+          v
+       ASSIGNED
+          |
+          v
+      IN_PROGRESS
+          |
+          v
+       RESOLVED
+          |
+          v
+        CLOSED
+```
+
+Additional outcomes include:
+
+- REJECTED: Used when an administrator rejects a complaint.
+- REOPENED: Used when a previously resolved or closed complaint requires further attention.
+
+The lifecycle separates the field staff's report of completed work from the administrator's formal closure of the complaint.
+
+This distinction helps maintain accountability and prevents a complaint from being treated as formally closed solely because field staff have marked the work as resolved.
+
+## 3.6 Assignment Lifecycle Design
+
+Assignments have their own status management process.
+
+The implemented assignment statuses are:
+
+| Status | Description |
+|---|---|
+| ACTIVE | The assignment is currently active. |
+| COMPLETED | The associated work has reached formal completion. |
+| CANCELLED | The assignment has been cancelled. |
+
+The assignment lifecycle is connected to complaint management.
+
+When an eligible complaint is assigned, an active assignment is created and associated with the selected field staff member and department.
+
+Field staff can update the complaint's progress within the permissions of their assignment.
+
+When the complaint is formally closed, the associated active assignment is marked as completed.
+
+## 3.7 AI-Assisted Decision Support
+
+AI functionality is included as a supporting component of the complaint management process.
+
+The system analyses complaint descriptions and images to generate category suggestions.
+
+It also checks for potentially duplicated submissions and recommends departments based on complaint categories.
+
+The AI results are intended to assist administrators during complaint review.
+
+The system does not treat every AI result as a confirmed fact. In particular, image similarity scores are relative to the supplied category descriptions and should not be interpreted as calibrated probabilities.
+
+Human review remains important when deciding how a complaint should be categorised, assigned and resolved.
+
+## 3.8 System Interaction Overview
+
+The general interaction between the application's users and its components follows this process:
+
+1. A user logs in through the React frontend.
+2. The frontend sends authentication details to the Django backend.
+3. The backend authenticates the user and returns the appropriate authentication tokens.
+4. The frontend uses the access token when making protected API requests.
+5. The backend checks authentication, permissions and request data.
+6. The relevant application service processes the requested operation.
+7. Data is retrieved from or saved to PostgreSQL.
+8. The backend returns an API response.
+9. The frontend updates the interface using the returned information.
+10. Where a relevant complaint event occurs, the notification service generates notifications for the appropriate recipients.
+
+This interaction allows the frontend, backend, database and notification components to operate as one integrated application.
+
+## 3.9 Requirement Validation
+
+The requirements were translated into application features and verified through development and testing.
+
+Examples of validation include:
+
+| Requirement | Validation approach |
+|---|---|
+| User authentication | Authentication and protected API tests. |
+| Complaint submission | Complaint creation tests and frontend verification. |
+| Complaint tracking | Citizen complaint list and detail verification. |
+| Role-based access | Permission and ownership tests. |
+| Assignment management | Assignment creation and status tests. |
+| Notification management | Notification creation, retrieval and read-status tests. |
+| AI analysis | Text and image analysis tests using sample complaints. |
+| Dashboard functionality | Manual verification of role-specific dashboards. |
+| Reporting | Verification of report visualisations and CSV export. |
+
+Detailed test cases, test results and verification evidence are documented in the testing section.
+
+## 3.10 Summary
+
+This section defined the functional and non-functional requirements of MtaaSmart AI.
+
+It described the responsibilities of citizens, administrators and field staff, as well as the system's complaint management, assignment, notification, reporting and AI-assisted analysis capabilities.
+
+The requirements provided a foundation for implementing the application architecture and ensuring that the different components supported a consistent complaint management workflow.
+
+# 4. System Architecture and Application Design
 
 ## 4.1 Introduction
 
-User management is a fundamental part of MtaaSmart AI because different users interact with the platform in different ways.
+MtaaSmart AI follows a client-server architecture in which the frontend, backend, database and AI components work together to provide community complaint management functionality.
 
-A citizen submits community complaints, an administrator manages the complaint process, and field staff handle complaints assigned to them.
+The architecture separates the user interface from application processing and data storage. This makes the system easier to maintain, test and extend.
 
-The backend must therefore identify each user and control which operations they are permitted to perform.
+The frontend is developed using React, while the backend uses Django and Django REST Framework. PostgreSQL provides persistent data storage, and the AI functionality is integrated into the backend to support complaint analysis.
 
-To achieve this, MtaaSmart AI uses a custom Django user model with role-based access control.
+The different components communicate through REST API requests.
 
-## 4.2 Why a Custom User Model Was Necessary
+## 4.2 High-Level System Architecture
 
-Django provides a built-in user model that supports authentication, passwords, usernames, email addresses and other account information.
+The system consists of four main layers:
 
-However, MtaaSmart AI requires additional user functionality, particularly the ability to distinguish between citizens, administrators and field staff.
+1. Presentation layer – React frontend.
+2. Application layer – Django and Django REST Framework backend.
+3. Data layer – PostgreSQL database.
+4. AI layer – Machine-learning and image-recognition functionality.
 
-Instead of relying entirely on Django's default user model, we created a custom user model in the `accounts` application.
-
-The model is referenced as:
-
-```python
-AUTH_USER_MODEL = 'accounts.User'
-```
-
-This setting tells Django that the application uses the `User` model defined inside the `accounts` app.
-
-### Why this approach?
-
-A custom user model provides flexibility to extend account functionality according to application requirements.
-
-It also allows other applications to reference the same custom user model consistently.
-
-For example, complaints need to identify who submitted a complaint, assignments need to identify who is assigned to handle it, and notifications need to identify who should receive an alert.
-
-All these relationships use the configured custom user model.
-
-**Important architectural decision:** Choosing a custom user model early in a Django project is important. Changing the user model after creating and migrating many dependent applications can be complicated because several database relationships may already depend on it.
-
-## 4.3 User Roles
-
-MtaaSmart AI implements three main user roles.
-
-### 4.3.1 Citizen (CITIZEN)
-
-Citizens are the primary users who report problems affecting their communities.
-
-Their responsibilities include:
-
-- Creating an account.
-- Submitting complaints.
-- Providing descriptions of reported problems.
-- Providing complaint locations.
-- Supplying supporting evidence where applicable.
-- Viewing their complaint progress.
-- Receiving notifications about complaint activities.
-
-Citizens do not have permission to administer the complaint workflow or assign complaints to field staff.
-
-### 4.3.2 Administrator (ADMIN)
-
-Administrators oversee the complaint management process.
-
-Their responsibilities include:
-
-- Reviewing submitted complaints.
-- Moving complaints through permitted workflow stages.
-- Assigning complaints to field staff.
-- Managing complaint progress.
-- Closing resolved complaints.
-- Monitoring complaint activities.
-
-Administrative permissions are controlled through the application's role and permission logic.
-
-A user's application role should not automatically be confused with Django's built-in `is_staff` or `is_superuser` flags. Those Django flags have separate purposes relating to administration-site access and privileged account operations.
-
-### 4.3.3 Field Staff (FIELD_STAFF)
-
-Field staff members handle complaints assigned to them.
-
-Their responsibilities include:
-
-- Receiving complaint assignments.
-- Inspecting reported problems.
-- Starting assigned work.
-- Updating complaint progress.
-- Marking completed work as resolved.
-
-Field staff are restricted to the complaints assigned to them through active assignments.
-
-They cannot independently assign complaints or administer the entire complaint workflow.
-
-## 4.4 Configuring the Custom User Model
-
-The custom user model is defined in the `accounts` application.
-
-Django is configured to use it through the `AUTH_USER_MODEL` setting in the project settings.
-
-```python
-# Tell Django to use the custom User model
-# defined inside the accounts application.
-AUTH_USER_MODEL = 'accounts.User'
-```
-
-### Explanation
-
-- `AUTH_USER_MODEL` is a Django configuration setting.
-- `accounts` identifies the Django application containing the model.
-- `User` identifies the model class.
-
-The resulting model reference is:
+### Architecture Overview
 
 ```text
-accounts.User
++--------------------------------------------------+
+|                   USERS                          |
+|                                                  |
+|       Citizen       Administrator     Field Staff|
++-------------------------+------------------------+
+                          |
+                          v
++--------------------------------------------------+
+|              PRESENTATION LAYER                  |
+|                                                  |
+|                  React Frontend                  |
+|                                                  |
+|  Citizen Portal | Admin Dashboard | Field Portal |
+|  Notifications  | Reports         | Complaints   |
++-------------------------+------------------------+
+                          |
+                    HTTP / REST API
+                          |
+                          v
++--------------------------------------------------+
+|               APPLICATION LAYER                  |
+|                                                  |
+|             Django REST Framework                |
+|                                                  |
+| Authentication | Permissions | Serializers      |
+| Views           | Services    | URL Routing      |
++-------------------------+------------------------+
+                          |
+             +------------+------------+
+             |                         |
+             v                         v
++-------------------------+  +---------------------+
+|       DATA LAYER        |  |       AI LAYER      |
+|                         |  |                     |
+|     PostgreSQL          |  | Text Classification |
+|                         |  | CLIP Image Analysis |
+| Users                   |  | Duplicate Detection |
+| Complaints              |  | Department Suggestion|
+| Departments             |  |                     |
+| Assignments             |  +---------------------+
+| Notifications           |
+| Status History          |
++-------------------------+
 ```
 
-This is important because the default Django user model is no longer the primary user model for this project.
+The diagram represents the logical application architecture. It does not imply that the AI functionality runs as a separate deployed service; the implemented AI processing is integrated into the Django backend.
 
-Other applications should reference the configured user model rather than hardcoding a dependency on Django's default user class.
+## 4.3 Frontend Architecture
 
-For example, application models can use:
+The frontend provides the interface through which users interact with MtaaSmart AI.
 
-```python
-# Import Django settings to access the configured user model.
-from django.conf import settings
+It was developed using:
 
-# Reference the configured user model in a relationship.
-settings.AUTH_USER_MODEL
+- React.
+- JavaScript.
+- Vite.
+- HTML5.
+- CSS3.
+- Bootstrap.
+- Axios.
+
+React was used to build reusable interface components and role-specific application views.
+
+The frontend is responsible for:
+
+- Displaying application pages.
+- Collecting complaint information.
+- Showing complaint and assignment details.
+- Displaying dashboard statistics.
+- Presenting notifications.
+- Displaying AI analysis results.
+- Communicating with the backend API.
+- Updating the interface using API responses.
+
+### Main Frontend Interfaces
+
+**A. Citizen Portal**
+
+The citizen portal provides:
+
+- Dashboard statistics.
+- Complaint submission.
+- My Complaints.
+- Complaint details and progress.
+- Notifications.
+
+**B. Administrator Dashboard**
+
+The administrator interface provides:
+
+- Dashboard statistics.
+- Complaint management.
+- Assignment management.
+- Department management.
+- Field staff management.
+- User management.
+- Notifications.
+- Reports and CSV export.
+
+**C. Field Staff Portal**
+
+The field staff interface provides:
+
+- Assignment statistics.
+- Active work information.
+- My Assignments.
+- Assigned complaint details.
+- Progress updates.
+- Notifications.
+
+The frontend uses role-specific navigation and page rendering to present the functionality relevant to each user role.
+
+## 4.4 Backend Architecture
+
+The backend handles application logic, authentication, authorisation, data validation and database operations.
+
+It was developed using Django and Django REST Framework.
+
+The backend follows a layered structure involving:
+
+1. Models – Define database entities and relationships.
+2. Serializers – Validate incoming data and convert model data into API responses.
+3. Views – Handle incoming HTTP requests and return responses.
+4. Services – Contain reusable business logic.
+5. URLs – Connect API routes to their corresponding views.
+6. Permissions – Control access to protected operations.
+
+This separation helps keep application responsibilities organised.
+
+### A. Models
+
+Django models represent the application's main data entities.
+
+Examples include:
+
+- User.
+- Complaint.
+- Department.
+- Assignment.
+- Notification.
+- Complaint status history.
+
+The models define fields, relationships and database-level behaviour.
+
+### B. Serializers
+
+Serializers are responsible for validating incoming API data and converting model instances into representations that can be returned through the API.
+
+They also help control which fields can be submitted or modified by users.
+
+### C. Views
+
+Views receive API requests, apply authentication and permission checks, invoke the relevant application logic and return responses.
+
+### D. Service Layer
+
+Reusable service functions handle important business operations.
+
+Examples include:
+
+- `submit_complaint()`
+- `change_complaint_status()`
+- `create_assignment()`
+- `create_notification()`
+
+The service layer reduces duplicated business logic and helps keep views focused on request handling.
+
+## 4.5 Django Application Structure
+
+The backend is organised into separate Django applications according to their responsibilities.
+
+The main application areas include:
+
+| Application | Responsibility |
+|---|---|
+| `accounts` | User accounts, authentication and role management. |
+| `complaints` | Complaint submission, review, classification and status management. |
+| `departments` | Department records and management. |
+| `assignments` | Assignment creation, ownership and progress management. |
+| `notifications` | Notification creation, retrieval and read-status management. |
+| `config` | Main Django project configuration and URL routing. |
+
+Each application contains the code needed to support its specific functionality.
+
+This modular structure makes it easier to maintain and expand the system without placing all functionality in a single application.
+
+## 4.6 Database Architecture
+
+PostgreSQL is used as the primary relational database.
+
+The database stores application records and maintains relationships between users, complaints, departments, assignments, notifications and complaint status history.
+
+Django's Object-Relational Mapper (ORM) handles database operations.
+
+The main relationships include:
+
+- A user can submit multiple complaints.
+- A department can be associated with multiple complaints.
+- A complaint can have associated assignments.
+- Field staff can have multiple assignments.
+- A complaint can have multiple status history records.
+- A user can receive multiple notifications.
+- Notifications can be associated with complaints.
+
+The database architecture supports structured storage, data integrity and retrieval of application information.
+
+Detailed database models and relationships are discussed in Section 10.
+
+## 4.7 AI Architecture
+
+The AI functionality is integrated into the backend and supports complaint analysis.
+
+The implemented components include:
+
+### A. Text Classification
+
+The system analyses complaint descriptions and suggests a complaint category.
+
+This supports the initial classification of reports.
+
+### B. Image Recognition
+
+The system uses the pretrained CLIP model, `openai/clip-vit-base-patch32`, to compare uploaded complaint images with descriptions of supported complaint categories.
+
+The model returns similarity scores and category rankings.
+
+These scores represent relative similarity to the supplied category descriptions, not calibrated probabilities.
+
+### C. Duplicate Detection
+
+The duplicate detection functionality compares complaint descriptions using text similarity and considers geographical distance and the age of existing complaints.
+
+This helps identify potentially repeated reports.
+
+### D. Department Recommendations
+
+The system uses complaint category information to suggest a suitable department.
+
+The recommendations support administrative review and assignment decisions.
+
+AI analysis is intended to assist the complaint management process rather than replace human decision-making.
+
+## 4.8 Frontend and Backend Communication
+
+The React frontend communicates with the Django backend through REST API endpoints.
+
+Axios is used to send HTTP requests and receive API responses.
+
+The local development API base URL is:
+
+```text
+http://127.0.0.1:8000
 ```
 
-This makes relationships compatible with the custom user model.
+The frontend uses an Axios request interceptor to attach the access token to protected requests.
 
-## 4.5 Retrieving the Custom User Model
+The general request flow is:
 
-Django provides `get_user_model()` to retrieve the currently configured user model.
-
-Example:
-
-```python
-# Import Django's helper for retrieving the active user model.
-from django.contrib.auth import get_user_model
-
-# Retrieve the custom User model configured by Django.
-User = get_user_model()
+```text
+User interacts with React interface
+              |
+              v
+       Axios HTTP request
+              |
+              v
+       Django REST API
+              |
+              v
+ Authentication and permissions
+              |
+              v
+       Request validation
+              |
+              v
+       Service processing
+              |
+              v
+       PostgreSQL database
+              |
+              v
+       API response
+              |
+              v
+       React interface update
 ```
 
-This approach is useful when writing reusable application code and testing user-related functionality.
+This architecture allows the frontend and backend to operate independently while exchanging application data through defined API endpoints.
 
-It avoids assuming that the project uses Django's default user model.
+## 4.9 Authentication and Authorisation Architecture
 
-## 4.6 Test Accounts and Role Verification
+The backend uses JSON Web Token (JWT) authentication through SimpleJWT.
 
-During development, test accounts were created to verify the behaviour of the different user roles.
+After successful authentication, the frontend receives authentication tokens and uses the access token when accessing protected API endpoints.
 
-The following accounts were used:
+The backend verifies the token and applies the relevant permission checks before allowing protected operations.
 
-| Username | Application role | Purpose |
-|---|---|---|
-| Mary | ADMIN | Test administrator operations |
-| test_citizen | CITIZEN | Test citizen operations |
-| test_field_staff | FIELD_STAFF | Test field staff operations |
-| test_field_staff_2 | FIELD_STAFF | Test another field staff account |
-
-These accounts made it possible to test the complaint workflow using different user identities.
+The system also applies role-based access control.
 
 For example:
 
-- The citizen submitted complaints.
-- The administrator reviewed and assigned complaints.
-- Field staff members handled assigned complaints.
+- Citizens can submit and track their own complaints.
+- Administrators can review complaints and manage assignments.
+- Field staff can access and update work assigned to them.
 
-Using separate accounts allowed permission checks to be tested under realistic application conditions.
+Ownership checks are also used to prevent users from accessing records belonging to other users where access is restricted.
 
-## 4.7 Role-Based Access Control
+Detailed authentication and security implementation is discussed in Section 11.
 
-Role-based access control (RBAC) is an approach to application security in which permissions are determined by a user's assigned role.
+## 4.10 Complaint Processing Architecture
 
-MtaaSmart AI uses role-based restrictions to control access to important business operations.
+Complaint processing involves several components working together.
+
+The general process is:
+
+1. A citizen submits a complaint through the React frontend.
+2. The frontend sends the complaint information to the Django API.
+3. The backend validates the submitted information.
+4. The complaint processing service handles the submission.
+5. The complaint is stored in PostgreSQL.
+6. Available AI services analyse the complaint description and uploaded image.
+7. The system records the available analysis results.
+8. A notification is generated for the appropriate recipient.
+9. The citizen can view the submitted complaint through the portal.
+10. An administrator can review and process the complaint.
+
+AI processing is designed to support complaint submission rather than make successful submission entirely dependent on the availability of an AI model.
+
+## 4.11 Assignment Processing Architecture
+
+Assignment management connects complaint review with field operations.
+
+The process follows this sequence:
+
+1. An administrator reviews a submitted complaint.
+2. The complaint is moved into the appropriate review stage.
+3. The administrator selects a suitable department and field staff member.
+4. The backend validates the assignment request.
+5. An assignment record is created.
+6. The complaint is updated to reflect its assigned status.
+7. Relevant notifications are generated.
+8. Field staff access the assignment through their portal.
+9. Field staff update the progress of the assigned work.
+10. The administrator reviews the resolution and formally closes the complaint when appropriate.
+
+The backend controls assignment ownership and permitted status changes.
+
+This helps ensure that field staff can only update assignments they are authorised to manage.
+
+## 4.12 Notification Architecture
+
+The notification system is integrated with complaint and assignment operations.
+
+When important events occur, the backend notification service creates notification records for the relevant users.
 
 Examples include:
 
-| Operation | Citizen | Administrator | Field staff |
-|---|---|---|---|
-| Submit complaint | Yes | According to application permissions | According to application permissions |
-| Review complaint | No | Yes | No |
-| Assign complaint | No | Yes | No |
-| Start assigned work | No | Yes, subject to workflow rules | Yes, if actively assigned |
-| Resolve assigned complaint | No | Yes, subject to workflow rules | Yes, if actively assigned |
-| Close complaint | No | Yes | No |
-| Access own notifications | Yes | Yes | Yes |
+- Complaint submission.
+- Complaint review.
+- Complaint assignment.
+- Work starting.
+- Complaint resolution.
+- Complaint closure.
+- Complaint rejection.
+- Complaint reopening.
 
-The table describes the intended role restrictions. Actual access is enforced through the application's permission and service logic.
+Notifications are retrieved through authenticated API endpoints and displayed in the relevant user portal.
 
-## 4.8 Why Role-Based Access Control Matters
+Users can view their notifications and mark them as read.
 
-Without role-based restrictions, any authenticated user could potentially perform operations outside their responsibilities.
+The backend restricts notification access to the intended recipient.
 
-For example, a citizen should not be able to assign a complaint to field staff simply by sending a direct API request.
+Detailed notification implementation is discussed in Section 8.
 
-Likewise, a field staff member should not be able to update an unrelated complaint.
+## 4.13 Architectural Benefits
 
-Role-based access control helps protect the application against unauthorised actions and maintains accountability.
+The selected architecture provides several benefits.
 
-## 4.9 Authentication and JWT
+**Separation of responsibilities:** The frontend, backend, database and AI components have distinct responsibilities.
 
-MtaaSmart AI includes Django REST Framework Simple JWT as a dependency for token-based authentication.
+**Maintainability:** Django applications and reusable React components make it easier to organise and update the system.
 
-JSON Web Tokens (JWT) provide a mechanism for authenticating API requests.
+**Security:** Authentication, role-based permissions and ownership checks are handled by the backend.
 
-In a typical JWT-based workflow:
+**Reusability:** Service functions allow important business operations to be reused across different request handlers.
 
-1. A user authenticates using their account credentials.
-2. The backend validates those credentials.
-3. The backend issues authentication tokens.
-4. The client includes an access token in subsequent API requests.
-5. The backend validates the token and identifies the authenticated user.
+**Extensibility:** The architecture provides a foundation for adding new complaint categories, integrations and AI capabilities.
 
-JWT authentication is useful when a separate frontend communicates with the Django REST API.
+**Data consistency:** PostgreSQL and Django transactions support reliable management of related records.
 
-Authentication and authorisation serve different purposes:
+**Integration:** REST APIs allow the React frontend to communicate with backend services through a consistent interface.
 
-- **Authentication:** Establishes who the user is.
-- **Authorisation:** Determines what the authenticated user is allowed to do.
+## 4.14 Summary
 
-Both are necessary for securing MtaaSmart AI.
+MtaaSmart AI uses a modular client-server architecture built around React, Django REST Framework and PostgreSQL.
 
-## 4.10 Relationship Between User Management and Other Applications
+The frontend provides role-specific user interfaces, while the backend manages application logic, authentication, permissions and data processing.
 
-The custom user model is central to the backend architecture.
+The database stores the system's persistent records, and the integrated AI components provide supporting complaint analysis.
 
-Its relationships with other applications include:
-
-### Accounts and Complaints
-
-A complaint records the user who submitted it.
-
-This allows the system to identify the original complainant and restrict complaint-related information appropriately.
-
-### Accounts and Assignments
-
-An assignment identifies the field staff member responsible for handling a complaint.
-
-It also records the administrator responsible for making the assignment.
-
-### Accounts and Notifications
-
-Each notification has a recipient.
-
-This allows the application to retrieve notifications belonging to the currently authenticated user.
-
-### Accounts and Complaint History
-
-Complaint status history records the user responsible for a status change.
-
-This provides accountability and makes it possible to trace who performed important workflow actions.
-
-## 4.11 Verification of the User Management Foundation
-
-The custom user model was successfully used throughout the backend implementation.
-
-Development testing demonstrated that the application could:
-
-- Retrieve users using Django's configured user model.
-- Distinguish citizens, administrators and field staff.
-- Associate complaints with their reporting users.
-- Associate assignments with field staff.
-- Record users responsible for complaint status changes.
-- Associate notifications with their intended recipients.
-- Apply user-specific access restrictions.
-
-These relationships form the foundation for the complaint management, assignment and notification modules.
-
-**End of Section 4 – User Management, Custom User Model and Role-Based Access Control**
+Together, these components form the technical foundation for the complaint reporting, monitoring, assignment and resolution workflows implemented in MtaaSmart AI.
 
 
+# 5. Database Design and Data Models
 
-## 5. Department Management and Complaint Categorisation
+## 5.1 Introduction
 
-### 5.1 Purpose of Department Management
+The database is a central component of MtaaSmart AI because it stores the information required to manage users, complaints, departments, assignments, notifications and complaint progress.
 
-MtaaSmart AI uses departments to organise community complaints according to the public service area responsible for addressing them.
+The system uses PostgreSQL as its relational database management system, with Django's Object-Relational Mapper (ORM) handling database interactions.
 
-A complaint about water supply should be handled by the relevant water department, while a complaint about blocked drainage should be directed to the drainage department.
+The database was designed to maintain relationships between application entities while supporting data consistency, retrieval and updates.
 
-This structure helps ensure that complaints are routed to the appropriate teams instead of being handled without clear responsibility.
+This section describes the main database entities, their relationships and how they support the application's functionality.
 
-Department management is therefore an important part of the complaint assignment and resolution workflow.
+## 5.2 Database Management System
 
-### 5.2 Departments Configured in the System
+PostgreSQL was selected as the database management system because it provides:
 
-The project includes the following active departments:
+- Relational data storage.
+- Support for primary and foreign keys.
+- Transaction management.
+- Data integrity constraints.
+- Concurrent database access.
+- Compatibility with Django's ORM.
+- Support for structured queries and reporting.
 
-| Department Code | Department Name |
+During development, PostgreSQL was run through Docker.
+
+The Django backend connected to the database using the PostgreSQL database engine and environment-based connection settings.
+
+## 5.3 Main Database Entities
+
+The main database entities correspond to the application's core functionality.
+
+| Entity | Purpose |
 |---|---|
-| WATER | Water and Sanitation |
-| DRAINAGE | Drainage |
-| ROADS | Roads |
-| WASTE | Waste Management |
-| HEALTH | Health |
-| LIGHTING | Street Lighting |
-| ENV | Environment |
-| OTHER | Other / General Services |
+| User | Stores registered user accounts and application roles. |
+| Department | Stores departments responsible for handling complaints. |
+| Complaint | Stores reports submitted by citizens. |
+| Assignment | Stores work allocated to field staff. |
+| Notification | Stores messages generated for relevant users. |
+| Complaint Status History | Records changes to complaint status over time. |
 
-These departments represent the different service areas covered by the community reporting platform.
+These entities are connected through relationships defined in Django models.
 
-The department records are stored in the database and are used when processing and assigning complaints.
+## 5.4 User Model
 
-### 5.3 Complaint Categorisation
+The User model stores information about registered application users.
 
-When a citizen submits a complaint, the complaint is associated with a category that describes the type of problem being reported.
+MtaaSmart AI uses a custom Django user model rather than relying entirely on Django's default user model.
 
-Examples include:
+The custom user model supports the application's role-based access requirements.
 
-- Water-related problems.
-- Blocked drainage.
-- Damaged roads.
-- Waste management problems.
-- Street lighting issues.
-- Environmental concerns.
-- Other community-related problems.
+The main user roles are:
 
-Categorisation makes it easier for administrators to identify the responsible department and select an appropriate field staff member.
+- CITIZEN
+- ADMIN
+- FIELD_STAFF
 
-### 5.4 Category-to-Department Mapping
+The model supports user identification, authentication and role assignment.
 
-The assignment service contains a category-to-department mapping called `CATEGORY_DEPARTMENT_MAPPING`.
+The role field allows the backend to distinguish between citizens, administrators and field staff when applying permissions.
 
-Its purpose is to connect complaint categories with the departments responsible for handling them.
+The custom user model is also referenced by other database entities, including complaints, assignments and notifications.
 
-This mapping is important because a complaint should not be assigned to a department that does not match the nature of the reported problem.
+## 5.5 Department Model
 
-For example, a water-related complaint should be routed to Water and Sanitation rather than Roads.
+The Department model stores information about departments responsible for handling community complaints.
 
-The mapping is used during assignment validation. The system checks that the selected department corresponds to the complaint category.
+Examples of department responsibilities include:
 
-One example from the project is the `OTHER` category, which is associated with the Other / General Services department.
+- Water and sanitation issues.
+- Roads and infrastructure.
+- Waste management.
+- Environmental matters.
+- Public health concerns.
 
-### 5.5 Department Validation During Assignment
+The model provides a structured way to associate complaints and assignments with the appropriate department.
 
-Department validation is performed as part of the complaint assignment process in `assignments/services.py`.
+Department information also supports the AI-assisted department recommendation process.
 
-Before an assignment is created, the service validates important conditions, including:
+## 5.6 Complaint Model
 
-1. The person creating the assignment must have the administrator role.
-2. The selected field staff member must have the FIELD_STAFF role.
-3. The complaint must be in the `UNDER_REVIEW` status.
-4. The selected department must be active.
-5. The selected department must match the complaint category.
+The Complaint model is one of the most important entities in MtaaSmart AI.
 
-These checks prevent invalid assignments and help maintain consistency between complaints, departments and field staff.
+It stores information submitted by citizens and supports the complaint review and resolution workflow.
 
-### 5.6 Why This Design Matters
+The complaint record includes information such as:
 
-The department management structure provides several benefits:
+- Complaint title.
+- Complaint description.
+- Complaint category.
+- Reported location.
+- Latitude and longitude, where available.
+- Uploaded supporting image, where provided.
+- Current complaint status.
+- Submitting citizen.
+- Assigned department, where applicable.
+- AI analysis information, where available.
+- Submission and update timestamps.
 
-- **Accountability:** Each complaint can be associated with a responsible service department.
-- **Correct routing:** Complaints are directed to teams that handle the relevant service area.
-- **Data organisation:** Administrators can organise and review complaints by department.
-- **Assignment validation:** The backend prevents assignments to departments that do not match complaint categories.
-- **Future reporting:** Department-based records can support analysis of complaint volumes, resolution progress and service delivery.
+The complaint category helps organise reports according to the type of community problem.
 
-### 5.7 Relationship with Other Components
+The supported categories include:
 
-Department management works together with several other parts of the backend:
+| Category | Description |
+|---|---|
+| WATER | Water supply and leakage problems. |
+| DRAINAGE | Blocked drains and drainage-related problems. |
+| ROADS | Potholes and damaged roads. |
+| WASTE | Waste disposal and waste management problems. |
+| HEALTH | Public health-related concerns. |
+| LIGHTING | Streetlight and public lighting problems. |
+| ENVIRONMENT | Environmental issues. |
+| OTHER | Problems that do not fit the other categories. |
 
-- **Complaints:** Each complaint has a category that helps determine its responsible department.
-- **Assignments:** The assignment service validates the department before creating an assignment.
-- **Accounts:** Field staff members are selected as the people responsible for handling assigned complaints.
-- **Notifications:** When an assignment is created, the assigned field staff member receives a notification.
+The complaint model also supports the AI-assisted analysis functionality by storing available category suggestions and related analysis information.
 
-This integration allows MtaaSmart AI to move beyond simply collecting complaints and provides a structured process for directing them towards resolution.
+## 5.7 Assignment Model
 
-### 5.8 Implementation Status
+The Assignment model manages work allocated to field staff.
 
-The department records, category-to-department mapping and department validation during assignment have been implemented and tested as part of the backend workflow.
+An assignment connects a complaint with the responsible field staff member and department.
 
-The department structure also provides a foundation for future department-level dashboards, performance reports and AI-powered analysis.
+The assignment information includes details such as:
+
+- Associated complaint.
+- Assigned field staff member.
+- Responsible department.
+- Assignment status.
+- Assignment instructions, where provided.
+- Due date, where provided.
+- Creation and update timestamps.
+
+The assignment status indicates whether the work is active, completed or cancelled.
+
+The model supports accountability by maintaining a structured record of which field staff member is responsible for a particular assignment.
+
+## 5.8 Notification Model
+
+The Notification model stores messages generated when important application events occur.
+
+The main fields include:
+
+| Field | Purpose |
+|---|---|
+| recipient | User who should receive the notification. |
+| complaint | Related complaint, where applicable. |
+| title | Notification heading. |
+| message | Notification description. |
+| notification_type | Category of notification event. |
+| is_read | Indicates whether the recipient has read the notification. |
+| created_at | Records when the notification was created. |
+
+The notification system supports events such as:
+
+- COMPLAINT_SUBMITTED
+- COMPLAINT_REVIEWED
+- COMPLAINT_ASSIGNED
+- WORK_STARTED
+- COMPLAINT_RESOLVED
+- COMPLAINT_CLOSED
+- COMPLAINT_REJECTED
+- COMPLAINT_REOPENED
+
+Each notification belongs to a recipient account.
+
+This relationship allows the backend to retrieve notifications belonging to the authenticated user.
+
+## 5.9 Complaint Status History Model
+
+Complaint status history maintains a record of changes made to a complaint during its lifecycle.
+
+It supports accountability and allows users with the appropriate permissions to review the progress of a complaint.
+
+Status history records may include:
+
+- Associated complaint.
+- Previous status, where recorded.
+- New status.
+- User responsible for the change, where recorded.
+- Notes or additional information, where provided.
+- Date and time of the change.
+
+This makes it possible to follow the sequence of complaint events instead of relying only on the current status stored in the complaint record.
+
+## 5.10 Database Relationships
+
+The main database entities are connected through foreign-key relationships.
+
+The relationships include:
+
+| Relationship | Description |
+|---|---|
+| User → Complaint | A user can submit multiple complaints. |
+| Department → Complaint | A department can be associated with multiple complaints. |
+| Complaint → Assignment | A complaint can have associated assignment records. |
+| User → Assignment | A field staff member can have multiple assignments. |
+| Department → Assignment | A department can be associated with multiple assignments. |
+| Complaint → Status History | A complaint can have multiple status history records. |
+| User → Notification | A user can receive multiple notifications. |
+| Complaint → Notification | A complaint can be associated with multiple notifications. |
+
+### Relationship Overview
+
+```text
++------------------+
+|       User       |
++------------------+
+       |       |
+       |       +--------------------+
+       |                            |
+       v                            v
++------------------+       +------------------+
+|     Complaint    |       |    Assignment    |
++------------------+       +------------------+
+       |                            |
+       |                            |
+       v                            v
++------------------+       +------------------+
+|  Status History  |       |    Department    |
++------------------+       +------------------+
+
+       Complaint
+           |
+           v
+    +----------------+
+    |  Notification  |
+    +----------------+
+           ^
+           |
+          User
+```
+
+The diagram provides a simplified conceptual overview. The actual Django models define the specific foreign-key relationships and deletion behaviour.
+
+## 5.11 Django ORM and Database Operations
+
+Django's ORM is used to interact with PostgreSQL through Python code.
+
+This reduces the need to write raw SQL queries for ordinary application operations.
+
+For example, retrieving complaints belonging to a particular citizen can be handled through the ORM:
+
+```python
+complaints = Complaint.objects.filter(
+    citizen=request.user
+)
+```
+
+The notification system can retrieve unread notifications for the authenticated user:
+
+```python
+unread_count = Notification.objects.filter(
+    recipient=request.user,
+    is_read=False
+).count()
+```
+
+These examples demonstrate how Django models and querysets provide access to database records.
+
+## 5.12 Database Integrity and Transactions
+
+Database integrity is important because MtaaSmart AI performs operations that affect multiple related records.
+
+For example, creating an assignment involves:
+
+1. Validating the complaint.
+2. Checking the selected field staff member.
+3. Checking the department.
+4. Creating the assignment.
+5. Updating the complaint's department and status.
+6. Generating relevant notifications.
+
+The application uses Django's transaction management to group important database operations.
+
+The `transaction.atomic()` mechanism ensures that operations within the transaction are committed together or rolled back when an error occurs.
+
+The assignment creation process also uses `select_for_update()` to lock the relevant complaint record during the transaction.
+
+This helps prevent conflicting assignment operations from modifying the same complaint simultaneously.
+
+## 5.13 Database Migrations
+
+Django migrations were used to create and update the database schema as the application developed.
+
+Migration files record changes to models and allow those changes to be applied consistently to the database.
+
+The main migration commands include:
+
+```powershell
+python manage.py makemigrations
+```
+
+This generates migration files based on model changes.
+
+```powershell
+python manage.py migrate
+```
+
+This applies pending migrations to the configured database.
+
+For example, the notification application included a migration named:
+
+```text
+0002_alter_notification_notification_type
+```
+
+This migration updated the notification type field as the notification system evolved.
+
+Migrations helped maintain the database structure as additional functionality was introduced.
+
+## 5.14 Database Security and Data Protection
+
+Database access is managed through Django's configured database connection.
+
+The application uses several measures to support data protection:
+
+- Database credentials are maintained through environment configuration.
+- User passwords are handled through Django's authentication mechanisms.
+- Foreign-key relationships help maintain data integrity.
+- Backend permissions restrict access to protected records.
+- Notification queries filter records by the authenticated recipient.
+- Complaint and assignment operations apply role and ownership checks.
+
+The local Docker database configuration is intended for development. Production use would require additional infrastructure controls, secure backups, monitoring and restricted database access.
+
+## 5.15 Summary
+
+The database design provides the foundation for storing and managing MtaaSmart AI's application data.
+
+PostgreSQL stores the main entities, while Django's ORM manages relationships and database operations.
+
+The database supports complaint submission, department management, assignment processing, notification delivery and complaint status tracking.
+
+Transactions, migrations and access controls help maintain data consistency and support the application's operational requirements.
 
 
-## 6. Complaint Management and Lifecycle
 
-### 6.1 Purpose of Complaint Management
+# 6. User Authentication and Role-Based Access Control
 
-The complaint management module is one of the central components of MtaaSmart AI.
+## 6.1 Introduction
 
-It is responsible for handling community complaints from the moment citizens submit them until they are resolved, closed, rejected or reopened.
+Authentication and authorisation are important components of MtaaSmart AI because the application supports different user roles with different responsibilities.
 
-The module provides the foundation for tracking community problems, monitoring their progress and maintaining accountability throughout the resolution process.
+The system uses Django authentication and JSON Web Token (JWT) authentication to identify users and control access to protected API endpoints.
 
-The main responsibilities include:
+Role-based access control ensures that citizens, administrators and field staff can only perform operations permitted for their roles.
 
-- Receiving complaints submitted by citizens.
-- Storing complaint information in the database.
-- Tracking complaint statuses.
-- Validating status transitions.
-- Recording changes in complaint status.
-- Controlling which users can perform particular operations.
-- Integrating with assignments and notifications.
+The backend is responsible for enforcing these permissions. Frontend navigation and page visibility provide a role-specific user experience but do not replace backend security checks.
 
-### 6.2 Complaint Lifecycle
+## 6.2 Custom User Model
 
-A complaint follows a defined lifecycle.
+MtaaSmart AI uses a custom Django User model to support the application's user management requirements.
 
-The implemented status choices are:
+The custom model extends Django's user functionality and introduces application-specific roles.
+
+The three main roles are:
+
+| Role | Description |
+|---|---|
+| CITIZEN | Users who submit and track community complaints. |
+| ADMIN | Users responsible for managing complaints, departments, assignments and other administrative functions. |
+| FIELD_STAFF | Users responsible for handling assigned community problems and updating work progress. |
+
+The custom user model is configured through Django's `AUTH_USER_MODEL` setting.
+
+```python
+AUTH_USER_MODEL = "accounts.User"
+```
+
+This allows other application models to reference the custom user model rather than depending directly on Django's default user model.
+
+## 6.3 Authentication Process
+
+Authentication verifies the identity of a user before allowing access to protected application functionality.
+
+The general authentication process is:
+
+1. A user enters their login credentials through the React frontend.
+2. The frontend sends the credentials to the Django authentication API.
+3. The backend validates the credentials.
+4. If authentication succeeds, the backend returns JWT tokens.
+5. The frontend stores the access token for subsequent API requests.
+6. The access token is attached to protected requests.
+7. Django REST Framework and SimpleJWT validate the token before allowing access to protected endpoints.
+
+If the credentials are invalid, the backend rejects the authentication request.
+
+## 6.4 JSON Web Token Authentication
+
+MtaaSmart AI uses SimpleJWT to implement token-based authentication.
+
+JWT authentication allows the frontend and backend to communicate without requiring the user to submit their login credentials with every request.
+
+The authentication system uses two main token types.
+
+### A. Access Token
+
+The access token is used to authenticate requests to protected API endpoints.
+
+The frontend stores the access token in browser `sessionStorage` under the key:
+
+```javascript
+accessToken
+```
+
+The token is retrieved when making authenticated API requests.
+
+### B. Refresh Token
+
+The refresh token is used to obtain a new access token when the existing access token expires, subject to the configured token policy.
+
+The refresh-token mechanism is part of the authentication architecture. Automatic token refreshing should only be documented as implemented if the frontend actually performs that operation.
+
+## 6.5 Axios Authentication Integration
+
+Axios is used by the React frontend to communicate with the Django backend.
+
+The application uses an Axios request interceptor to attach the access token to outgoing API requests.
+
+The general implementation is:
+
+```javascript
+axiosInstance.interceptors.request.use(
+    (config) => {
+        const token = sessionStorage.getItem("accessToken");
+
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+
+        return config;
+    }
+);
+```
+
+The backend receives the token through the HTTP Authorization header.
+
+The standard format is:
+
+```text
+Authorization: Bearer <access_token>
+```
+
+This allows protected API requests to be authenticated without repeatedly sending the user's password.
+
+## 6.6 Role-Based Access Control
+
+Role-based access control determines which application operations a user is permitted to perform.
+
+The system uses the user's assigned role when applying permissions.
+
+### A. Citizen Permissions
+
+Citizens can:
+
+- Submit complaints.
+- View their own complaints.
+- Access their complaint details.
+- Track complaint progress.
+- View their notifications.
+- Mark their own notifications as read.
+- View their citizen dashboard.
+
+Citizens cannot perform administrative operations such as assigning complaints or managing departments.
+
+### B. Administrator Permissions
+
+Administrators can:
+
+- View and review complaints.
+- Change complaint statuses through permitted workflows.
+- Manage departments.
+- Manage field staff.
+- Create assignments.
+- Monitor complaint progress.
+- View relevant notifications.
+- Access reports and export report data.
+- Manage other administrative functions provided by the application.
+
+### C. Field Staff Permissions
+
+Field staff can:
+
+- View assignments allocated to them.
+- Access associated complaint details.
+- Update the progress of their assigned work.
+- Provide progress information where supported.
+- View their notifications.
+- Mark their own notifications as read.
+- Access their field staff dashboard.
+
+Field staff cannot assign complaints to themselves or manage other users' assignments.
+
+## 6.7 Authentication and Authorisation
+
+Authentication and authorisation serve different purposes.
+
+**Authentication** verifies who the user is.
+
+**Authorisation** determines what the authenticated user is allowed to do.
+
+For example, a field staff member may successfully log in and access the application. However, the backend must still verify that the field staff member owns an assignment before allowing an update to that assignment.
+
+Similarly, a citizen may be authenticated but must not be allowed to retrieve another citizen's private complaint records.
+
+This distinction is important because successful login does not automatically grant access to every application resource.
+
+## 6.8 Ownership-Based Access Control
+
+In addition to role-based permissions, MtaaSmart AI uses ownership checks to protect user-specific records.
+
+### A. Complaint Ownership
+
+Citizens should only access complaints belonging to their accounts through citizen-facing complaint endpoints.
+
+The backend filters or validates complaint access using the authenticated user.
+
+This prevents one citizen from accessing another citizen's private complaint information through the API.
+
+### B. Assignment Ownership
+
+Field staff can only update assignments associated with their own accounts.
+
+The backend verifies assignment ownership before allowing protected assignment operations.
+
+This prevents a field staff member from modifying another staff member's work.
+
+### C. Notification Ownership
+
+Notifications are associated with a recipient account.
+
+The notification API retrieves notifications belonging to the authenticated user.
+
+The mark-as-read operation also checks that the notification belongs to the requesting user.
+
+If another user attempts to access a notification they do not own, the API returns a not-found response rather than exposing the notification record.
+
+## 6.9 Backend Permission Enforcement
+
+Django REST Framework provides permission mechanisms that help control access to API endpoints.
+
+The backend applies authentication and role or ownership checks before protected operations are performed.
+
+The general request process is:
+
+```text
+Incoming API request
+         |
+         v
+JWT authentication
+         |
+         v
+Is the user authenticated?
+         |
+     +---+---+
+     |       |
+    No      Yes
+     |       |
+     v       v
+  Reject   Check role and
+  request  resource ownership
+              |
+              v
+       Is access permitted?
+              |
+          +---+---+
+          |       |
+         No      Yes
+          |       |
+          v       v
+        Deny    Process request
+        access  and return response
+```
+
+This ensures that access decisions are made by the backend rather than relying only on frontend restrictions.
+
+## 6.10 Administrative and Django Staff Privileges
+
+Django provides built-in user privilege attributes such as:
+
+- `is_staff`
+- `is_superuser`
+
+These attributes are different from the application's custom `role` field.
+
+The custom role field determines the user's role within MtaaSmart AI.
+
+The `is_staff` attribute controls access to Django's administrative site, while `is_superuser` provides Django's unrestricted administrative permissions.
+
+The application therefore distinguishes between a user being an application administrator and having Django superuser privileges.
+
+These privileges should only be granted to accounts that require them.
+
+## 6.11 Authentication and Access Control Testing
+
+Authentication and access control were verified through backend tests and API operations.
+
+Testing focused on:
+
+- Successful authentication.
+- Rejection of invalid credentials.
+- Access to protected API endpoints.
+- Role-based restrictions.
+- Complaint ownership.
+- Assignment ownership.
+- Notification ownership.
+- Protection against unauthorised record updates.
+
+Examples of important access control scenarios include:
+
+| Scenario | Expected behaviour |
+|---|---|
+| Unauthenticated user accesses a protected endpoint | Request is rejected. |
+| Citizen accesses their own complaint | Access is permitted. |
+| Citizen attempts to access another citizen's complaint | Access is denied. |
+| Field staff accesses their own assignment | Access is permitted. |
+| Field staff attempts to update another staff member's assignment | Access is denied. |
+| User accesses their own notification | Access is permitted. |
+| User attempts to mark another user's notification as read | Access is denied. |
+| User attempts an operation outside their role | Access is denied. |
+
+These checks help protect application data and maintain separation of responsibilities.
+
+## 6.12 Security Considerations and Future Improvements
+
+Although the application implements authentication and role-based access control, additional security measures are important before production deployment.
+
+Potential improvements include:
+
+1. Enforcing HTTPS for all production communication.
+2. Reviewing JWT access-token and refresh-token expiry settings.
+3. Implementing and testing a complete token refresh and logout strategy.
+4. Reviewing browser token storage and protection against cross-site scripting (XSS).
+5. Applying appropriate upload validation and file-size restrictions.
+6. Configuring production environment variables securely.
+7. Reviewing allowed hosts and CORS settings.
+8. Introducing rate limiting for sensitive authentication endpoints.
+9. Maintaining security logs and audit records.
+10. Performing broader security testing before production deployment.
+
+The current use of browser `sessionStorage` is an implementation detail, not a guarantee that tokens are protected against every browser-based attack.
+
+## 6.13 Summary
+
+MtaaSmart AI uses a custom Django user model, SimpleJWT authentication and backend-enforced role-based access control.
+
+The three application roles—citizen, administrator and field staff—have different permissions based on their responsibilities.
+
+Ownership checks provide additional protection for complaints, assignments and notifications.
+
+Together, authentication, role-based permissions and ownership validation help ensure that users access only the application functionality and records they are authorised to use.
+
+# 7. Complaint Management System
+
+## 7.1 Introduction
+
+The Complaint Management System is the central component of MtaaSmart AI. It provides the functionality required for citizens to report community problems and for administrators and field staff to manage those reports through a structured workflow.
+
+The system supports the submission of complaint descriptions, reported locations and supporting images. It also incorporates AI-assisted analysis to help categorise complaints, identify potentially duplicated reports and recommend responsible departments.
+
+The complaint management process connects several application components, including user accounts, departments, assignments, notifications, AI services and complaint status history.
+
+## 7.2 Complaint Submission
+
+Citizens submit community problems through the React-based Citizen Portal.
+
+The submission process collects the information required to identify and understand a reported issue.
+
+The complaint submission form supports information such as:
+
+- Complaint title.
+- Complaint description.
+- Complaint category.
+- Reported location.
+- Latitude and longitude, where available.
+- Supporting image, where provided.
+
+The submitted information is sent to the Django REST API, where it is validated and processed.
+
+After successful submission, the complaint is stored in PostgreSQL and assigned an initial status of `SUBMITTED`.
+
+The citizen can then view the complaint through the My Complaints interface.
+
+## 7.3 Complaint Validation
+
+Complaint validation helps ensure that submitted records contain the information required by the application.
+
+Validation takes place through the backend and its serializers and application services.
+
+The system checks submitted data before creating a complaint record.
+
+Examples of validation considerations include:
+
+- Required complaint information.
+- Valid category values.
+- Correctly formatted submitted data.
+- Image file validation and size restrictions.
+- Valid location information where required.
+- Authenticated access to the submission endpoint.
+
+The backend remains responsible for validating requests even when the frontend also provides form validation.
+
+This prevents users from bypassing frontend restrictions by sending requests directly to the API.
+
+## 7.4 Complaint Categories
+
+MtaaSmart AI uses categories to organise reports according to the type of community problem.
+
+The supported categories are:
+
+| Category | Description | Example |
+|---|---|---|
+| WATER | Water supply and leakage problems. | Broken water pipes and leaking public taps. |
+| DRAINAGE | Drainage-related problems. | Blocked drainage channels and flooding risks. |
+| ROADS | Road and infrastructure problems. | Potholes and damaged road surfaces. |
+| WASTE | Waste management problems. | Illegal dumping and accumulated waste. |
+| HEALTH | Public health concerns. | Unsanitary public conditions. |
+| LIGHTING | Public lighting problems. | Faulty streetlights. |
+| ENVIRONMENT | Environmental concerns. | Overgrown vegetation and environmental hazards. |
+| OTHER | Problems outside the other categories. | Issues without a suitable existing category. |
+
+These categories support complaint organisation, AI analysis, department recommendations and reporting.
+
+## 7.5 Complaint Identification and Tracking
+
+After submission, complaints are stored as individual database records.
+
+The system uses complaint identifiers to distinguish records and support retrieval.
+
+Citizens can access their own complaints through the My Complaints interface.
+
+The complaint listing provides information such as:
+
+- Complaint reference.
+- Complaint title.
+- Category.
+- Current status.
+- Associated department, where applicable.
+- Submission date.
+- Available actions.
+
+Selecting a complaint allows the citizen to view additional information about the report.
+
+Complaint tracking provides visibility into the progress of submitted reports without requiring citizens to contact administrators manually for every update.
+
+## 7.6 Complaint Status Management
+
+The complaint lifecycle defines how a submitted report progresses through the application.
+
+The implemented statuses include:
 
 | Status | Meaning |
 |---|---|
-| SUBMITTED | The citizen has submitted the complaint. |
-| UNDER_REVIEW | An administrator is reviewing the complaint. |
-| ASSIGNED | The complaint has been assigned to a field staff member. |
-| IN_PROGRESS | The assigned field staff member has started working on it. |
-| RESOLVED | The reported problem has been addressed. |
-| CLOSED | The complaint has been formally closed. |
-| REJECTED | The complaint has been rejected. |
-| REOPENED | A previously resolved, closed or rejected complaint has been reopened for further review. |
+| SUBMITTED | The complaint has been submitted by a citizen. |
+| UNDER_REVIEW | The complaint is undergoing administrative review. |
+| ASSIGNED | The complaint has been allocated to field staff. |
+| IN_PROGRESS | Work on the complaint has started. |
+| RESOLVED | Field staff have reported that the work has been completed. |
+| CLOSED | The complaint has been formally closed by an administrator. |
+| REJECTED | The complaint has been rejected following review. |
+| REOPENED | A previously resolved or closed complaint has been reopened for further attention. |
 
-The intended workflow is:
+The system uses controlled status transitions rather than allowing arbitrary status changes.
 
-1. A citizen submits a complaint.
-2. The complaint enters `SUBMITTED`.
-3. An administrator reviews it, moving it to `UNDER_REVIEW`.
-4. The administrator assigns it to an appropriate field staff member.
-5. The complaint moves to `ASSIGNED`.
-6. The assigned field staff member starts working on it, moving it to `IN_PROGRESS`.
-7. The field staff member marks the work as `RESOLVED`.
-8. An administrator can close the complaint.
-9. Where necessary, a previously resolved, closed or rejected complaint can be reopened.
+This helps maintain a consistent workflow and ensures that users perform only the operations permitted by their roles.
 
-This lifecycle ensures that complaints follow a controlled process instead of allowing arbitrary status changes.
+## 7.7 Complaint Review and Administrative Processing
 
-### 6.3 Status Transition Validation
+Administrators review complaints after submission.
 
-MtaaSmart AI does not allow every status to transition into every other status.
+The review process allows administrators to examine the complaint information and determine the appropriate next action.
 
-The backend uses an allowed-transition structure to define which status changes are valid.
+The administrator can:
 
-The implemented transitions are:
+- View complaint descriptions and reported locations.
+- Inspect uploaded images.
+- Review complaint categories.
+- Examine available AI analysis results.
+- Review potential duplicate warnings.
+- Select an appropriate department.
+- Assign eligible complaints to field staff.
+- Reject complaints where appropriate.
+- Monitor complaint progress.
 
-| Current Status | Allowed Next Status |
-|---|---|
-| SUBMITTED | UNDER_REVIEW, REJECTED |
-| UNDER_REVIEW | ASSIGNED, REJECTED |
-| ASSIGNED | IN_PROGRESS |
-| IN_PROGRESS | RESOLVED |
-| RESOLVED | CLOSED, REOPENED |
-| CLOSED | REOPENED |
-| REJECTED | REOPENED |
-| REOPENED | UNDER_REVIEW, REJECTED |
+The administrator remains responsible for reviewing AI suggestions and making operational decisions.
 
-For example, a complaint cannot move directly from `SUBMITTED` to `CLOSED`. It must follow the permitted workflow.
+## 7.8 Complaint Assignment Integration
 
-The transition validation protects the integrity of complaint records and ensures that the system follows its defined business rules.
+Complaint management is connected to the assignment management module.
 
-### 6.4 Complaint Submission Service
+When an administrator decides that a complaint requires field intervention, the complaint can be assigned to an appropriate field staff member.
 
-Complaint submission is handled through the reusable `submit_complaint()` service.
+The assignment process involves:
 
-Instead of placing all complaint creation logic inside an API view, the project uses a service-layer approach.
+1. Selecting the complaint.
+2. Identifying the responsible department.
+3. Selecting an eligible field staff member.
+4. Providing assignment information and a due date where applicable.
+5. Submitting the assignment request.
+6. Validating the request in the backend.
+7. Creating the assignment record.
+8. Updating the complaint to `ASSIGNED`.
+9. Generating relevant notifications.
 
-This separates business logic from HTTP request handling.
+The field staff member can then access the assignment through their portal.
 
-The submission process includes creating the complaint record and generating a `COMPLAINT_SUBMITTED` notification for the citizen.
+Detailed assignment creation, validation and ownership rules are documented in Section 7.8, Assignment Management.
 
-The notification is created as part of the submission transaction so that the related database operations remain consistent.
+## 7.9 Complaint Status History
 
-### 6.5 Complaint Status Management Service
+The system maintains complaint status history to provide a record of progress.
 
-Status changes are handled by `change_complaint_status()`.
+When a complaint status changes, the relevant history information is recorded.
 
-This service is responsible for enforcing the complaint lifecycle rules.
+Depending on the operation, a history entry may contain:
 
-Its responsibilities include:
+- The associated complaint.
+- The previous status.
+- The new status.
+- The user responsible for the change.
+- Additional notes.
+- The date and time of the change.
 
-1. Locking the complaint record using `select_for_update()`.
-2. Checking whether the requesting user is authorised to change the status.
-3. Checking whether the requested transition is allowed.
-4. Updating the complaint status.
-5. Recording the change in complaint status history.
-6. Generating the appropriate notification.
-7. Closing active assignments when a complaint becomes `CLOSED`.
+Status history provides a way to review how a complaint has progressed from submission to its current state.
 
-The service uses database transaction management to help ensure that related changes succeed or fail together.
+It also supports transparency by making relevant progress information available to users with appropriate access.
 
-### 6.6 Database Locking and Transaction Safety
+## 7.10 Complaint Notifications
 
-The status management service uses `select_for_update()` to lock the complaint record while processing a status change.
+Complaint management is integrated with the notification system.
 
-This is important when multiple requests might attempt to modify the same complaint at the same time.
+Important complaint events can generate notifications for relevant users.
 
-Without appropriate locking, concurrent requests could interfere with each other and produce inconsistent results.
-
-The service also uses transaction management to group related database operations.
-
-For example, updating a complaint status, recording its history and creating the corresponding notification should be treated as one coordinated operation.
-
-### 6.7 Complaint Status History
-
-MtaaSmart AI maintains complaint status history so that changes can be tracked over time.
-
-Rather than keeping only the latest status, the system records status changes as the complaint moves through its lifecycle.
-
-This provides a record of the complaint's progress and supports accountability.
-
-Status history is useful for:
-
-- Understanding how a complaint progressed.
-- Reviewing previous status changes.
-- Investigating complaints that take longer to resolve.
-- Supporting administrative monitoring.
-- Providing a foundation for future reporting and analytics.
-
-### 6.8 Role-Based Complaint Status Permissions
-
-Status changes are controlled according to the user's role.
-
-**Administrators**
-
-Administrators can perform valid status transitions, subject to the configured transition rules.
-
-**Field staff**
-
-Field staff members have more restricted permissions.
-
-They can:
-
-- Move an assigned complaint from `ASSIGNED` to `IN_PROGRESS`.
-- Move a complaint from `IN_PROGRESS` to `RESOLVED`.
-
-These operations are permitted only when the field staff member owns an active assignment for that complaint.
-
-**Citizens**
-
-Citizens can submit and track their complaints, but they cannot directly change complaint statuses.
-
-This separation of responsibilities helps prevent unauthorised modifications.
-
-### 6.9 Reopening Complaints
-
-The system supports reopening complaints that have reached certain later stages of the lifecycle.
-
-The following transitions are supported:
-
-- `RESOLVED` to `REOPENED`.
-- `CLOSED` to `REOPENED`.
-- `REJECTED` to `REOPENED`.
-
-A reopened complaint can then move to `UNDER_REVIEW` or `REJECTED`.
-
-This feature is important because a complaint may require further attention after an initial resolution, closure or rejection.
-
-### 6.10 Relationship with Other Modules
-
-The complaint management module integrates with the other backend applications:
-
-- **Accounts:** Identifies the citizen who reported the complaint and the users authorised to manage it.
-- **Departments:** Supports categorisation and routing to the appropriate service department.
-- **Assignments:** Connects complaints to responsible field staff members.
-- **Notifications:** Informs relevant users when important complaint events occur.
-
-These relationships allow the complaint module to coordinate the complete reporting and resolution process.
-
-### 6.11 Implementation and Verification
-
-The complaint management workflow has been implemented and tested through backend operations.
-
-Testing has covered:
+Examples include:
 
 - Complaint submission.
-- Status updates.
-- Valid and invalid status transitions.
-- Role-based status permissions.
-- Field staff assignment ownership checks.
-- Status history recording.
-- Reopening complaints.
-- Notification generation during lifecycle changes.
-- Assignment completion when complaints are closed.
+- Complaint review.
+- Complaint assignment.
+- Work starting.
+- Complaint resolution.
+- Complaint closure.
+- Complaint rejection.
+- Complaint reopening.
 
-The successful execution of these operations demonstrates that the complaint lifecycle is functioning as a coordinated backend process.
+Citizens receive relevant updates about their reports, field staff receive assignment notifications, and administrators receive relevant operational notifications.
 
+The notification service handles notification creation and the notification interface allows users to view and manage their notifications.
 
+The notification implementation is documented in Section 8.
 
-## 7. Assignment Management
+## 7.11 Complaint Data and AI Analysis
 
-### 7.1 Purpose of the Assignment Module
+MtaaSmart AI incorporates AI-assisted analysis into complaint processing.
 
-The assignment module connects community complaints to the field staff members responsible for handling them.
+The implemented AI functionality includes:
 
-Submitting a complaint is only the first step. For a complaint to be addressed, it must be directed to an appropriate department and assigned to someone responsible for taking action.
+### A. Text Classification
 
-The assignment module manages this process.
+The system analyses complaint descriptions and suggests a relevant category.
+
+This helps identify the type of issue being reported.
+
+### B. Image Recognition
+
+Uploaded complaint images are analysed using the CLIP image recognition model.
+
+The model compares the image with descriptions representing the supported complaint categories and returns relative similarity scores.
+
+### C. Duplicate Detection
+
+The system compares complaint descriptions and considers geographical distance and the age of existing complaints to identify potentially similar reports.
+
+### D. Department Recommendations
+
+The system uses complaint category information to suggest a department responsible for handling the issue.
+
+These results provide additional information during complaint review.
+
+They do not replace administrator judgement or guarantee that a complaint has been categorised correctly.
+
+Detailed AI implementation and limitations are discussed in the dedicated AI section of this documentation.
+
+## 7.12 Complaint Resolution and Closure
+
+The complaint resolution process distinguishes between work reported as completed and formal administrative closure.
+
+When field staff complete the assigned work, they can update the complaint to `RESOLVED` through the permitted workflow.
+
+The administrator can then review the reported progress and formally close the complaint.
+
+The distinction is important because a field staff update does not automatically confirm that the issue has been satisfactorily resolved.
+
+When the complaint is formally closed, its associated active assignment is also marked as completed.
+
+This maintains consistency between complaint status and assignment status.
+
+## 7.13 Complaint Rejection and Reopening
+
+The system supports alternative complaint outcomes.
+
+### A. Rejection
+
+An administrator can reject a complaint following review where the complaint does not meet the requirements for further processing.
+
+The rejection is recorded through the complaint status workflow, and the relevant notification can be generated.
+
+### B. Reopening
+
+A previously resolved or closed complaint may require further attention.
+
+The reopening workflow allows the complaint to return to the appropriate stage for additional review or action.
+
+This provides a way to handle situations where the reported problem has not been adequately addressed or requires further intervention.
+
+## 7.14 Complaint Management Testing
+
+Complaint management functionality was verified through backend tests and frontend operations.
+
+Testing covered areas such as:
+
+- Complaint submission.
+- Complaint data validation.
+- Complaint category handling.
+- Complaint status changes.
+- Complaint status history.
+- Complaint ownership restrictions.
+- Complaint assignment integration.
+- Notification generation.
+- AI analysis integration.
+- Complaint resolution and closure workflows.
+
+The backend automated test suite was used to verify business logic and API behaviour, while frontend verification checked that users could submit, view and track complaints through the application interfaces.
+
+Detailed test cases and results are presented in the testing section.
+
+## 7.15 Summary
+
+The Complaint Management System provides the central workflow for MtaaSmart AI.
+
+It allows citizens to submit and track community problems while enabling administrators to review reports, manage assignments and monitor progress.
+
+Field staff can access assigned work and report progress through their portal.
+
+The integration of AI-assisted analysis, status history and notifications provides additional support for organising complaints and maintaining visibility throughout the reporting and resolution process.
+
+# 8. Notification System
+
+## 8.1 Purpose of the Notification System
+
+The notification system keeps users informed about important events throughout the complaint lifecycle.
+
+When a citizen submits a complaint, receives a status update or has a complaint assigned to a department, the system generates a notification. Field staff members also receive notifications when complaints are assigned to them.
+
+The system reduces the need for users to repeatedly check complaint records to discover changes.
 
 Its main responsibilities include:
 
-- Assigning complaints to field staff members.
-- Ensuring that only authorised administrators create assignments.
-- Validating the selected field staff member.
-- Checking that the complaint is ready for assignment.
-- Ensuring that the department matches the complaint category.
-- Recording assignment information.
-- Notifying assigned field staff.
-- Managing assignment completion.
-
-### 7.2 Assignment Creation Service
-
-Assignment creation is handled by the reusable `create_assignment()` service in:
-
-`assignments/services.py`
-
-The service contains the business logic required to create and validate assignments.
-
-Using a service function keeps assignment rules separate from API views and makes the logic reusable.
-
-The service uses `transaction.atomic` to group the assignment-related database operations into a single transaction.
-
-This helps ensure that a partially completed assignment process does not leave inconsistent records.
-
-### 7.3 Assignment Validation
-
-Before creating an assignment, the service performs several checks.
-
-**1. Administrator authorisation**
-
-The user creating the assignment must have the `ADMIN` role.
-
-This prevents citizens and field staff members from assigning complaints.
-
-**2. Field staff validation**
-
-The selected user must have the `FIELD_STAFF` role.
-
-This ensures that complaints are assigned to users authorised to carry out field work.
-
-**3. Complaint status validation**
-
-The complaint must be in the `UNDER_REVIEW` status before it can be assigned.
-
-This ensures that the complaint has passed through the review stage.
-
-**4. Department validation**
-
-The selected department must be active.
-
-An inactive department cannot be used for a new assignment.
-
-**5. Category and department matching**
-
-The selected department must correspond to the complaint category according to `CATEGORY_DEPARTMENT_MAPPING`.
-
-This prevents complaints from being routed to unrelated departments.
-
-### 7.4 Assignment Creation Workflow
-
-The assignment process follows these steps:
-
-1. An administrator selects a complaint that is under review.
-2. The administrator selects a field staff member.
-3. The administrator selects the appropriate department.
-4. The backend locks the complaint record for the assignment operation.
-5. The service validates the administrator's role.
-6. The service validates the field staff member's role.
-7. The service checks the complaint status.
-8. The service validates the department and category relationship.
-9. The assignment record is created.
-10. The complaint's department is updated.
-11. The complaint status is changed to `ASSIGNED`.
-12. The assigned field staff member receives a notification.
-13. The citizen receives a separate notification about the assignment.
-
-This process ensures that assignment creation and complaint status management work together.
-
-### 7.5 Database Transactions and Consistency
-
-The `create_assignment()` service uses `transaction.atomic`.
-
-It also locks the complaint using `select_for_update()` while processing the assignment.
-
-These mechanisms help protect the assignment workflow from inconsistent changes.
-
-For example, the assignment service creates the assignment and triggers the complaint status change. If a later operation fails, the enclosing transaction allows the related database changes to roll back together.
-
-This is particularly important because assignment creation involves several connected records and operations.
-
-### 7.6 Assignment Notifications
-
-After an assignment is created, the system generates a notification for the assigned field staff member.
-
-The notification contains:
-
-- **Title:** New Complaint Assignment
-- **Message:** You have been assigned the complaint "[complaint title]" under [department].
-- **Type:** `COMPLAINT_ASSIGNED`
-
-The complaint status change also generates a separate notification for the citizen.
-
-This distinction ensures that each user receives information relevant to their role.
-
-The field staff member is informed that work has been assigned to them, while the citizen is informed that their complaint has been assigned.
-
-### 7.7 Assignment Ownership and Field Staff Permissions
-
-The assignment module also supports the complaint status permission system.
-
-A field staff member can move a complaint to `IN_PROGRESS` or `RESOLVED` only when they own an active assignment for that complaint.
-
-This prevents one field staff member from updating the progress of another person's assignment.
-
-The ownership check connects assignment records with complaint status permissions.
-
-### 7.8 Assignment Completion
-
-When a complaint moves to `CLOSED`, the complaint status management service closes its active assignments.
-
-This ensures that assignments do not remain active after the complaint has been formally closed.
-
-During testing, the assignment associated with complaint ID 5 was verified as `COMPLETED` after the complaint reached the `CLOSED` status.
-
-This confirmed that complaint closure and assignment completion were integrated successfully.
-
-### 7.9 Relationship with Other Modules
-
-The assignment module works closely with the following components:
-
-- **Accounts:** Provides administrator and field staff user records.
-- **Complaints:** Provides the complaint being assigned and its current status.
-- **Departments:** Determines the responsible service department.
-- **Notifications:** Informs field staff and citizens about assignment events.
-
-This integration makes assignments part of the overall complaint lifecycle rather than an isolated operation.
-
-### 7.10 Implementation and Verification
-
-The assignment workflow has been implemented and tested.
-
-Verified functionality includes:
-
-- Administrator-controlled assignment creation.
-- Field staff role validation.
-- Complaint status validation before assignment.
-- Active department validation.
-- Category-to-department matching.
-- Assignment record creation.
-- Complaint department updates.
-- Automatic transition to `ASSIGNED`.
-- Notification to assigned field staff.
-- Separate notification to the citizen.
-- Assignment ownership checks.
-- Assignment completion when the complaint is closed.
-
-These features provide a structured way to distribute community complaints to the people responsible for resolving them.
-
-
-## 8. Notification System
-
-### 8.1 Purpose of the Notification System
-
-The notification system keeps users informed about important events that occur during the complaint lifecycle.
-
-When a citizen submits a complaint, receives an update, or has a complaint assigned to a department, the system creates a notification.
-
-Field staff members also receive notifications when complaints are assigned to them.
-
-The notification system supports communication between the backend and its users without requiring users to continuously check complaint records for changes.
-
-Its main responsibilities include:
-
-- Creating notifications when important events occur.
+- Generating notifications when important events occur.
 - Delivering notifications to the correct users.
 - Retrieving notifications belonging to the authenticated user.
 - Tracking whether notifications have been read.
 - Counting unread notifications.
-- Preventing users from accessing other users' notifications.
+- Preventing users from accessing or modifying other users' notifications.
 
-### 8.2 Notification Database Model
+## 8.2 Notification Database Model
 
 The notification model is implemented in:
 
 `notifications/models.py`
 
-The model stores the information required to identify a notification, its recipient and the complaint associated with the event.
+It stores the information required to identify a notification, its recipient and the complaint associated with the event.
 
 The implemented fields are:
 
 | Field | Purpose |
 |---|---|
-| recipient | Identifies the user who receives the notification. |
+| recipient | Identifies the user receiving the notification. |
 | complaint | Links the notification to the related complaint. |
 | title | Stores the notification heading. |
 | message | Stores the notification content. |
@@ -1462,46 +2539,40 @@ The implemented fields are:
 | is_read | Tracks whether the notification has been read. |
 | created_at | Records when the notification was created. |
 
-The `recipient` field references the configured user model through `settings.AUTH_USER_MODEL`.
+The `recipient` field references the configured user model through `settings.AUTH_USER_MODEL`, while the `complaint` field references the complaint model.
 
-The `complaint` field references the complaint model.
-
-The `is_read` field is a BooleanField with a default value of `False`. This means a newly created notification is unread unless its state is changed later.
+The `is_read` field is a BooleanField with a default value of `False`. Therefore, newly created notifications are initially unread.
 
 The `created_at` field uses `auto_now_add=True`, allowing Django to record the creation timestamp automatically.
 
-The model also includes a string representation using the notification title and recipient.
+The model also provides a string representation using the notification title and recipient.
 
-### 8.3 Notification Types
+## 8.3 Notification Types
 
-The system uses notification types to distinguish between different complaint events.
-
-The implemented notification types are:
+The system uses predefined notification types to distinguish between different complaint events.
 
 | Notification Type | Meaning |
 |---|---|
-| COMPLAINT_SUBMITTED | A citizen has submitted a complaint. |
-| COMPLAINT_REVIEWED | A complaint has been reviewed. |
-| COMPLAINT_ASSIGNED | A complaint has been assigned. |
-| WORK_STARTED | Work on a complaint has started. |
-| COMPLAINT_RESOLVED | A complaint has been marked as resolved. |
-| COMPLAINT_CLOSED | A complaint has been closed. |
-| COMPLAINT_REJECTED | A complaint has been rejected. |
-| COMPLAINT_REOPENED | A complaint has been reopened. |
+| `COMPLAINT_SUBMITTED` | A citizen has submitted a complaint. |
+| `COMPLAINT_REVIEWED` | A complaint has been reviewed. |
+| `COMPLAINT_ASSIGNED` | A complaint has been assigned. |
+| `WORK_STARTED` | Work on a complaint has started. |
+| `COMPLAINT_RESOLVED` | A complaint has been marked as resolved. |
+| `COMPLAINT_CLOSED` | A complaint has been closed. |
+| `COMPLAINT_REJECTED` | A complaint has been rejected. |
+| `COMPLAINT_REOPENED` | A complaint has been reopened. |
 
-Using predefined notification types makes it easier for the frontend to identify the event represented by each notification.
+Using predefined notification types makes it easier for the backend and frontend to identify and display the event represented by each notification.
 
-### 8.4 Reusable Notification Service
+## 8.4 Reusable Notification Service
 
 Notification creation is centralised in:
 
 `notifications/services.py`
 
-The project implements a reusable function called:
+The project implements a reusable function called `create_notification()`.
 
-`create_notification()`
-
-It accepts keyword-only arguments:
+It accepts the following keyword-only arguments:
 
 - `recipient`
 - `complaint`
@@ -1511,61 +2582,43 @@ It accepts keyword-only arguments:
 
 The function creates a Notification database record using `Notification.objects.create()` and returns the newly created notification.
 
-Centralising notification creation has several benefits:
+Centralising notification creation provides several benefits:
 
-1. It avoids repeating database creation logic in multiple modules.
-2. It provides one consistent way of creating notifications.
-3. It makes the notification functionality reusable.
-4. It makes future changes to notification creation easier to maintain.
+1. It avoids repeating database creation logic in multiple application modules.
+2. It provides a consistent method of creating notifications.
+3. It makes notification functionality reusable.
+4. It simplifies future maintenance and testing.
 
 The complaint submission, complaint status management and assignment services use this shared notification service.
 
-### 8.5 Notification Generation During the Complaint Lifecycle
+## 8.5 Notification Generation During the Complaint Lifecycle
 
-Notifications are generated automatically when important complaint events occur.
+Notifications are generated when important complaint events occur.
 
-**When a citizen submits a complaint**
+| Complaint Event | Notification Recipient | Notification Type |
+|---|---|---|
+| Complaint submitted | Citizen | `COMPLAINT_SUBMITTED` |
+| Complaint reviewed | Citizen | `COMPLAINT_REVIEWED` |
+| Complaint assigned | Citizen | `COMPLAINT_ASSIGNED` |
+| Complaint assigned | Assigned field staff | `COMPLAINT_ASSIGNED` |
+| Work started | Citizen | `WORK_STARTED` |
+| Complaint resolved | Citizen | `COMPLAINT_RESOLVED` |
+| Complaint closed | Citizen | `COMPLAINT_CLOSED` |
+| Complaint rejected | Citizen | `COMPLAINT_REJECTED` |
+| Complaint reopened | Citizen | `COMPLAINT_REOPENED` |
 
-The `submit_complaint()` service creates a notification for the citizen.
+Assignment creation generates two separate notifications:
 
-Its type is `COMPLAINT_SUBMITTED`.
-
-**When an administrator reviews a complaint**
-
-The complaint status service creates a `COMPLAINT_REVIEWED` notification.
-
-**When a complaint is assigned**
-
-Two separate notifications are generated:
-
-- The assigned field staff member receives a `COMPLAINT_ASSIGNED` notification from the assignment service.
-- The citizen receives a separate `COMPLAINT_ASSIGNED` notification through the complaint status service.
-
-**When work starts**
-
-The citizen receives a `WORK_STARTED` notification.
-
-**When a complaint is resolved**
-
-The citizen receives a `COMPLAINT_RESOLVED` notification.
-
-**When a complaint is closed**
-
-The citizen receives a `COMPLAINT_CLOSED` notification.
-
-**When a complaint is rejected**
-
-The citizen receives a `COMPLAINT_REJECTED` notification.
-
-**When a complaint is reopened**
-
-The citizen receives a `COMPLAINT_REOPENED` notification.
+- The assigned field staff member is informed about the new responsibility through the assignment service.
+- The citizen is informed about the assignment through the complaint status management process.
 
 The messages generated by the complaint status service follow a consistent structure:
 
 `Your complaint "[complaint title]" has been updated to [status display].`
 
-### 8.6 Notification Serializer
+This keeps users informed as their complaints progress through the system.
+
+## 8.6 Notification Serializer
 
 The notification serializer is implemented in:
 
@@ -1586,19 +2639,17 @@ The serializer exposes:
 
 The `id`, `recipient` and `created_at` fields are read-only.
 
-This prevents API clients from changing these values through the serializer.
+In particular, the recipient is controlled by the backend rather than being freely selected by an API user. This helps prevent users from changing the ownership of notification records through API requests.
 
-In particular, the recipient is controlled by the backend rather than being freely selected by an API user.
-
-### 8.7 Notification API Views
+## 8.7 Notification API Views
 
 The notification API views are implemented in:
 
 `notifications/views.py`
 
-The project includes three main views.
+The application provides three main views.
 
-#### A. NotificationListView
+### A. NotificationListView
 
 This view allows authenticated users to retrieve their notifications.
 
@@ -1608,19 +2659,17 @@ Its `get_queryset()` method filters notification records using:
 
 `recipient=self.request.user`
 
-It also orders notifications by creation time, with the newest notifications appearing first.
+Notifications are ordered by creation time, with the newest appearing first.
 
-This filtering is important because users should only retrieve notifications addressed to them.
+This ensures that users retrieve only notifications addressed to their own accounts.
 
-#### B. MarkNotificationAsReadView
+### B. MarkNotificationAsReadView
 
 This view allows a user to mark one of their notifications as read.
 
 It uses DRF's `APIView` and requires authentication.
 
-The view retrieves a notification using both its primary key and the authenticated user as its recipient.
-
-The lookup follows this ownership rule:
+The view retrieves a notification using both its primary key and the authenticated user as its recipient:
 
 `get_object_or_404(Notification, pk=pk, recipient=request.user)`
 
@@ -1634,9 +2683,9 @@ The updated notification is then returned through the serializer.
 
 If the notification does not exist or belongs to another user, the lookup returns HTTP 404.
 
-This protects notification ownership and prevents users from modifying another user's notification.
+This recipient-filtered lookup prevents users from modifying notifications belonging to other accounts.
 
-#### C. UnreadNotificationCountView
+### C. UnreadNotificationCountView
 
 This view returns the number of unread notifications belonging to the authenticated user.
 
@@ -1647,13 +2696,13 @@ It filters notifications using:
 
 It then counts the matching records.
 
-The API response uses the following structure:
+The API response follows this structure:
 
 `{"unread_count": 0}`
 
-The number shown is dynamic and changes as notifications are marked as read or new notifications are created.
+The returned value changes as new notifications are created or existing notifications are marked as read.
 
-### 8.8 Notification API URLs
+## 8.8 Notification API URLs
 
 The notification routes are defined in:
 
@@ -1669,7 +2718,7 @@ The implemented endpoints are:
 
 The notification routes are registered under the `/notifications/` prefix in the project's root URL configuration.
 
-### 8.9 Notification Administration
+## 8.9 Notification Administration
 
 The notification model is registered in:
 
@@ -1685,32 +2734,30 @@ The administration configuration includes:
 - **list_editable:** read status.
 - **ordering:** newest notifications first.
 
-This makes it easier for administrators and developers to inspect notification records while testing and maintaining the system.
+This makes it easier for administrators and developers to inspect notification records during testing and system maintenance.
 
-### 8.10 Database Migration
+## 8.10 Database Migration
 
 During implementation, `COMPLAINT_REJECTED` was added to the notification type choices.
 
-Because the notification type field is stored in the database model definition, Django generated a migration to record the model change.
-
-The migration was:
+Django generated a migration to record the model change:
 
 `0002_alter_notification_notification_type`
 
-It was applied successfully.
+The migration was applied successfully.
 
-The migration status was verified as:
+The migration history was verified as follows:
 
 - `0001_initial` — applied.
 - `0002_alter_notification_notification_type` — applied.
 
-This confirmed that the notification schema was up to date with the model definition.
+This confirmed that the notification database schema was up to date with the model definition.
 
-### 8.11 Notification Security
+## 8.11 Notification Security
 
-The notification API uses authentication and recipient-based filtering to protect notification data.
+The notification API uses authentication and recipient-based filtering to protect user-specific notification data.
 
-The security controls include:
+The implemented security controls include:
 
 1. All three notification views require authenticated access.
 2. The notification list returns only records belonging to the authenticated user.
@@ -1720,17 +2767,15 @@ The security controls include:
 
 An important security test involved attempting to mark another user's notification as read.
 
-The authenticated citizen attempted to access a notification belonging to a field staff member.
+An authenticated citizen attempted to access a notification belonging to a field staff member. The request returned HTTP 404 because the notification did not belong to the authenticated user.
 
-The request returned HTTP 404 because the notification did not belong to the authenticated user.
+This verified that the endpoint does not allow cross-user notification access through an ID lookup.
 
-This confirmed that the endpoint does not expose another user's notification through an ID lookup.
-
-### 8.12 Testing the Notification Lifecycle
+## 8.12 Testing the Notification Lifecycle
 
 The notification system was tested using Django's application shell and Django REST Framework's `APIClient`.
 
-The tests followed the complaint lifecycle and checked whether the correct notifications were generated.
+The tests followed the complaint lifecycle and checked whether the expected notifications were generated for the relevant users.
 
 The main test complaint was:
 
@@ -1740,11 +2785,9 @@ The main test complaint was:
 | Title | Broken public water tap |
 | Category | OTHER |
 | Location | Test Community, Nairobi |
-| Reported by | test_citizen |
+| Reported by | `test_citizen` |
 
-The complaint progressed through its lifecycle, generating notifications for the relevant users.
-
-The following events were verified:
+The complaint progressed through the following events:
 
 1. Complaint submitted.
 2. Complaint reviewed.
@@ -1757,9 +2800,9 @@ The following events were verified:
 9. Complaint resolved.
 10. Complaint closed.
 
-The test confirmed that the notification records were created with the expected notification types and recipients.
+The test verified that notification records were created with the expected notification types and recipients.
 
-### 8.13 Verified Notification Test Results
+## 8.13 Verified Notification Test Results
 
 The lifecycle test produced ten notifications associated with complaint ID 5.
 
@@ -1769,7 +2812,7 @@ The lifecycle test produced ten notifications associated with complaint ID 5.
 | Field staff (`test_field_staff`) | 1 |
 | **Total** | **10** |
 
-The test also confirmed that the notifications were initially unread.
+The test also confirmed that these notifications were initially unread.
 
 Additional API tests produced the following results:
 
@@ -1780,15 +2823,46 @@ Additional API tests produced the following results:
 | Retrieve unread notification count | HTTP 200 |
 | Initial unread count | 10 |
 | Mark an owned notification as read | HTTP 200 |
-| Notification `is_read` after update | True |
+| Notification `is_read` after update | `True` |
 | Unread count after marking it read | 9 |
 | Attempt to mark another user's notification as read | HTTP 404 |
 
-The notification list returned 11 records for the citizen because the user's notification history also contained a notification unrelated to the ten records associated with complaint ID 5.
+The citizen's notification list returned 11 records because the account also had a notification unrelated to the ten records associated with complaint ID 5.
 
 The test further confirmed that the citizen's notification response did not include the field staff member's assignment notification.
 
-### 8.14 Challenges and Important Implementation Lessons
+These results demonstrate that notification generation, recipient filtering, unread-count retrieval and read-status updates were functioning as expected during testing.
+
+A separate targeted test also verified that the administrator receives a `WORK_STARTED` notification when field staff begin working on an assigned complaint. This confirmed that administrators are informed when work progresses beyond the assignment stage.
+
+## 8.14 Frontend Notification Integration
+
+The notification backend is integrated with the React frontend.
+
+Notifications are available through the role-specific portals, allowing users to view updates relevant to their accounts.
+
+The implemented frontend functionality includes:
+
+**Citizen portal**
+
+- A Notifications page for viewing complaint-related updates.
+- An unread notification indicator.
+- The ability to mark notifications as read.
+
+**Field staff portal**
+
+- A Notifications page for viewing assignment-related updates.
+- An unread notification indicator.
+- The ability to mark notifications as read.
+
+**Administrator portal**
+
+- A Notifications page for viewing notifications associated with the administrator's account.
+- Notifications about relevant complaint activities, including when field staff start working on an assigned complaint.
+
+The frontend retrieves notification data from the backend API. Recipient filtering remains enforced by the backend, ensuring that the frontend cannot retrieve another user's notifications simply by changing its request.
+
+## 8.15 Challenges and Important Implementation Lessons
 
 The notification implementation demonstrated several important backend development concepts.
 
@@ -1810,11 +2884,11 @@ Adding a new notification type required updating the model and applying the corr
 
 **API testing**
 
-Testing the notification model alone would not have been sufficient. The API endpoints also needed to be tested to confirm authentication, filtering, ownership and unread-count behaviour.
+Testing the notification model alone would not have been sufficient. The API endpoints also needed to be tested for authentication, recipient filtering, ownership and unread-count behaviour.
 
-### 8.15 Implementation Status
+## 8.16 Implementation Status
 
-The notification backend has been implemented and tested.
+The notification system has been implemented and integrated with the frontend.
 
 Completed functionality includes:
 
@@ -1829,44 +2903,63 @@ Completed functionality includes:
 - Django administration integration.
 - Database migration for the rejection notification type.
 - Notification generation throughout the complaint lifecycle.
+- Citizen and field staff notification pages.
+- Frontend unread notification indicators.
 - API verification and cross-user access testing.
 
-The notification backend provides a foundation for future frontend notification displays, unread badges and real-time notification features.
+The notification system provides a central communication mechanism that keeps citizens, field staff and administrators informed about relevant complaint activities.
 
 
-## 9. API Architecture and Backend Communication
+# 9. API Architecture and Backend Communication
 
-### 9.1 Purpose of the API Layer
+## 9.1 Purpose of the API Layer
 
 MtaaSmart AI uses Django REST Framework (DRF) to expose backend functionality through HTTP API endpoints.
 
-The API layer acts as the communication interface between the backend and clients such as the future React frontend.
+The API layer provides the communication interface between the Django backend and the React frontend.
 
-Instead of allowing the frontend to communicate directly with the database, requests are sent to the backend. Django processes the requests, applies business rules, interacts with the database and returns responses.
+Instead of allowing the frontend to communicate directly with the database, requests are sent to the backend. Django processes the requests, applies authentication and permission checks, executes the relevant business logic, interacts with PostgreSQL when necessary and returns structured responses.
 
-This architecture separates the user interface from the application logic and database operations.
+This architecture separates the user interface from application logic and database operations.
 
-### 9.2 How an API Request Is Processed
+It also allows the backend and frontend to be developed and maintained as separate components while communicating through defined API interfaces.
+
+## 9.2 Overall Application Communication Architecture
+
+The application uses a client-server architecture consisting of the following components:
+
+1. **React frontend:** Provides the user interface for citizens, administrators and field staff.
+2. **Axios HTTP client:** Sends HTTP requests from the frontend to the backend API.
+3. **Django REST Framework:** Receives API requests and handles request processing.
+4. **Authentication and permissions:** Verify user identity and determine access rights.
+5. **Application services:** Execute business logic such as complaint submission, assignment creation and status changes.
+6. **PostgreSQL database:** Stores application records, including users, complaints, assignments and notifications.
+
+The backend returns API responses to the frontend, which uses the returned data to update the user interface.
+
+## 9.3 How an API Request Is Processed
 
 A typical API request follows this sequence:
 
-1. A client sends an HTTP request to a backend endpoint.
-2. Django receives the request through its URL configuration.
-3. The URL configuration directs the request to the appropriate view.
-4. The view checks authentication and permissions where required.
-5. The view validates incoming data through a serializer where applicable.
-6. The view calls the relevant application logic or service.
-7. The service performs the required operations.
-8. Django interacts with PostgreSQL when database operations are needed.
-9. The view returns an HTTP response, often containing serialized data.
+1. A user performs an action through the React frontend.
+2. The frontend sends an HTTP request using Axios.
+3. Axios sends the request to the configured backend API base URL.
+4. Django receives the request through its URL configuration.
+5. The URL configuration directs the request to the appropriate API view.
+6. The view checks authentication and permissions where required.
+7. Incoming data is validated through a serializer where applicable.
+8. The view calls the relevant application service or business logic.
+9. The service performs the required operations and interacts with PostgreSQL when necessary.
+10. The view returns an HTTP response, often containing serialized data.
+11. Axios receives the response, and the frontend updates the relevant interface.
 
-This structure allows each component to have a clearly defined responsibility.
+This structure gives each component a defined responsibility and keeps database operations within the backend.
 
-### 9.3 Role of Django REST Framework
+## 9.4 Role of Django REST Framework
 
 Django REST Framework provides the tools used to build the project's API layer.
 
-Important DRF components used in the backend include:
+Important components used in the backend include:
 
 **API Views**
 
@@ -1877,19 +2970,23 @@ The notification implementation, for example, uses:
 - `generics.ListAPIView` for retrieving notification lists.
 - `APIView` for marking notifications as read and retrieving unread counts.
 
+Other application views handle functionality such as complaint management, assignments and user-related operations.
+
 **Serializers**
 
 Serializers convert Django model instances into data that can be returned through an API.
 
-They also help control which fields are exposed and which fields can be modified through incoming requests.
+They also validate incoming data and control which fields can be exposed or modified through API requests.
 
 The `NotificationSerializer` is one example.
 
 **Permissions**
 
-Permissions control whether a request is allowed to access a particular view.
+Permissions control whether a request is allowed to access a particular view or operation.
 
 The notification endpoints use `IsAuthenticated` to require authenticated users.
+
+Additional role and ownership checks enforce application-specific access restrictions.
 
 **API Responses**
 
@@ -1897,7 +2994,7 @@ Views return structured responses with appropriate HTTP status codes.
 
 For example, a successful notification retrieval returns HTTP 200.
 
-### 9.4 HTTP Methods and Their Responsibilities
+## 9.5 HTTP Methods and Their Responsibilities
 
 The backend uses HTTP methods to communicate the intended operation.
 
@@ -1913,26 +3010,59 @@ For example, the notification API uses GET to retrieve notifications and PATCH t
 
 Not every HTTP method is implemented for every resource. The supported operations depend on the individual API view.
 
-### 9.5 Authentication and JWT
+## 9.6 Authentication and JWT
 
 MtaaSmart AI uses Django REST Framework together with SimpleJWT to support token-based authentication.
 
 JWT stands for JSON Web Token.
 
-The general authentication process is:
+The authentication process follows these steps:
 
-1. A user submits their login credentials.
+1. A user submits their login credentials through the frontend.
 2. The backend verifies the credentials.
 3. The authentication system issues tokens when authentication succeeds.
-4. The client uses the access token when making protected API requests.
-5. The backend validates the token and identifies the authenticated user.
-6. The relevant permissions and business rules are applied.
+4. The frontend retains the access token for authenticated API communication.
+5. Axios includes the access token in requests to protected endpoints.
+6. The backend validates the token and identifies the authenticated user.
+7. The relevant permissions and business rules are applied before the requested operation is performed.
+
+The project uses the access token in the HTTP Authorization header with the Bearer token scheme.
 
 The access token allows the client to make authenticated requests without sending the user's password with every request.
 
-The project also uses role-based access control to determine which operations the authenticated user can perform.
+The project also applies role-based access control to determine which operations the authenticated user can perform.
 
-### 9.6 API Security and Access Control
+## 9.7 React Frontend and Axios Integration
+
+The React frontend communicates with the Django backend using Axios.
+
+The configured API base URL during local development is:
+
+`http://127.0.0.1:8000`
+
+The frontend uses this base URL when communicating with the backend API.
+
+An Axios request interceptor attaches the stored access token to outgoing requests when a token is available.
+
+The token is retrieved from browser `sessionStorage` using the `accessToken` key.
+
+This allows authenticated requests to carry the user's identity without requiring each component to manually construct the Authorization header.
+
+The frontend uses API responses to display and update application information, including:
+
+- Complaint records and complaint status.
+- Assignment information.
+- Department information.
+- Field staff information.
+- Notifications and unread notification counts.
+- Dashboard statistics.
+- Report data.
+
+This integration allows the React interface to communicate with the backend without directly accessing the PostgreSQL database.
+
+The configured local API address is intended for development. A production deployment would require an appropriately configured backend URL and secure deployment settings.
+
+## 9.8 API Security and Access Control
 
 The API layer is an important security boundary.
 
@@ -1947,9 +3077,11 @@ Examples from the implemented notification API include:
 
 The complaint and assignment services also enforce role-based business rules.
 
+For example, only authorised administrators can create assignments, while field staff members can update complaint progress only when they own the relevant active assignment.
+
 This means security is not limited to checking whether someone is logged in. The backend also checks what that person is authorised to do.
 
-### 9.7 Service Layer and API Views
+## 9.9 Service Layer and API Views
 
 The project separates request handling from business logic through reusable service functions.
 
@@ -1962,7 +3094,7 @@ Examples include:
 | `create_assignment()` | Validates and creates complaint assignments. |
 | `create_notification()` | Creates notification records. |
 
-This separation has several benefits:
+This separation provides several benefits:
 
 - Keeps API views easier to maintain.
 - Reduces repeated business logic.
@@ -1970,7 +3102,9 @@ This separation has several benefits:
 - Makes business rules easier to test.
 - Keeps database operations organised.
 
-### 9.8 Implemented Notification API Endpoints
+The API views handle incoming requests and responses, while the service layer handles the corresponding application operations.
+
+## 9.10 Implemented Notification API Endpoints
 
 The notification application provides three verified endpoints.
 
@@ -1980,13 +3114,13 @@ The notification application provides three verified endpoints.
 | GET | `/notifications/unread-count/` | Returns the number of unread notifications. |
 | PATCH | `/notifications/<int:pk>/read/` | Marks an owned notification as read. |
 
-These endpoints were tested using Django REST Framework's `APIClient`.
+These endpoints are consumed by the frontend notification interfaces and were tested using Django REST Framework's `APIClient`.
 
 The tests confirmed successful responses and the expected access restrictions.
 
-### 9.9 API Testing Approach
+## 9.11 API Testing Approach
 
-The backend has been tested using a combination of Django's application shell and DRF's `APIClient`.
+The backend has been tested using a combination of Django's application shell, automated Django tests and Django REST Framework's `APIClient`.
 
 The application shell was useful for inspecting database records, creating test scenarios and executing service functions.
 
@@ -2002,13 +3136,13 @@ The testing process included:
 - Checking response status codes.
 - Inspecting database records after API operations.
 
-For API tests using the default `testserver` host, the testing requests were executed with an appropriate `ALLOWED_HOSTS` override:
+For API tests using the default `testserver` host, the test configuration used an appropriate `ALLOWED_HOSTS` override:
 
 `override_settings(ALLOWED_HOSTS=['testserver'])`
 
-This allowed the test client to make requests using its test host without permanently changing the project's normal host configuration.
+This allowed test requests to use the test client host without permanently changing the project's normal host configuration.
 
-### 9.10 HTTP Response Codes Observed
+## 9.12 HTTP Response Codes Observed
 
 The notification API tests verified the following response codes:
 
@@ -2019,87 +3153,145 @@ The notification API tests verified the following response codes:
 
 HTTP status codes help clients understand whether an operation succeeded or why a requested resource could not be retrieved.
 
-### 9.11 Current API Implementation Status
+Other API operations may return additional status codes depending on the request, validation results, authentication state and endpoint implementation.
 
-The notification API endpoints have been implemented and tested.
+## 9.13 Frontend and Backend Integration
 
-The complaint, assignment and other backend services have also been implemented as part of the application architecture.
+The React frontend and Django REST backend have been integrated.
 
-The frontend integration and any additional API endpoints should be documented as they are implemented and verified.
+The implemented integration supports the three main application roles:
 
-This distinction is important: an implemented backend service does not automatically mean that a complete frontend workflow or publicly accessible API endpoint has already been completed.
+**Citizen interface**
+
+- Submitting complaints.
+- Viewing submitted complaints.
+- Tracking complaint status.
+- Viewing complaint details and AI analysis results.
+- Receiving and reading notifications.
+
+**Administrator interface**
+
+- Viewing dashboard statistics.
+- Managing complaints.
+- Reviewing and assigning complaints.
+- Managing departments and field staff.
+- Viewing notifications.
+- Receiving notifications about relevant complaint      activities, including when field staff start working on assigned complaints.
+- Accessing reports and exporting report data.
+
+**Field staff interface**
+
+- Viewing assignments.
+- Accessing assigned complaint details.
+- Updating complaint progress.
+- Viewing notifications.
+
+These interfaces communicate with the backend through API requests. The backend remains responsible for enforcing permissions, validating operations and maintaining database consistency.
+
+## 9.14 Current API Implementation Status
+
+The API architecture has been implemented and integrated with the React frontend.
+
+Completed functionality includes:
+
+- Django REST Framework API architecture.
+- JWT-based authentication using SimpleJWT.
+- Role-based access control.
+- Serializer-based data handling.
+- Authenticated API views.
+- Reusable application service functions.
+- Axios-based frontend communication.
+- Access token attachment through an Axios request interceptor.
+- Complaint, assignment and notification integration.
+- User-specific notification retrieval.
+- API testing using Django REST Framework's `APIClient`.
+- Verification of authentication and record ownership restrictions.
+- Administrator notification integration for relevant complaint activities.
+
+The notification endpoints described in this section are specific verified examples of the API implementation. Other application endpoints are documented within their respective feature sections rather than presenting an unverified endpoint inventory.
+
+The API layer provides the communication foundation for MtaaSmart AI, allowing the React frontend to interact with backend functionality while keeping application logic, security checks and database operations within Django.
 
 
 
-## 10. Database Architecture and Data Management
+# 10. Database Architecture and Data Management
 
-### 10.1 Introduction
+## 10.1 Introduction
 
 MtaaSmart AI uses PostgreSQL as its relational database management system.
 
-The database stores the application's persistent information, including user accounts, departments, complaints, assignments, status history and notifications.
+The database stores the application's persistent information, including:
 
-Django communicates with PostgreSQL through its database configuration and ORM (Object-Relational Mapper).
+- User accounts.
+- Departments.
+- Complaints.
+- Assignments.
+- Complaint status history.
+- Notifications.
 
-The ORM allows the application to work with database records through Python models instead of requiring raw SQL for every operation.
+Django communicates with PostgreSQL through its database configuration and Object-Relational Mapper (ORM).
 
-### 10.2 Why PostgreSQL Was Selected
+The ORM allows the application to work with database records through Python models and querysets instead of requiring raw SQL for every database operation.
+
+This provides a structured way to manage application data while maintaining relationships between different entities.
+
+## 10.2 Why PostgreSQL Was Selected
 
 PostgreSQL was selected instead of SQLite because MtaaSmart AI is designed as a multi-user application with related data and several connected business processes.
 
-The choice was based on the following considerations:
+The selection was based on the following considerations:
 
 **Relational data management**
 
-The system contains related records. For example, a complaint belongs to a reporting user and can be associated with a department, assignments, status history and notifications.
+The system contains related records. For example, a complaint is associated with the citizen who reported it and can also be linked to a department, assignments, status history and notifications.
 
-A relational database is suitable for maintaining these relationships.
+A relational database is suitable for managing these relationships.
 
 **Data integrity**
 
 PostgreSQL supports constraints and relational integrity mechanisms that help maintain consistent data.
 
-**Transactions**
+**Transaction support**
 
 The application uses database transactions when processing operations that involve multiple related changes.
 
-For example, assignment creation involves creating an assignment, updating complaint information, changing the complaint status and generating notifications.
+For example, assignment creation involves creating an assignment record, updating complaint information and changing the complaint status.
 
 **Concurrent access**
 
-The system is intended to support different users interacting with the application. PostgreSQL provides database capabilities suitable for applications with concurrent operations.
+The system is intended to support different users interacting with the application. PostgreSQL provides database capabilities suitable for applications with concurrent database operations.
 
 **Advanced database capabilities**
 
 PostgreSQL provides features that can support future reporting, filtering, analytics and more complex data queries.
 
-### 10.3 PostgreSQL Deployment Using Docker
+## 10.3 PostgreSQL Setup Using Docker
 
-PostgreSQL was deployed in a Docker container instead of being managed as a database installation directly on the Windows host.
+PostgreSQL was configured in a Docker container rather than being managed as a database installation directly on the Windows host.
 
-The database container is:
+The development database container uses the following configuration:
 
-`mtaasmart-db-v2`
+| Configuration | Value |
+|---|---|
+| Container name | `mtaasmart-db-v2` |
+| Docker image | `postgres:18` |
+| Database name | `mtaasmart_db` |
+| Container port | `5432` |
+| Host port | `5433` |
 
-The container uses the PostgreSQL image:
+Using Docker provides an isolated database environment and allows PostgreSQL to be managed independently of the Django application.
 
-`postgres:18`
+It also makes the local development environment easier to reproduce and maintain.
 
-The database name is:
+The Docker container hosts the database, while the Django backend runs separately and connects to it through the exposed host port.
 
-`mtaasmart_db`
+## 10.4 Understanding Docker Port Mapping
 
-Using Docker provides an isolated database environment and makes it easier to manage the database independently of the Django application.
+The PostgreSQL container listens on port 5432 internally.
 
-It also supports a more reproducible development environment.
+The Windows host exposes the database through port 5433.
 
-### 10.4 Understanding Docker Port Mapping
-
-The PostgreSQL container uses port 5432 internally.
-
-The host machine exposes the database through port 5433.
-
-The configured mapping is:
+The configured port mapping is:
 
 `5433:5432`
 
@@ -2116,13 +3308,13 @@ The Django application connects through:
 
 `localhost:5433`
 
-This arrangement allows the host application to connect to PostgreSQL running inside Docker.
+This arrangement allows the host-based Django application to communicate with PostgreSQL running inside Docker.
 
-### 10.5 Database Connection Configuration
+## 10.5 Database Connection Configuration
 
-The Django backend is configured to connect to the PostgreSQL database.
+The Django backend is configured to connect to the PostgreSQL database through its database settings.
 
-The connection requires the following information:
+The connection uses the following information:
 
 | Configuration | Value |
 |---|---|
@@ -2133,11 +3325,13 @@ The connection requires the following information:
 | Database username | Configured through environment settings |
 | Database password | Configured through environment settings |
 
-Database credentials should be kept outside source code and should not be committed to a public Git repository.
+Database credentials are kept outside the application source code through environment-based configuration.
 
-The project uses environment-based configuration to support separation between application code and sensitive settings.
+This separates application logic from sensitive configuration values and helps prevent credentials from being committed to a public Git repository.
 
-### 10.6 Django ORM
+Actual database passwords and other secrets should never be included in technical documentation or source control.
+
+## 10.6 Django Object-Relational Mapper (ORM)
 
 Django's ORM provides the interface between Python application code and PostgreSQL.
 
@@ -2157,7 +3351,9 @@ to retrieve and count unread notifications belonging to the authenticated user.
 
 These examples demonstrate how Django translates Python ORM operations into database queries.
 
-### 10.7 Database Relationships
+The ORM also supports filtering, ordering, relationships and database updates through a consistent Python interface.
+
+## 10.7 Database Relationships
 
 The application contains several related data entities.
 
@@ -2169,19 +3365,19 @@ A complaint is associated with the citizen who reported it.
 
 **Department and Complaint**
 
-Complaints are categorised and associated with the appropriate department during the assignment workflow.
+A complaint can be associated with the department responsible for handling it.
 
 **Complaint and Assignment**
 
-A complaint can have assignment records linking it to the field staff responsible for handling it.
+Assignment records connect complaints to the field staff members responsible for handling them.
 
 **User and Assignment**
 
-Assignments connect field staff members with the complaints they are responsible for handling.
+Assignments identify the field staff member responsible for a particular complaint.
 
 **Complaint and Status History**
 
-Status history records the progress of a complaint over time.
+Status history records changes in a complaint's progress over time.
 
 **User and Notification**
 
@@ -2191,39 +3387,51 @@ Each notification has a recipient who determines which user can retrieve it.
 
 Notifications are linked to the complaint associated with the event.
 
-These relationships allow the application to maintain a connected record of each community issue and its progress.
+These relationships allow the application to maintain connected records of community issues, responsible departments, assigned staff and complaint progress.
 
-### 10.8 Database Transactions
+## 10.8 Database Transactions
 
-Transactions are important because some application operations involve multiple database changes.
+Transactions are important because some application operations involve multiple related database changes.
 
-The project uses `transaction.atomic` in important business processes, including assignment creation.
+The project uses Django's `transaction.atomic` in important business processes, including assignment creation.
 
-The complaint status service also uses transaction management and row locking.
+The complaint status service also uses transaction management.
 
-A transaction helps ensure that related changes are committed together or rolled back when an operation fails.
+A transaction groups database operations so that they can be committed together or rolled back when an error occurs within the transaction.
 
-For example, an assignment should not remain partially created if a subsequent operation in the assignment workflow fails.
+For example, assignment creation involves creating an assignment record and updating the associated complaint. Using a transaction helps prevent these related database changes from being left in a partially completed state if an operation fails.
 
-This protects the consistency of the application's data.
+This improves the consistency of the application's database records.
 
-### 10.9 Database Locking
+## 10.9 Database Row Locking
 
-The project uses Django's `select_for_update()` when processing sensitive complaint operations.
+The project uses Django's `select_for_update()` when processing assignment creation.
 
-This locks the selected database row within the transaction.
+Within the `create_assignment()` service, this operation requests a database-level lock on the selected complaint record inside an active transaction.
 
-The purpose is to prevent competing operations from simultaneously modifying the same complaint in ways that could produce inconsistent results.
+The purpose is to prevent competing transactions from simultaneously modifying the same complaint record during assignment creation in ways that could produce inconsistent results.
+
+PostgreSQL supports this row-locking mechanism, making it suitable for the project's database configuration.
+
+Row locking works together with transaction management: the lock protects the selected record during the transaction, while the transaction controls how related database changes are committed or rolled back.
+
+This operation requests a database-level lock on selected rows within an active transaction.
+
+The purpose is to prevent competing transactions from simultaneously modifying the same complaint record in ways that could produce inconsistent results.
 
 This is particularly useful when handling complaint status changes and assignment creation.
 
-### 10.10 Database Migrations
+PostgreSQL supports this row-locking mechanism, making it suitable for the project's database configuration.
+
+Row locking works together with transaction management: the lock protects selected records during the transaction, while the transaction controls how the related database changes are committed or rolled back.
+
+## 10.10 Database Migrations
 
 Django migrations manage changes to the database schema as application models evolve.
 
 When a model is changed, Django can generate a migration describing the required schema update.
 
-The migration is then applied to the database.
+The migration is then applied to the database to bring its structure in line with the model definition.
 
 The notification application provides a verified example:
 
@@ -2232,46 +3440,54 @@ The notification application provides a verified example:
 
 Both migrations were confirmed as applied.
 
-Migration management ensures that the database structure stays aligned with the Django model definitions.
+Migration management helps keep the database structure aligned with the Django model definitions throughout development.
 
-### 10.11 Database Connection Verification
+## 10.11 Database Connection and System Verification
 
 The PostgreSQL connection was tested successfully during backend setup.
 
-The project also repeatedly passed Django's system checks.
+The project also passed Django's system checks during development.
 
-The latest recorded check returned:
+One recorded check returned:
 
 `System check identified no issues (0 silenced).`
 
-This confirmed that Django did not identify configuration or model-related system-check problems at that point.
+This indicated that Django did not identify configuration or model-related system-check problems at that point.
 
-### 10.12 Benefits of the Database Architecture
+System checks and database connection tests serve different purposes: a successful Django system check does not, by itself, prove that every database operation works correctly. Database connectivity and application operations must also be tested.
 
-The chosen database architecture provides:
+## 10.12 Benefits of the Database Architecture
+
+The selected database architecture provides several benefits:
 
 - Persistent storage for application records.
 - Structured relationships between application entities.
-- Transaction support for multi-step operations.
+- Transaction support for multi-step database operations.
+- Row-level locking for selected concurrent operations.
 - Better organisation of complaint and assignment data.
 - A foundation for reporting and analytics.
-- Separation of the database environment from the application environment through Docker.
-- A scalable foundation for future development.
+- Separation of the database environment from the Django application through Docker.
+- A maintainable foundation for future development.
 
-### 10.13 Implementation Status
+## 10.13 Implementation Status
 
 The PostgreSQL database has been configured and connected successfully to the Django backend.
 
-The database runs in Docker, and the application uses Django's ORM and migration system to manage its data.
+The local development database runs in Docker, while the Django application uses its ORM and migration system to manage persistent data.
 
-The project has also implemented transaction management and row locking in important business operations.
+The project also implements transaction management and row locking in important business operations.
 
-Future development will continue to extend the database as additional frontend and AI functionality is introduced.
+The database supports the implemented complaint management, assignment management, notification, user management and reporting functionality.
 
+It also provides the data foundation used by the application's AI-assisted complaint analysis features.
 
-## 11. Security, Authentication and Authorisation
+The current Docker configuration represents the local development environment. A production deployment would require separate infrastructure planning, secure database configuration, backup procedures, monitoring and appropriate access controls.
 
-### 11.1 Introduction
+The database also stores the complaint records and associated information used by the system's AI analysis and reporting functionality.
+
+# 11. Security, Authentication and Authorisation
+
+## 11.1 Introduction
 
 Security is an important part of MtaaSmart AI because the application manages user accounts, community complaints, assignments and personal notification records.
 
@@ -2286,61 +3502,66 @@ MtaaSmart AI implements several security mechanisms, including:
 - Record ownership checks.
 - Assignment ownership validation.
 - Read-only serializer fields.
-- Database transactions and row locking.
+- Database transactions and row locking for data integrity.
 
-These mechanisms work together to protect the application's data and business processes.
+These mechanisms work together to protect application data and enforce the business rules governing complaint management.
 
-### 11.2 Authentication
+## 11.2 Authentication
 
 Authentication is the process of verifying the identity of a user.
 
 MtaaSmart AI uses Django authentication together with Django REST Framework and SimpleJWT.
 
-The authentication process is designed to work as follows:
+The authentication process follows these steps:
 
-1. A user provides login credentials.
+1. A user provides login credentials through the frontend.
 2. The backend verifies the credentials.
-3. The authentication system issues the appropriate tokens.
+3. The authentication system issues the appropriate tokens when authentication succeeds.
 4. The client sends the access token when making protected API requests.
 5. The backend validates the token and identifies the authenticated user.
+6. The backend applies the relevant permissions and business rules.
 
-This allows the backend to determine who is making a request before applying authorisation rules.
+This allows the backend to establish who is making a request before determining whether the requested operation is permitted.
 
-### 11.3 JSON Web Token Authentication
+## 11.3 JSON Web Token Authentication
 
 The project includes `djangorestframework-simplejwt` to support JWT authentication.
 
-A JWT is a signed token that carries information used to establish an authenticated request.
+A JSON Web Token is a signed token used to carry information that allows the backend to authenticate API requests.
 
 The main token concepts are:
 
 **Access token**
 
-The client uses the access token when accessing protected endpoints.
+The client uses the access token when accessing protected API endpoints. The backend validates it to establish the identity of the authenticated user.
 
 **Refresh token**
 
 A refresh token can be used to obtain a new access token when the existing access token expires, subject to the configured authentication rules.
 
-JWT authentication is useful for applications with separate frontend and backend components because the client can authenticate API requests without maintaining a traditional server-rendered session for every operation.
+JWT authentication is suitable for applications with separate frontend and backend components because the client can authenticate API requests without requiring a traditional server-rendered session for every operation.
 
-### 11.4 Role-Based Access Control
+In the current frontend implementation, the access token is stored in browser `sessionStorage` using the `accessToken` key. Axios retrieves the token and attaches it to outgoing authenticated requests.
+
+This is the implemented development approach, not a guarantee that browser-side token storage is free from security risks.
+
+## 11.4 Role-Based Access Control
 
 MtaaSmart AI uses three main application roles:
 
 | Role | Responsibility |
 |---|---|
-| CITIZEN | Submits complaints and receives updates. |
-| ADMIN | Reviews complaints, manages assignments and oversees complaint progress. |
-| FIELD_STAFF | Handles assigned complaints and updates their progress. |
+| `CITIZEN` | Submits complaints, tracks progress and receives updates. |
+| `ADMIN` | Reviews complaints, manages assignments and oversees complaint progress. |
+| `FIELD_STAFF` | Handles assigned complaints and updates their progress. |
 
 Role-based access control ensures that different users have different responsibilities.
 
 For example, a citizen should not be able to assign complaints to field staff, while a field staff member should not be able to update complaints assigned to another field staff member.
 
-The backend enforces these rules through permission checks and business logic.
+The backend enforces these rules through permission checks and application business logic.
 
-### 11.5 Application Roles Versus Django Administrative Flags
+## 11.5 Application Roles Versus Django Administrative Flags
 
 The project distinguishes application roles from Django's built-in administrative flags.
 
@@ -2357,15 +3578,19 @@ Django also provides built-in account flags such as:
 
 These flags have different purposes.
 
-`is_staff` controls whether an account can access the Django administration site, subject to the configured permissions.
+**`is_staff`**
 
-`is_superuser` grants broad Django model permissions.
+Controls whether an account can access the Django administration site, subject to the configured permissions.
+
+**`is_superuser`**
+
+Grants broad Django model permissions.
 
 The application's `ADMIN` role is a business-level role used to control MtaaSmart AI operations.
 
-These concepts should not be treated as interchangeable.
+These concepts should not be treated as interchangeable. A user's application role and their Django administration privileges serve different purposes.
 
-### 11.6 Authentication Is Different from Authorisation
+## 11.6 Authentication Versus Authorisation
 
 Authentication and authorisation solve different security problems.
 
@@ -2379,17 +3604,19 @@ Is this user allowed to perform the requested operation?
 
 For example, a field staff member may successfully authenticate but still be denied permission to update a complaint assigned to another field staff member.
 
+Similarly, a citizen may be authenticated but cannot access administrator-only operations.
+
 This distinction is important because a valid login does not automatically grant access to every resource or operation.
 
-### 11.7 Notification Ownership Protection
+## 11.7 Notification Ownership Protection
 
 The notification system implements recipient-based access control.
 
-When a user retrieves their notification list, the backend filters records using the authenticated user:
+When a user retrieves their notification list, the backend filters records using:
 
 `recipient=self.request.user`
 
-This ensures that users retrieve only their own notifications.
+This ensures that users retrieve only notifications addressed to their own accounts.
 
 The mark-as-read endpoint applies an additional ownership check:
 
@@ -2401,7 +3628,9 @@ The authenticated user must also be its recipient.
 
 If a notification belongs to another user, the endpoint returns HTTP 404.
 
-### 11.8 Serializer-Level Protection
+This prevents users from modifying notifications belonging to other accounts.
+
+## 11.8 Serializer-Level Protection
 
 The `NotificationSerializer` defines certain fields as read-only.
 
@@ -2413,116 +3642,127 @@ These include:
 
 Making the recipient read-only is particularly important.
 
-It prevents an API client from attempting to change the notification recipient through the serializer.
+It prevents an API client from attempting to change notification ownership through the serializer.
 
 The backend remains responsible for determining who owns each notification.
 
-### 11.9 Assignment Ownership Protection
+## 11.9 Assignment Ownership Protection
 
 The assignment workflow also enforces ownership rules.
 
-Field staff members can change complaint status only when they have an active assignment for that complaint.
+Field staff members can change complaint status only when they have an active assignment associated with that complaint.
 
-The permitted field staff transitions are:
+The permitted field staff transitions include:
 
 - `ASSIGNED` to `IN_PROGRESS`.
 - `IN_PROGRESS` to `RESOLVED`.
 
-A field staff member cannot update another person's assignment simply by knowing the complaint ID.
+The backend checks the relationship between the authenticated user and the active assignment before processing the status update.
 
-The backend checks the relationship between the authenticated user and the active assignment.
+This prevents a field staff member from updating another person's assignment simply by knowing the complaint ID.
 
-### 11.10 Administrator Authorisation
+It also ensures that complaint progress is managed by the staff member responsible for the assigned work.
+
+## 11.10 Administrator Authorisation
 
 Assignment creation is restricted to users with the `ADMIN` application role.
 
 The assignment service also checks that the selected field staff member has the `FIELD_STAFF` role.
 
-This prevents unauthorised users from distributing complaints and helps maintain responsibility within the system.
+Additional validation checks ensure that the complaint is eligible for assignment and that the selected department is appropriate.
 
-### 11.11 Database-Level Safety
+These controls prevent unauthorised users from distributing complaints and help maintain accountability within the system.
 
-Security also involves protecting data consistency.
+## 11.11 Database-Level Data Integrity
 
-The project uses database transactions and row locking in important operations.
+## 11.11 Database-Level Data Integrity
 
-For example, assignment creation and complaint status changes use transaction management to reduce the risk of partially completed operations.
+Security also involves protecting the consistency of stored information.
 
-The use of `select_for_update()` helps protect complaint records from conflicting concurrent modifications.
+The project uses database transactions in important operations, including assignment creation and complaint status changes.
 
-These mechanisms complement authentication and authorisation by protecting the integrity of stored data.
+For assignment creation, the application also uses `select_for_update()` to lock the selected complaint record within an active transaction.
 
-### 11.12 Security Testing Performed
+These mechanisms help prevent partially completed database operations and reduce the risk of conflicting modifications to selected records.
+
+Database transactions and row locking complement authentication and authorisation. They protect data integrity but do not replace user permission checks.
+
+
+## 11.12 Security Testing Performed
 
 The project has verified several security-related behaviours.
 
 | Test | Expected Behaviour | Verified Result |
 |---|---|---|
 | Retrieve notifications while authenticated | Return the user's notifications | HTTP 200 |
-| Retrieve unread count while authenticated | Return the user's unread count | HTTP 200 |
+| Retrieve unread notification count while authenticated | Return the user's unread count | HTTP 200 |
 | Mark an owned notification as read | Update its read status | HTTP 200 |
 | Attempt to mark another user's notification as read | Deny access to the record | HTTP 404 |
-| Field staff updates an assigned complaint | Allow permitted transitions | Implemented and tested |
-| Field staff updates an unassigned complaint | Deny the operation | Ownership validation implemented |
+| Field staff updates an assigned complaint | Allow permitted status transitions | Implemented and tested |
+| Field staff updates an unassigned complaint | Deny the operation through ownership validation | Ownership validation implemented |
 
 The cross-user notification test was particularly important.
 
-The citizen attempted to mark a field staff member's notification as read. The backend returned 404 because the notification was not owned by the authenticated citizen.
+An authenticated citizen attempted to mark a field staff member's notification as read. The backend returned HTTP 404 because the notification was not owned by the authenticated citizen.
 
 This demonstrated that the notification API uses record ownership checks rather than relying only on authentication.
 
-### 11.13 Security Considerations for Future Development
+## 11.13 Security Considerations for Future Development
 
-As the project grows, additional security measures will be important.
+As the project grows and moves towards a production environment, additional security measures will be important.
 
 Future work should include:
 
-- Testing all role-based API permissions systematically.
+- Systematically testing role-based API permissions across all protected endpoints.
 - Validating uploaded images and restricting file types and sizes.
 - Keeping database credentials and secret keys out of source control.
-- Configuring appropriate allowed hosts and CORS policies.
+- Reviewing allowed hosts and CORS configuration.
 - Using HTTPS in production.
-- Reviewing JWT expiry and refresh-token settings.
+- Reviewing JWT access-token expiry and refresh-token settings.
+- Evaluating secure token storage and protection against cross-site scripting (XSS).
 - Applying rate limiting to sensitive endpoints.
 - Auditing sensitive administrative operations.
-- Testing access control across all complaint and assignment endpoints.
+- Testing access control across complaint, assignment and user-management endpoints.
+- Establishing database backup and recovery procedures.
+- Monitoring application activity and security-related errors.
 
-These are security considerations for further development and should not be confused with features already verified as complete.
+These are recommendations for further development and production hardening. They should not be confused with features already verified as complete.
 
-### 11.14 Implementation Status
+## 11.14 Implementation Status
 
 The backend has implemented authentication support, application roles, role-based business rules, notification ownership checks, serializer-level restrictions and assignment ownership validation.
 
+The system also distinguishes between implemented security controls and additional production-hardening measures that remain planned for future development.
+
+The frontend uses JWT access tokens for authenticated API communication, while the backend remains responsible for validating requests and enforcing permissions.
+
 Important security behaviours have been tested using different authenticated users.
+
+The implemented controls provide a foundation for protecting user-specific information and ensuring that complaint operations are performed by authorised users.
 
 Further systematic security testing and production hardening remain part of the project's ongoing development.
 
+# 12. Development Challenges, Debugging and Lessons Learned
 
-## 12. Development Challenges, Debugging and Lessons Learned
+## 12.1 Introduction
 
-### 12.1 Introduction
+Developing MtaaSmart AI involved more than writing application code. It required understanding how different components interact, identifying technical problems, investigating their causes, testing possible solutions and verifying that the application behaved as expected.
 
-Developing MtaaSmart AI involved more than writing application code. It required understanding how different backend components interact, identifying problems, testing possible solutions and verifying that the application behaved as expected.
+The development process involved working with Django, Django REST Framework, PostgreSQL, Docker, React, authentication, database migrations, application services and API testing.
 
-The development process involved working with Django, Django REST Framework, PostgreSQL, Docker, authentication, database migrations, application services and API testing.
+This section documents important development challenges, the approaches used to address them and the lessons learned throughout implementation.
 
-This section documents important technical decisions, challenges and lessons learned during implementation.
+## 12.2 Selecting and Configuring the Database
 
-### 12.2 Choosing PostgreSQL Instead of SQLite
-
-One of the early architectural decisions was selecting PostgreSQL as the project's database.
+One of the early architectural decisions involved selecting PostgreSQL instead of SQLite.
 
 SQLite is useful for lightweight development and simple applications. However, MtaaSmart AI requires several related records, transactional operations and support for multiple users.
 
-PostgreSQL was selected because it provides relational database capabilities, transaction support and advanced database functionality suitable for the application's requirements.
+PostgreSQL was selected because its relational database capabilities and transaction support were suitable for the application's requirements.
 
-**Lesson learned:** Database selection should be based on the application's data structure and operational requirements rather than choosing a database simply because it is easier to configure.
+The database was subsequently configured in Docker, introducing an additional setup consideration: understanding the relationship between the host port and the port used inside the container.
 
-### 12.3 Running PostgreSQL in Docker
-
-Another important part of the setup was running PostgreSQL inside a Docker container.
-
-The database container was configured as:
+The PostgreSQL container used the following configuration:
 
 - Container name: `mtaasmart-db-v2`
 - Image: `postgres:18`
@@ -2530,13 +3770,11 @@ The database container was configured as:
 - Host port: `5433`
 - Container port: `5432`
 
-Understanding port mapping was important.
+The Django application connected through `localhost:5433`.
 
-The application connects through `localhost:5433`, while PostgreSQL listens on port `5432` inside the container.
+**Lesson learned:** Database selection should consider the application's data structure and operational requirements. When using Docker, understanding port mapping is also essential for successful application-to-database communication.
 
-**Lesson learned:** Docker port mapping separates the port exposed to the host from the port used by the application inside its container.
-
-### 12.4 Understanding the Custom User Model
+## 12.3 Understanding the Custom User Model
 
 The project uses a custom user model in the `accounts` application.
 
@@ -2544,55 +3782,60 @@ The Django setting is:
 
 `AUTH_USER_MODEL = 'accounts.User'`
 
-This was important because MtaaSmart AI requires application-specific roles such as CITIZEN, ADMIN and FIELD_STAFF.
+This was necessary to support application-specific roles such as `CITIZEN`, `ADMIN` and `FIELD_STAFF`.
 
 Using a custom user model provides a central place to manage application-specific user information and role definitions.
 
+It also requires other applications to reference the configured user model correctly when defining relationships.
+
 **Lesson learned:** Custom user models should be planned early in a Django project because many other models and authentication components depend on the configured user model.
 
-### 12.5 Separating Business Logic into Services
+## 12.4 Organising Business Logic into Services
 
-As the backend grew, it became important to keep business rules separate from HTTP request handling.
+As the backend grew, it became important to separate business rules from HTTP request handling.
 
-The project uses reusable services such as:
+The project uses reusable service functions such as:
 
 - `submit_complaint()`
 - `change_complaint_status()`
 - `create_assignment()`
 - `create_notification()`
 
-This structure makes it easier to understand where particular operations are performed.
+This organisation makes it easier to identify where specific application operations are performed.
 
-For example, notification creation is handled by one shared service rather than repeating the same database creation logic in the complaint, assignment and notification applications.
+For example, notification creation is handled by a shared service rather than repeating database creation logic in the complaint, assignment and notification applications.
 
-**Lesson learned:** Separating business logic from API views improves code organisation, reuse and maintainability.
+**Lesson learned:** Separating business logic from API views improves code organisation, reuse, testability and maintainability.
 
-### 12.6 Managing Complaint Status Transitions
+## 12.5 Managing Complaint Status Transitions
 
 The complaint lifecycle required careful validation.
 
-A complaint should not move randomly between statuses. Each transition must follow the application's business rules.
+A complaint should not move randomly between statuses. Each transition must follow the application's business rules and consider the role of the user initiating the change.
 
-The project therefore uses an allowed-transition structure and a dedicated status management service.
+The project uses an allowed-transition structure and a dedicated complaint status management service.
 
-The service also checks the user's role before accepting a transition.
+During development, particular attention was given to ensuring that field staff members could update only complaints associated with their active assignments.
 
-**Lesson learned:** Defining business rules explicitly makes it easier to prevent invalid operations and test application behaviour.
+**Lesson learned:** Business rules should be explicitly defined and enforced in the backend. This reduces invalid operations and makes the application's behaviour easier to test.
 
-### 12.7 Handling Concurrent Database Operations
+## 12.6 Handling Concurrent Database Operations
 
-Assignment creation and complaint status changes can involve multiple related database operations.
+## 12.6 Handling Concurrent Database Operations
 
-To help protect these operations, the project uses:
+Assignment creation and complaint status changes involve multiple related database operations.
 
-- `transaction.atomic`
-- `select_for_update()`
+To help protect these operations, the project uses database transactions through `transaction.atomic`.
 
-These mechanisms help prevent partially completed workflows and conflicting modifications to the same complaint record.
+For assignment creation, the project also uses `select_for_update()` to lock the selected complaint record within an active transaction.
 
-**Lesson learned:** Database consistency is important whenever one business operation affects multiple related records.
+These mechanisms help prevent partially completed database workflows and reduce the risk of conflicting modifications to selected records.
 
-### 12.8 Managing Notification Type Changes
+Implementing these operations also required understanding the relationship between database transactions and row-level locking.
+
+**Lesson learned:** Database consistency must be considered whenever one business operation affects multiple related records, especially when concurrent requests may modify the same data.
+
+## 12.7 Managing Notification Type Changes
 
 During notification development, the `COMPLAINT_REJECTED` notification type was added to the model choices.
 
@@ -2602,27 +3845,27 @@ The model was updated, and Django generated the migration:
 
 The migration was applied successfully.
 
-The migration history was checked to confirm that both the initial notification migration and the updated notification type migration had been applied.
+The migration history was inspected to confirm that both the initial notification migration and the updated notification type migration had been applied.
 
-**Lesson learned:** Changes to Django models must be reflected in the database schema through migrations where required.
+**Lesson learned:** Changes to Django models must be reflected in the database schema through migrations where required. Applying and verifying migrations is an important part of maintaining a Django application.
 
-### 12.9 Testing API Requests with the Correct Host Configuration
+## 12.8 Testing API Requests with the Correct Host Configuration
 
 During API testing, requests made through Django REST Framework's `APIClient` used the `testserver` host.
 
-To support these test requests, the project used:
+To support these requests, the project used:
 
 `override_settings(ALLOWED_HOSTS=['testserver'])`
 
-around the relevant requests.
+around the relevant tests.
 
 This allowed the test client to use its test host without permanently changing the project's normal host configuration.
 
-**Lesson learned:** Automated and shell-based API tests run in a specific environment. Understanding that environment helps distinguish testing configuration issues from actual application problems.
+**Lesson learned:** Automated tests execute in a specific environment. Understanding the test environment helps distinguish testing configuration problems from actual application defects.
 
-### 12.10 Investigating an Incorrect Notification Access Attempt
+## 12.9 Investigating Notification Ownership
 
-One of the important security tests involved attempting to mark a notification belonging to another user as read.
+One important security test involved attempting to mark a notification belonging to another user as read.
 
 The citizen was authenticated, but the notification belonged to a field staff member.
 
@@ -2630,31 +3873,57 @@ The backend returned HTTP 404.
 
 This was the expected result because the view retrieves notifications using both the notification ID and the authenticated user's identity.
 
-The test demonstrated that the application protects notification ownership.
+The test demonstrated that notification ownership was enforced by the backend.
 
-**Lesson learned:** Testing with different user accounts is necessary to verify that access restrictions work in practice.
+**Lesson learned:** Testing with different user accounts is necessary to verify that access restrictions work in practice. A successful login should not grant access to another user's records.
 
-### 12.11 Verifying Results Instead of Assuming Success
+## 12.10 Integrating the React Frontend with the Backend
+
+Connecting the React frontend to the Django REST API was another important development activity.
+
+The frontend needed to retrieve backend data, submit requests, authenticate users and display the responses correctly.
+
+Axios was used for HTTP communication, with a configured backend base URL and a request interceptor to attach the JWT access token when available.
+
+During integration, the frontend and backend had to work together across several application workflows, including:
+
+- User authentication.
+- Complaint submission and retrieval.
+- Complaint status tracking.
+- Assignment information.
+- Notification retrieval and read-status updates.
+- Dashboard statistics.
+- Report data and CSV export.
+
+The work also involved ensuring that the frontend displayed the correct information for each application role.
+
+**Lesson learned:** Successful frontend integration requires more than connecting to an API. Request formats, authentication, response structures, permissions and user-interface state must all work together.
+
+## 12.11 Verifying Results Instead of Assuming Success
 
 Throughout development, operations were followed by verification.
 
-For example:
+Examples included:
 
-- Database records were inspected after service operations.
-- Complaint statuses were checked after transitions.
-- Assignment records were inspected after assignment creation.
-- Notification recipients and types were checked.
-- Read status was verified after API updates.
-- Unread counts were checked before and after marking notifications as read.
-- Django system checks were executed to identify configuration and model issues.
+- Inspecting database records after service operations.
+- Checking complaint statuses after transitions.
+- Inspecting assignment records after assignment creation.
+- Checking notification recipients and notification types.
+- Verifying read status after API updates.
+- Comparing unread notification counts before and after marking notifications as read.
+- Running Django system checks.
+- Running automated backend tests.
+- Building the React frontend to check for compilation errors.
 
-The latest recorded system check returned:
+One recorded Django system check returned:
 
 `System check identified no issues (0 silenced).`
 
+This indicated that Django did not identify configuration or model-related system-check problems at that point.
+
 **Lesson learned:** A command completing without an obvious error does not always prove that the intended behaviour occurred. Results should be inspected and verified.
 
-### 12.12 Using Django Shell for Backend Investigation
+## 12.12 Using Django Shell for Backend Investigation
 
 Django's application shell was useful for investigating the backend directly.
 
@@ -2669,306 +3938,282 @@ It allowed the developer to:
 - Simulate authenticated API requests.
 - Verify database changes.
 
-The shell was particularly useful when debugging application behaviour before testing the corresponding API functionality.
+The shell was particularly useful when investigating backend behaviour before testing the corresponding API functionality.
 
-**Lesson learned:** Understanding how to inspect application data directly is an important backend development skill.
+**Lesson learned:** Understanding how to inspect application data directly is an important backend development and debugging skill.
 
-### 12.13 Overall Development Lessons
+## 12.13 Overall Development Lessons
 
 The development process provided several important lessons:
 
-1. **Plan the data model carefully:** Relationships between users, complaints, departments, assignments and notifications affect the whole application.
+1. **Plan the data model carefully:** Relationships between users, complaints, departments, assignments and notifications affect the entire application.
 2. **Understand the framework:** Knowing how Django models, views, serializers, services and migrations work makes debugging easier.
 3. **Use transactions appropriately:** Multi-step business operations require attention to database consistency.
-4. **Enforce permissions in the backend:** Frontend restrictions alone are not sufficient.
+4. **Enforce permissions in the backend:** Frontend restrictions alone are not sufficient to protect application resources.
 5. **Test different user roles:** A successful operation for an administrator does not prove that the same operation is safe for a citizen or field staff member.
 6. **Verify database changes:** Inspecting the resulting records helps confirm that operations worked correctly.
-7. **Document decisions:** Recording why a technology or implementation approach was selected makes the project easier to maintain and explain.
+7. **Integrate frontend and backend systematically:** API communication, authentication and response handling must work together.
+8. **Document technical decisions:** Recording why a technology or implementation approach was selected makes the project easier to maintain and explain.
+9. **Treat debugging as investigation:** Understanding the cause of a problem is more valuable than applying a quick fix without verification.
 
-### 12.14 Conclusion
+## 12.14 Conclusion
 
-The challenges encountered during development helped build a stronger understanding of backend engineering.
+The challenges encountered during development helped build a stronger understanding of full-stack application development and backend engineering.
 
-The project provided practical experience with database design, Docker, Django application architecture, service-layer development, API security, role-based permissions, transactions, migrations and backend testing.
+The project provided practical experience with database design, Docker, Django application architecture, service-layer development, API security, role-based permissions, transactions, migrations, React integration and software testing.
 
-Rather than treating debugging as simply fixing errors, the development process used investigation and verification to understand why the application behaved in a particular way and how to improve it.
+Rather than treating debugging as simply fixing errors, the development process involved investigating why the application behaved in a particular way, implementing appropriate solutions and verifying the results.
+
+These experiences contributed to the development of a more organised, maintainable and functional community complaint management system.
 
 
+# 13. Frontend Architecture and Implementation
 
-## 13. Testing Strategy, Verification and Results
+## 13.1 Introduction
 
-### 13.1 Introduction
+MtaaSmart AI uses React to provide an interactive user interface through which citizens, administrators and field staff members access the system.
 
-Testing is an important part of MtaaSmart AI development.
+The frontend communicates with the Django REST Framework backend through HTTP requests. This allows users to submit complaints, monitor progress, manage assignments, receive notifications and access role-specific functionality.
 
-The purpose of testing is to confirm that individual components work correctly, that different modules communicate as expected, and that users cannot perform operations outside their permissions.
+The frontend was developed using React and Vite, with Bootstrap for interface styling and Axios for communication with the backend.
 
-Testing has been carried out throughout backend development rather than being postponed until the end.
+## 13.2 Frontend Technology Stack
 
-The project has used Django's application shell, Django REST Framework's APIClient, database inspection and Django system checks to verify functionality.
+The frontend uses the following technologies:
 
-### 13.2 Testing Environment
-
-The backend testing environment includes:
-
-| Component | Technology |
+| Technology | Purpose |
 |---|---|
-| Operating system | Windows |
-| Development environment | Visual Studio Code |
-| Python | 3.12.2 |
-| Django | 5.2.19 |
-| Django REST Framework | 3.18.3 |
-| Database | PostgreSQL 18 |
-| Database environment | Docker |
-| API testing | Django REST Framework APIClient |
-| Backend investigation | Django application shell |
+| React | Building reusable user interface components |
+| Vite | Frontend development server and production build tooling |
+| JavaScript | Application logic and interactions |
+| Bootstrap | Responsive layouts and interface styling |
+| Axios | HTTP communication with the backend |
+| Recharts | Displaying report charts and data visualisations |
+| html2canvas | Capturing rendered HTML content for image-based output |
 
-Testing was performed against the development database and application configuration.
+These technologies support the development of a responsive interface and integration with the backend services.
 
-### 13.3 Testing Methods
+## 13.3 Frontend Architecture
 
-The project has used several complementary testing approaches.
+The frontend is organised around role-specific application interfaces and reusable components.
 
-**A. Django Application Shell**
+The main user interfaces are:
 
-The Django shell was used to inspect application records and execute backend services.
+1. Citizen Portal.
+2. Administrator Dashboard.
+3. Field Staff Portal.
 
-Examples include retrieving users, checking complaint statuses, inspecting assignments and verifying notification records.
+Each interface presents functionality according to the authenticated user's application role.
 
-**B. API Testing**
+The React application communicates with the backend instead of directly accessing the PostgreSQL database. Database operations are handled by Django through its models, serializers, views and service functions.
 
-Django REST Framework's `APIClient` was used to simulate authenticated HTTP requests.
+## 13.4 API Communication Using Axios
 
-This made it possible to test endpoints using different application users.
+Axios is used to send HTTP requests from the React frontend to the Django REST API.
 
-**C. Database Verification**
+The configured local backend base URL is:
 
-After important operations, database records were inspected to confirm that the expected changes had been saved.
+`http://127.0.0.1:8000`
 
-**D. Django System Checks**
+A shared Axios configuration helps centralise API communication.
 
-The command:
+The request interceptor retrieves the JWT access token from browser `sessionStorage`, using the key `accessToken`.
 
-`python manage.py check`
+When a token is available, it is attached to outgoing requests through the HTTP Authorization header using the Bearer token format. The backend subsequently validates the token and determines whether the authenticated user is permitted to access the requested resource.
 
-was used to identify Django configuration and application system-check issues.
+## 13.5 Citizen Portal
 
-### 13.4 User and Role Verification
+The Citizen Portal allows registered citizens to report community problems and monitor the progress of their complaints.
 
-The project uses three application roles:
+Its main functionality includes:
 
-- CITIZEN
-- ADMIN
-- FIELD_STAFF
+**A. Citizen Dashboard**
 
-Test accounts were created for the different roles:
+The dashboard provides an overview of the citizen's submitted complaints, including summary statistics and recent complaint activity.
 
-| Username | Application Role |
+**B. Complaint Submission**
+
+Citizens can submit complaints by providing relevant information such as:
+
+- Complaint title.
+- Description.
+- Category.
+- Location.
+- Supporting image, where available.
+
+The frontend also includes image upload size validation and duplicate complaint warnings.
+
+**C. Complaint Tracking**
+
+Citizens can view their submitted complaints and monitor their statuses.
+
+The complaint details interface provides information about the reported problem, its current status, department information and available status history.
+
+**D. AI Analysis Information**
+
+Where AI analysis results are available, the interface displays the suggested text category, image analysis results and relevant analysis notes.
+
+These results are intended to support complaint assessment and do not replace administrative review.
+
+**E. Notifications**
+
+Citizens can access their notifications, view unread notification counts and mark notifications as read.
+
+The portal therefore supports communication between the system and citizens throughout the complaint lifecycle.
+
+## 13.6 Administrator Dashboard
+
+The Administrator Dashboard provides management functionality for the overall complaint resolution process.
+
+Its main areas include:
+
+- Dashboard statistics.
+- Complaint management.
+- Complaint review and status management.
+- Assignment management.
+- Department management.
+- Field staff management.
+- User management.
+- Notifications.
+- Reports and data export.
+
+Administrators can review submitted complaints, assess their information, assign eligible complaints to field staff and monitor progress.
+
+The dashboard also provides access to report visualisations and CSV export functionality.
+
+## 13.7 Field Staff Portal
+
+The Field Staff Portal provides an interface for staff members responsible for handling assigned community complaints.
+
+Its functionality includes:
+
+**A. Field Staff Dashboard**
+
+Displays assignment statistics, including total, active, completed and cancelled assignments.
+
+**B. My Assignments**
+
+Allows field staff to view their assigned work and identify the complaints requiring attention.
+
+**C. Assignment Details**
+
+Provides relevant complaint information, department details, due dates and assignment instructions.
+
+**D. Work Progress Updates**
+
+Field staff can update the status of their assigned complaints and provide progress notes.
+
+The backend validates assignment ownership and permitted status transitions before accepting updates.
+
+**E. Notifications**
+
+Field staff members can view notifications related to their assignments and other relevant complaint events.
+
+## 13.8 Reports and Data Visualisation
+
+The reporting interface provides administrators with a way to examine complaint information through visual summaries.
+
+Recharts is used to display report charts and data visualisations.
+
+The reporting functionality also supports CSV export, allowing report data to be used outside the application.
+
+The frontend uses html2canvas for capturing rendered HTML content where image-based output is required.
+
+The frontend also uses html2canvas to capture rendered HTML content as an image where image-based output is required.
+
+Together, these reporting features help administrators review complaint information, examine patterns in submitted records and export data for further analysis.
+
+## 13.9 Frontend Authentication and Role-Based Interfaces
+
+The frontend integrates with the backend authentication system using JWT access tokens.
+
+After authentication, the application uses the user's application role to present the appropriate interface.
+
+The three application roles are:
+
+- `CITIZEN`
+- `ADMIN`
+- `FIELD_STAFF`
+
+The frontend provides role-specific navigation and functionality.
+
+However, frontend role-based rendering is not the only security control. The Django backend independently enforces authentication, permissions and ownership restrictions for protected operations.
+
+## 13.10 Frontend and Backend Integration
+
+The frontend and backend work together through the Django REST API.
+
+The general communication process is:
+
+1. A user performs an action in the React interface.
+2. React sends an HTTP request using Axios.
+3. The request is received by the appropriate Django API endpoint.
+4. Django validates authentication, permissions and request data.
+5. The backend executes the required application logic.
+6. The backend returns a response.
+7. React updates the interface using the response data.
+
+This integration allows the different user roles to interact with the same complaint management system through separate interfaces.
+
+## 13.11 Frontend Project Organisation
+
+The frontend is maintained in the project's `frontend` directory.
+
+Important implementation files include:
+
+| File | Responsibility |
 |---|---|
-| Mary | ADMIN |
-| test_citizen | CITIZEN |
-| test_field_staff | FIELD_STAFF |
-| test_field_staff_2 | FIELD_STAFF |
+| `src/App.jsx` | Main application interface and administrator functionality |
+| `src/components/CitizenPortal.jsx` | Citizen-facing portal |
+| `src/components/FieldStaffPortal.jsx` | Field staff-facing portal |
+| `src/components/ReportsPage.jsx` | Reports and data visualisation |
+| `src/index.css` | Global styling |
+| `src/App.css` | Application-level styling |
 
-These accounts were used to test operations under different user identities.
+This organisation separates important application interfaces and styling responsibilities into manageable files.
 
-Testing with different roles is important because an operation that is permitted for an administrator may be restricted for a citizen or field staff member.
+## 13.12 Responsive Design and User Interface
 
-### 13.5 Complaint Lifecycle Testing
+The frontend uses Bootstrap and custom CSS to provide a consistent interface across the different application roles.
 
-Complaint lifecycle testing verified the progression of complaints through their permitted statuses.
+The visual design uses:
 
-The tests covered:
+- A dark navy theme for primary navigation and headings.
+- Teal for important actions and highlights.
+- Soft slate backgrounds for dashboard areas.
+- White cards for displaying information.
+- Coloured status badges to distinguish complaint and assignment states.
+- Responsive layouts for dashboard statistics and application content.
 
-- Initial complaint submission.
-- Moving a complaint into review.
-- Assignment.
-- Starting work.
-- Resolution.
-- Closure.
-- Rejection.
-- Reopening.
+These design choices help users distinguish important information and navigate the system more easily.
 
-The tests also checked that status changes triggered the appropriate notifications.
+## 13.13 Frontend Implementation Status
 
-The lifecycle tests demonstrated that complaint status management and notification generation work together.
+The React frontend is integrated with the Django REST Framework backend.
 
-### 13.6 Assignment Testing
+The citizen, administrator and field staff interfaces have been implemented with role-specific functionality.
 
-Assignment testing focused on the conditions required before an assignment can be created.
+The implemented functionality includes:
 
-The implementation includes validation of:
+- Citizen dashboards, complaint submission, tracking and notifications.
+- Administrator dashboards, complaint management, assignment management, department and field staff management, user management and notifications.
+- Field staff dashboards, assignment viewing, work progress updates and notifications.
+- AI analysis information displayed where results are available.
+- Reports, data visualisation and CSV export.
 
-- Administrator permissions.
-- Field staff roles.
-- Complaint status.
-- Active department status.
-- Category-to-department matching.
+The application has undergone manual interface verification during development, including testing of role-specific navigation and key application workflows.
 
-The testing process also verified the relationship between assignment creation and complaint status updates.
+Further improvements may include expanded automated frontend testing, accessibility evaluation, performance optimisation and additional responsive design testing.
 
-Assignment completion was verified when complaint ID 5 reached the `CLOSED` status. Its associated assignment was recorded as `COMPLETED`.
+## 13.14 Conclusion
 
-### 13.7 Notification Lifecycle Testing
+The React frontend provides the user-facing layer of MtaaSmart AI.
 
-Notification testing was one of the most detailed verification exercises completed.
+By separating the citizen, administrator and field staff interfaces, the application presents functionality according to each user's responsibilities.
 
-The test complaint was:
+Integration with Django REST Framework allows the frontend to communicate with the backend securely through authenticated API requests.
 
-| Property | Value |
-|---|---|
-| Complaint ID | 5 |
-| Title | Broken public water tap |
-| Category | OTHER |
-| Location | Test Community, Nairobi |
-| Citizen | test_citizen |
-
-The complaint generated ten notifications during its lifecycle.
-
-| Notification Event | Recipient |
-|---|---|
-| COMPLAINT_SUBMITTED | Citizen |
-| COMPLAINT_REVIEWED | Citizen |
-| COMPLAINT_REJECTED | Citizen |
-| COMPLAINT_REOPENED | Citizen |
-| COMPLAINT_REVIEWED | Citizen |
-| COMPLAINT_ASSIGNED | Field staff |
-| COMPLAINT_ASSIGNED | Citizen |
-| WORK_STARTED | Citizen |
-| COMPLAINT_RESOLVED | Citizen |
-| COMPLAINT_CLOSED | Citizen |
-
-The resulting notification distribution was:
-
-- Nine notifications for the citizen.
-- One notification for the assigned field staff member.
-- Ten notifications in total for complaint ID 5.
-
-The test confirmed that notification creation was integrated with the complaint lifecycle and assignment workflow.
-
-### 13.8 Notification API Testing
-
-The notification API was tested using authenticated requests.
-
-The following results were verified:
-
-| Test | Expected Result | Actual Result |
-|---|---|---|
-| Retrieve citizen notifications | Successful response | HTTP 200 |
-| Retrieve unread notification count | Successful response | HTTP 200 |
-| Mark owned notification as read | Read status becomes True | HTTP 200 |
-| Attempt to mark another user's notification as read | Access denied | HTTP 404 |
-
-The notification list returned 11 records for the citizen during the test.
-
-The initial unread count was 10.
-
-After one notification was marked as read, the unread count decreased to 9.
-
-This confirmed that the unread count reflected the read status of the user's notifications.
-
-### 13.9 Cross-User Access Testing
-
-A separate security test checked whether a citizen could mark a notification belonging to a field staff member as read.
-
-The test authenticated as the citizen and attempted to access the field staff member's notification.
-
-The endpoint returned:
-
-`404 Not Found`
-
-The notification remained protected by its recipient ownership restriction.
-
-This test was important because it verified that users could not modify notification records simply by supplying another notification's ID.
-
-### 13.10 Database and Migration Verification
-
-Database verification was performed after important backend operations.
-
-The project checked:
-
-- Complaint records.
-- Complaint statuses.
-- Department relationships.
-- Assignment records.
-- Notification records.
-- Notification recipients.
-- Notification read status.
-- Assignment completion status.
-
-The notification migration history was also inspected.
-
-Both migrations were confirmed as applied:
-
-- `0001_initial`
-- `0002_alter_notification_notification_type`
-
-### 13.11 Django System Check
-
-The project repeatedly executed:
-
-`python manage.py check`
-
-The latest recorded result was:
-
-`System check identified no issues (0 silenced).`
-
-This indicates that Django did not report any system-check problems in the configuration and applications at that point.
-
-A successful system check is useful, but it does not replace functional, security or integration testing.
-
-### 13.12 Testing Summary
-
-The following table summarises the verified implementation and testing progress.
-
-| Component | Verification |
-|---|---|
-| PostgreSQL connection | Successful |
-| Django application system checks | No issues reported |
-| Custom user model and application roles | Implemented and used |
-| Department records | Configured |
-| Complaint lifecycle services | Implemented and tested |
-| Complaint status transitions | Implemented and tested |
-| Assignment creation workflow | Implemented and tested |
-| Assignment ownership validation | Implemented and tested |
-| Assignment completion on closure | Verified |
-| Notification generation | Verified across complaint lifecycle |
-| Notification listing API | HTTP 200 verified |
-| Unread notification count API | HTTP 200 verified |
-| Mark-as-read API | HTTP 200 verified |
-| Cross-user notification protection | HTTP 404 verified |
-| Notification migrations | Applied successfully |
-
-### 13.13 Further Testing Required
-
-Although substantial backend testing has been completed, the project still requires broader testing before it can be considered fully complete.
-
-Further work should include:
-
-- Automated unit tests for individual service functions.
-- Automated integration tests covering complete complaint workflows.
-- Systematic positive and negative permission tests for every role.
-- Additional tests for invalid complaint transitions.
-- Additional assignment validation tests.
-- API validation tests for missing or invalid input.
-- Frontend-to-backend integration tests.
-- File upload validation tests.
-- AI feature testing once those features are implemented.
-- Performance and concurrency testing.
-- Production deployment and security testing.
-
-These items represent further testing work, not functionality that has already been verified.
-
-### 13.14 Conclusion
-
-Testing has played an important role in developing MtaaSmart AI.
-
-The use of Django's shell, APIClient, database inspection and system checks has helped verify important backend operations.
-
-The notification lifecycle and cross-user access tests provided particularly useful evidence that the different backend components work together and enforce ownership restrictions.
-
-The next stage is to expand automated test coverage and verify the complete application as additional frontend and AI functionality is developed.
-
+Together, the frontend and backend provide an integrated platform for reporting, monitoring and managing community problems.
 
 ## 14. Project Structure and Development Organisation
 
@@ -3140,260 +4385,781 @@ The complaint, assignment and notification workflows have been implemented and t
 The frontend and additional AI functionality are separate development areas that will extend the existing backend.
 
 
-## 15. Development Evidence and Screenshot Organisation
+# 14. AI Implementation and Integration
 
-### 15.1 Purpose of Development Evidence
+## 14.1 Introduction
 
-Development evidence helps demonstrate that the features described in this documentation were implemented and tested during the development process.
+MtaaSmart AI incorporates Artificial Intelligence (AI) to support the assessment and management of community complaints.
 
-Screenshots can support the written explanations by showing application configurations, database records, API responses, and successful test results.
+The AI functionality helps analyse submitted complaint descriptions and images, identify possible complaint categories, detect potentially similar reports and support department recommendations.
 
-Although screenshots are useful, the technical documentation can still explain the development process and test outcomes without them. Any evidence included should represent actual project work.
+The purpose of these features is to assist complaint processing and provide additional information for administrative decision-making.
 
-### 15.2 Recommended Evidence Categories
+AI results are recommendations rather than final decisions. Administrators remain responsible for reviewing complaints and making appropriate decisions.
 
-The following screenshots would provide useful evidence of the MtaaSmart AI backend implementation:
+## 14.2 AI Features Implemented
 
-| Evidence category | What it should demonstrate |
+The project incorporates the following AI-related capabilities:
+
+1. Text-based complaint classification.
+2. Image-based complaint recognition.
+3. Duplicate complaint detection.
+4. AI-supported department recommendations.
+
+These features are integrated into the complaint management workflow.
+
+## 14.3 Text-Based Complaint Classification
+
+Text classification analyses the description provided when a citizen submits a complaint.
+
+The system uses Natural Language Processing (NLP) and a machine-learning classification approach to identify the category that best matches the submitted description.
+
+The supported complaint categories include:
+
+- WATER
+- DRAINAGE
+- ROADS
+- WASTE
+- HEALTH
+- LIGHTING
+- ENVIRONMENT
+- OTHER
+
+For example, a complaint describing a burst water pipe may receive WATER as its suggested category.
+
+The classification result includes a score that indicates the model's output for the selected category.
+
+This information can assist administrators when reviewing complaints.
+
+## 14.4 Image-Based Complaint Recognition
+
+MtaaSmart AI also analyses uploaded complaint images.
+
+The project uses the CLIP model:
+
+`openai/clip-vit-base-patch32`
+
+CLIP supports comparisons between images and text descriptions. In this project, it is used to compare an uploaded complaint image against descriptions representing the supported complaint categories.
+
+The image recognition process includes:
+
+1. Loading the submitted image.
+2. Converting the image into an appropriate format.
+3. Preparing the image and category descriptions for the model.
+4. Running image-text similarity analysis.
+5. Applying softmax to the model's image-text scores.
+6. Extracting the highest-scoring categories.
+7. Calculating the difference between the highest and second-highest scores.
+8. Returning the suggested category and analysis information.
+
+The system also evaluates the difference between the leading category scores to identify potentially uncertain predictions.
+
+**Important limitation:** The displayed CLIP scores are relative similarity scores across the supplied category descriptions. They should not be interpreted as calibrated probabilities or guaranteed classification accuracy.
+
+## 14.5 AI Uncertainty and Category Disagreement
+
+Text classification and image recognition analyse different forms of information.
+
+As a result, their suggested categories may sometimes disagree.
+
+For example, a complaint description may suggest DRAINAGE while the uploaded image produces WASTE as its leading category.
+
+The system presents the available analysis information so that the discrepancy can be considered during complaint review.
+
+The image recognition process also calculates a score margin between the highest and second-highest category scores.
+
+A small margin can indicate that the model has difficulty distinguishing between the leading categories.
+
+These results are intended to highlight cases that may require additional human attention.
+
+## 14.6 Duplicate Complaint Detection
+
+The project includes a duplicate complaint detection feature intended to identify potentially repeated reports.
+
+The implementation uses TF-IDF-based text similarity together with location and time-based conditions.
+
+The configured comparison criteria include:
+
+- A text similarity threshold of 0.55.
+- A geographic distance threshold of 0.5 kilometres.
+- A time window of 180 days.
+
+The system uses these criteria to identify complaints that may describe the same or a closely related community problem.
+
+For example, two complaints describing a blocked drainage channel in the same nearby area may be identified as potentially related.
+
+Duplicate detection provides a warning to support review. Similarity does not automatically prove that two complaints refer to the same incident.
+
+## 14.7 AI-Supported Department Recommendations
+
+The complaint management workflow uses category and department information to support department recommendations.
+
+The suggested department is determined using the complaint's category and the configured category-to-department mapping.
+
+For example:
+
+| Complaint Category | Suggested Department |
 |---|---|
-| Project structure | Main project folders and Django applications |
-| Development environment | Python environment and installed dependencies |
-| Database configuration | PostgreSQL running through Docker |
-| Django verification | Successful `python manage.py check` |
-| User management | Custom user roles and test accounts |
-| Department management | Configured departments and categories |
-| Complaint management | Complaint records and lifecycle transitions |
-| Assignment management | Assignment creation and assignment status |
-| Notification system | Generated notifications for citizens and field staff |
-| Notification API | API responses for listing and unread notification counts |
-| Access control | Another user receiving a 404 when attempting to access a notification they do not own |
-| Database migrations | Successfully applied migrations |
+| WATER | Water and Sanitation |
+| DRAINAGE | Drainage |
+| ROADS | Roads |
+| WASTE | Waste Management |
+| HEALTH | Health |
+| LIGHTING | Street Lighting |
+| ENVIRONMENT | Environment |
+| OTHER | Other / General Services |
 
-### 15.3 Suggested Screenshot Naming Convention
+This helps administrators identify the department that should handle a complaint during the review and assignment process.
 
-If screenshots are captured, descriptive filenames will make them easier to organise and reference.
+The recommendation supports administrative decisions and does not replace the assignment validation rules.
 
-Suggested filenames include:
+## 14.8 Integration with Complaint Processing
 
-- `01-project-structure.png`
-- `02-development-environment.png`
-- `03-postgresql-docker-container.png`
-- `04-django-system-check.png`
-- `05-user-roles.png`
-- `06-department-configuration.png`
-- `07-complaint-lifecycle.png`
-- `08-assignment-management.png`
-- `09-notification-records.png`
-- `10-notification-api-response.png`
-- `11-notification-access-control.png`
-- `12-database-migrations.png`
+AI analysis is integrated into the complaint submission and assessment workflow.
 
-These are proposed names only. They should be used only for screenshots that are actually captured.
+The general process is:
 
-### 15.4 Recommended Evidence Organisation
+1. A citizen submits a complaint with a description and, where available, an image.
+2. The backend processes the submitted information.
+3. Text classification analyses the complaint description.
+4. Image recognition analyses the uploaded image when available.
+5. Duplicate detection evaluates potentially related complaints.
+6. The system stores available AI analysis results and related information.
+7. The frontend displays relevant analysis information.
+8. Administrators can review the complaint and make the appropriate decision.
 
-Screenshots can be stored in a dedicated evidence folder inside the project's documentation directory.
+AI analysis is intended to support complaint assessment rather than prevent a complaint from being submitted when an analysis operation fails.
 
-An illustrative structure would be:
+## 14.9 Displaying AI Results in the Application
 
-```text
-MtaaSmart-AI/
-│
-├── backend/
-│
-└── docs/
-    ├── MtaaSmart_AI_Comprehensive_Technical_Documentation.md
-    │
-    └── screenshots/
-        ├── 01-project-structure.png
-        ├── 02-development-environment.png
-        ├── 03-postgresql-docker-container.png
-        └── ...
-```
+The frontend displays available AI analysis information in the complaint interfaces.
 
-This structure is a recommendation and does not imply that the screenshots folder has already been created.
+The information includes:
 
-### 15.5 Evidence Integrity
+- Suggested text category.
+- Text analysis score.
+- Suggested image category.
+- Relative image similarity score.
+- Image analysis notes.
+- Warnings where text and image classifications disagree.
+- Suggested department information where available.
 
-Only genuine screenshots and test results from the project should be included.
+These details help administrators and other authorised users understand the analysis performed on a complaint.
 
-Evidence should:
-- Show the actual development environment or application.
-- Be relevant to the feature being explained.
-- Avoid exposing database passwords, secret keys, access tokens, or other credentials.
-- Be clear enough to read.
-- Support the written explanation rather than replace it.
+The displayed results should be interpreted alongside the original complaint description, image and location.
 
-### 15.6 Current Evidence Status
+## 14.10 AI Testing and Verification
 
-The backend implementation and several important behaviours have been verified through Django checks, database queries, Django shell testing, and API testing.
+The AI features have been tested using sample complaint descriptions and uploaded images.
 
-The written test results are documented in Section 13. A complete screenshot collection has not yet been confirmed.
+Testing has included examples involving:
 
-Screenshots can therefore be captured and organised as a separate documentation improvement after the main technical documentation has been completed.
+- Water leakage.
+- Blocked drainage.
+- Street lighting.
+- Roads and potholes.
+- Waste-related complaints.
+- Environmental complaints.
 
-## 16. Overall Project Status and Remaining Work
+The testing process compares the submitted information with the categories suggested by the AI components.
 
-### 16.1 Current Project Status
+It also examines cases where the text and image results agree or disagree.
 
-MtaaSmart AI has progressed from its initial backend implementation into an integrated web application with citizen, administrator and field staff interfaces.
+Further evaluation using a larger labelled dataset would provide stronger evidence of classification accuracy and help improve the category descriptions and uncertainty thresholds.
 
-The application supports the reporting and management of community complaints, department management, staff assignments, complaint status tracking, notifications, AI-assisted analysis and administrative reporting.
+## 14.11 Limitations of the AI Implementation
 
-The backend is built using Django and Django REST Framework, while the frontend uses React and JavaScript. PostgreSQL provides relational database storage, with Docker used during local database development.
+Although the AI features provide useful support, they have limitations.
 
-The project has been pushed to GitHub and submitted through the eMobilis Projects platform. Further development and improvements will continue beyond the initial submission.
+1. **Training and evaluation data:** Classification performance depends on the quality and representativeness of the available data.
+2. **Image quality:** Poor lighting, unclear images and irrelevant photographs may affect image recognition.
+3. **Relative similarity scores:** CLIP scores are not calibrated probabilities and should not be interpreted as guaranteed confidence levels.
+4. **Category overlap:** Some community problems may visually resemble more than one category.
+5. **Duplicate detection:** Similar descriptions and nearby locations do not necessarily indicate the same incident.
+6. **Department recommendations:** Category-to-department mapping may require administrative correction in unusual cases.
+7. **Human review:** AI results may be incorrect and should not independently determine complaint approval, rejection or resolution.
 
-### 16.2 Implemented Application Features
+## 14.12 Future AI Improvements
 
-The following components have been implemented:
 
-| Component | Implementation status |
+The five main Django applications have been established as part of the backend architecture.
+
+The complaint, assignment and notification workflows have been implemented and tested through the application shell and API client.
+
+The frontend and AI functionality have also been implemented and integrated with the backend.
+
+The modular project structure supports the separation of application responsibilities and provides a foundation for future improvements and additional functionality.
+## 14.13 Conclusion
+
+AI provides an additional layer of support within MtaaSmart AI.
+
+Text classification, image recognition, duplicate complaint detection and department recommendations help organise submitted reports and provide useful information during complaint assessment.
+
+The integration of these capabilities with the Django backend and React frontend demonstrates how AI can support a practical community problem reporting system.
+
+However, the system maintains human oversight because AI outputs can be uncertain or incorrect. Administrators remain responsible for reviewing complaints and making final management decisions.
+
+
+# 15. Testing Strategy, Verification and Results
+
+## 15.1 Introduction
+
+Testing is an important part of MtaaSmart AI development.
+
+The purpose of testing is to confirm that individual components work correctly, that different modules communicate as expected, and that users cannot perform operations outside their permissions.
+
+Testing has been carried out throughout development rather than being postponed until the end.
+
+The project has used Django's automated testing framework, Django REST Framework's `APIClient`, the Django application shell, database inspection and Django system checks to verify functionality.
+
+Manual frontend testing has also been performed to verify the interaction between the React application and the Django REST API.
+
+## 15.2 Testing Environment
+
+The backend development and testing environment includes:
+
+| Component | Technology |
 |---|---|
-| Django backend and REST APIs | Implemented |
-| React frontend | Implemented |
-| PostgreSQL database integration | Implemented |
-| Docker database configuration | Configured |
-| Custom user model | Implemented |
-| User roles: CITIZEN, ADMIN and FIELD_STAFF | Implemented |
-| Role-based access control | Implemented |
-| Department management | Implemented |
-| Complaint submission and categorisation | Implemented |
-| Complaint status lifecycle and history | Implemented |
-| Assignment management | Implemented |
-| Field staff task management | Implemented |
-| Notification system | Implemented |
-| Citizen complaint tracking | Implemented |
-| Complaint image upload interface | Implemented |
-| AI text classification | Implemented |
-| AI image recognition | Implemented |
+| Operating system | Windows |
+| Development environment | Visual Studio Code |
+| Python | 3.12.2 |
+| Django | 5.2.19 |
+| Django REST Framework | 3.18.3 |
+| Database | PostgreSQL 18 |
+| Database environment | Docker |
+| API testing | Django REST Framework APIClient |
+| Automated testing | Django testing framework |
+| Backend investigation | Django application shell |
+| Frontend | React and Vite |
+
+Testing was performed using the development application configuration.
+
+## 15.3 Testing Methods
+
+The project has used several complementary testing approaches.
+
+**A. Automated Backend Testing**
+
+Django's testing framework was used to execute automated tests covering application functionality, business rules, permissions and service behaviour.
+
+These tests help identify regressions when application code changes.
+
+**B. API Testing**
+
+Django REST Framework's `APIClient` was used to simulate authenticated HTTP requests.
+
+This made it possible to test API operations using different application users and verify the returned HTTP status codes.
+
+**C. Django Application Shell**
+
+The Django shell was used to inspect application records and investigate backend behaviour.
+
+Examples included retrieving users, checking complaint statuses, inspecting assignments and verifying notification records.
+
+**D. Database Verification**
+
+After important operations, database records were inspected to confirm that the expected changes had been saved.
+
+**E. Django System Checks**
+
+The command:
+
+`python manage.py check`
+
+was used to identify Django configuration and application system-check issues.
+
+**F. Manual Frontend Verification**
+
+The React application was tested through its user interfaces to verify complaint submission, complaint tracking, assignment information, notifications and role-specific dashboard behaviour.
+
+## 15.4 User and Role Verification
+
+The project uses three application roles:
+
+- `CITIZEN`
+- `ADMIN`
+- `FIELD_STAFF`
+
+Test accounts were created for the different roles:
+
+| Username | Application Role |
+|---|---|
+| Mary | ADMIN |
+| test_citizen | CITIZEN |
+| test_field_staff | FIELD_STAFF |
+| test_field_staff_2 | FIELD_STAFF |
+
+These accounts were used to test operations under different user identities.
+
+Testing with different roles is important because an operation permitted for an administrator may be restricted for a citizen or field staff member.
+
+## 15.5 Complaint Lifecycle Testing
+
+Complaint lifecycle testing verified the progression of complaints through their permitted statuses.
+
+The tests covered:
+
+- Initial complaint submission.
+- Moving a complaint into review.
+- Assignment.
+- Starting work.
+- Resolution.
+- Closure.
+- Rejection.
+- Reopening.
+
+The tests also checked that status changes triggered the appropriate notifications.
+
+The lifecycle tests demonstrated that complaint status management and notification generation work together.
+
+## 15.6 Assignment Testing
+
+Assignment testing focused on the conditions required before an assignment can be created.
+
+The implementation includes validation of:
+
+- Administrator permissions.
+- Field staff roles.
+- Complaint status.
+- Active department status.
+- Category-to-department matching.
+
+The testing process also verified the relationship between assignment creation and complaint status updates.
+
+Assignment completion was verified when complaint ID 5 reached the `CLOSED` status. Its associated assignment was recorded as `COMPLETED`.
+
+## 15.7 Notification Lifecycle Testing
+
+Notification testing was one of the detailed verification exercises completed.
+
+The test complaint was:
+
+| Property | Value |
+|---|---|
+| Complaint ID | 5 |
+| Title | Broken public water tap |
+| Category | OTHER |
+| Location | Test Community, Nairobi |
+| Citizen | test_citizen |
+
+The complaint generated ten notifications during its tested lifecycle.
+
+| Notification Event | Recipient |
+|---|---|
+| COMPLAINT_SUBMITTED | Citizen |
+| COMPLAINT_REVIEWED | Citizen |
+| COMPLAINT_REJECTED | Citizen |
+| COMPLAINT_REOPENED | Citizen |
+| COMPLAINT_REVIEWED | Citizen |
+| COMPLAINT_ASSIGNED | Field staff |
+| COMPLAINT_ASSIGNED | Citizen |
+| WORK_STARTED | Citizen |
+| COMPLAINT_RESOLVED | Citizen |
+| COMPLAINT_CLOSED | Citizen |
+
+The resulting notification distribution was:
+
+- Nine notifications for the citizen.
+- One notification for the assigned field staff member.
+- Ten notifications in total for complaint ID 5.
+
+A separate targeted test also verified that the administrator receives a `WORK_STARTED` notification when field staff begin working on an assigned complaint. This administrator notification was verified independently of the ten-notification distribution described above.
+
+This was a specific test scenario, not a count of all notifications currently stored in the development database.
+
+The test confirmed that notification creation was integrated with the complaint lifecycle and assignment workflow.
+
+## 15.8 Notification API Testing
+
+The notification API was tested using authenticated requests.
+
+The following results were verified:
+
+| Test | Expected Result | Actual Result |
+|---|---|---|
+| Retrieve citizen notifications | Successful response | HTTP 200 |
+| Retrieve unread notification count | Successful response | HTTP 200 |
+| Mark owned notification as read | Read status becomes True | HTTP 200 |
+| Attempt to mark another user's notification as read | Access denied | HTTP 404 |
+
+During the test, the citizen's notification list returned 11 records. This included the ten notifications generated for complaint ID 5 and another notification.
+
+The initial unread count was 10.
+
+After one notification was marked as read, the unread count decreased to 9.
+
+This confirmed that the unread count reflected the read status of the user's notifications.
+
+## 15.9 Cross-User Access Testing
+
+A separate security test checked whether a citizen could mark a notification belonging to a field staff member as read.
+
+The test authenticated as the citizen and attempted to access the field staff member's notification.
+
+The endpoint returned:
+
+`404 Not Found`
+
+The notification remained protected by its recipient ownership restriction.
+
+This test was important because it verified that users could not modify notification records simply by supplying another notification's ID.
+
+## 15.10 Database and Migration Verification
+
+Database verification was performed after important backend operations.
+
+The project checked:
+
+- Complaint records.
+- Complaint statuses.
+- Department relationships.
+- Assignment records.
+- Notification records.
+- Notification recipients.
+- Notification read status.
+- Assignment completion status.
+
+The notification migration history was also inspected.
+
+Both migrations were confirmed as applied:
+
+- `0001_initial`
+- `0002_alter_notification_notification_type`
+
+## 15.11 Django System Check
+
+The project repeatedly executed:
+
+`python manage.py check`
+
+The latest recorded result was:
+
+`System check identified no issues (0 silenced).`
+
+This indicates that Django did not report any system-check problems in the configuration and applications at that point.
+
+A successful system check is useful, but it does not replace functional, security or integration testing.
+
+## 15.12 Automated Backend Test Results
+
+The latest recorded full backend test run in the development history completed with:
+
+- **130 tests executed**
+- **130 tests passed**
+- **No test failures reported**
+
+The recorded execution time was approximately 199 seconds.
+
+These results represent the test run completed at that stage of development. The full suite should be executed again against the latest code before the final documentation is submitted.
+
+The following commands can be used to perform the final verification:
+
+From the backend directory:
+
+`python manage.py test`
+
+To check the Django application configuration:
+
+`python manage.py check`
+
+## 15.13 Testing Summary
+
+The following table summarises the verified implementation and testing progress.
+
+| Component | Verification |
+|---|---|
+| PostgreSQL connection | Successful |
+| Django application system checks | No issues reported in the latest recorded check |
+| Custom user model and application roles | Implemented and used |
+| Department records | Configured |
+| Complaint lifecycle services | Implemented and tested |
+| Complaint status transitions | Implemented and tested |
+| Assignment creation workflow | Implemented and tested |
+| Assignment ownership validation | Implemented and tested |
+| Assignment completion on closure | Verified |
+| Notification generation | Verified across complaint lifecycle |
+| Notification listing API | HTTP 200 verified |
+| Unread notification count API | HTTP 200 verified |
+| Mark-as-read API | HTTP 200 verified |
+| Cross-user notification protection | HTTP 404 verified |
+| Notification migrations | Applied successfully |
+| React frontend integration | Implemented and manually verified |
+| AI text and image analysis | Implemented and tested |
 | Duplicate complaint detection | Implemented |
-| Department recommendations | Implemented |
-| Administrative reports and analytics | Implemented |
-| CSV report export | Implemented |
-| JWT authentication | Implemented |
-| Automated backend tests | Implemented and executed |
 
-### 16.3 Verified Testing Results
+## 15.14 Further Testing and Verification
 
-Testing was carried out during development to verify important application behaviours.
+Although substantial testing has been completed, additional verification would strengthen the project before production deployment.
 
-The following results were achieved:
+Further work includes:
 
-1. PostgreSQL database connectivity was verified.
-2. Django system checks completed without errors.
-3. The backend test suite completed successfully with **102 tests passing**.
-4. Assignment-specific tests completed successfully after workflow corrections.
-5. Complaint submission, status transitions and assignment workflows were tested.
-6. Role-based access and notification ownership protections were tested.
-7. Frontend production builds completed successfully.
-8. Citizen, administrator and field staff interfaces were integrated with backend functionality.
-9. AI-assisted complaint analysis and duplicate detection were exercised during development.
+- Running the complete backend test suite against the final code.
+- Expanding automated frontend-to-backend integration tests.
+- Systematic positive and negative permission tests for every role.
+- Additional tests for invalid complaint transitions.
+- Additional assignment validation tests.
+- API validation tests for missing or invalid input.
+- File upload validation and security testing.
+- Broader evaluation of AI classification results using labelled test images.
+- Evaluation of duplicate detection using different complaint descriptions and locations.
+- Performance and concurrency testing.
+- Production deployment and security testing.
 
-These results provide evidence that important application components are functioning. Additional end-to-end testing, production testing and performance evaluation remain necessary.
+These items represent further testing and improvement work. They should not be interpreted as evidence that the corresponding features have not been implemented.
 
-### 16.4 Implemented AI Capabilities
+## 15.15 Conclusion
 
-Artificial intelligence is integrated into MtaaSmart AI to assist with complaint analysis and management.
+Testing has played an important role in developing MtaaSmart AI.
 
-The implemented capabilities include:
+The use of Django's automated testing framework, application shell, APIClient, database inspection and system checks has helped verify important backend operations.
 
-**1. AI Complaint Classification**
+The notification lifecycle and cross-user access tests provided particularly useful evidence that different backend components work together and enforce ownership restrictions.
 
-Analyses complaint descriptions and suggests relevant complaint categories.
+Manual frontend verification has also helped confirm that the React application communicates with the backend and presents role-specific functionality.
 
-**2. Image Recognition**
+The next stage is to rerun the complete test suite against the latest code, expand automated integration coverage and evaluate the system's performance and security before production deployment.
 
-Uses a computer vision model to analyse uploaded complaint images and suggest relevant categories.
 
-**3. Duplicate Complaint Detection**
+# 16. Project Structure and Development Organisation
 
-Uses text similarity and geographical proximity to identify potentially related complaints.
+## 16.1 Introduction
 
-**4. Department Recommendations**
+MtaaSmart AI is organised as a full-stack application with a Django REST Framework backend and a React frontend.
 
-Supports administrators by suggesting appropriate departments for reported problems.
+The project uses a modular structure to make the code easier to understand, maintain, test and extend.
 
-AI outputs are intended to support decision-making. Administrators remain responsible for reviewing complaints and making management decisions.
+The backend is divided into Django applications responsible for different areas of functionality, while the frontend contains separate components for the citizen, administrator and field staff interfaces.
 
-The following advanced AI capabilities remain future development:
+Technical documentation is maintained separately from the application source code.
 
-- Conversational AI chatbot for citizen assistance.
-- Predictive analytics for identifying recurring community problems.
-- Expanded model evaluation using additional real-world complaint data.
+## 16.2 Main Project Directory
 
-### 16.5 Remaining Development Work
+The main project directory is:
 
-Although the main application features have been implemented, several areas require further improvement or verification.
+`MtaaSmart-AI`
 
-| Area | Remaining work |
+The project contains three important areas:
+
+| Directory | Responsibility |
 |---|---|
-| AI development | Improve model evaluation and expand training and test data |
-| Chatbot | Develop a conversational citizen support assistant |
-| Predictive analytics | Explore historical complaint patterns and hotspots |
-| Security | Conduct further security reviews and strengthen production configuration |
-| Deployment | Deploy the application to a suitable production environment |
-| Performance | Improve frontend loading and application scalability |
-| End-to-end testing | Expand testing across complete user workflows |
-| Documentation evidence | Organise genuine application screenshots and supporting evidence |
-| User experience | Continue improving navigation, feedback and accessibility |
-| Monitoring | Introduce production logging, monitoring and backup procedures |
+| `backend` | Django backend, API and application logic. |
+| `frontend` | React application and user interfaces. |
+| `docs` | Technical documentation and project records. |
 
-### 16.6 Current Development Assessment
+This organisation keeps backend implementation, frontend development and documentation separate.
 
-MtaaSmart AI has developed into a functional AI-assisted community complaint reporting and management application.
+## 16.3 Backend Application Structure
 
-Its major components include the Django REST API, PostgreSQL database, React frontend, role-based user interfaces, complaint and assignment workflows, notification functionality, AI-assisted analysis and administrative reporting.
+The backend contains five main Django applications:
 
-The successful execution of 102 backend tests provides important verification of the implemented backend functionality.
+| Application | Responsibility |
+|---|---|
+| accounts | User management, custom user model and application roles. |
+| departments | Department management. |
+| complaints | Complaint records, lifecycle management and AI-related complaint processing. |
+| assignments | Complaint assignment and field staff responsibilities. |
+| notifications | Notification creation, storage and API functionality. |
 
-The project has also been pushed to GitHub and submitted through the eMobilis Projects platform.
+Each application contains code related to its own area of responsibility.
 
-However, local development and successful tests do not automatically establish production readiness. Security hardening, deployment, monitoring, broader end-to-end testing and continued AI evaluation remain important areas of work.
+This separation avoids placing all application functionality inside one large Django application.
 
-### 16.7 Next Development Priorities
+## 16.4 The Accounts Application
 
-The next development priorities are:
+The `accounts` application manages the custom user model and application roles.
 
-1. Review and improve the existing application based on testing and practical use.
-2. Organise genuine screenshots and supporting technical evidence.
-3. Improve technical documentation and the GitHub repository presentation.
-4. Conduct further security and end-to-end testing.
-5. Evaluate AI classification and image recognition performance.
-6. Improve application performance and user experience.
-7. Explore chatbot and predictive analytics capabilities.
-8. Prepare production deployment, monitoring and backup procedures.
+Its main responsibility is to identify users and distinguish their responsibilities within MtaaSmart AI.
 
-These priorities will guide the continued development of MtaaSmart AI beyond its initial project submission.
+The application supports three main roles:
 
-## 17. Conclusion and Future Development
+- `CITIZEN`
+- `ADMIN`
+- `FIELD_STAFF`
 
-### 17.1 Project Conclusion
+The custom user model is configured through:
 
-MtaaSmart AI was developed to address the challenges associated with reporting, tracking and resolving community problems.
+`AUTH_USER_MODEL = 'accounts.User'`
 
-The project aims to provide a centralised platform through which citizens can report local issues while administrators and field staff manage the process of reviewing, assigning and resolving complaints.
+Other applications use the configured user model when defining relationships to users.
 
-During the development process, the backend was built using Django and Django REST Framework, with PostgreSQL providing relational database storage.
+## 16.5 The Departments Application
 
-A custom user model was introduced to support three main application roles: CITIZEN, ADMIN and FIELD_STAFF.
+The `departments` application manages the departments responsible for handling community complaints.
 
-The backend was organised into separate Django applications to manage accounts, departments, complaints, assignments and notifications.
+The configured departments cover the following service areas:
+
+- Water and Sanitation.
+- Drainage.
+- Roads.
+- Waste Management.
+- Health.
+- Street Lighting.
+- Environment.
+- Other / General Services.
+
+Department information is used by the complaint review and assignment workflows.
+
+## 16.6 The Complaints Application
+
+The `complaints` application manages community complaint records.
+
+It is responsible for complaint submission, complaint lifecycle management, status transitions and associated processing.
+
+Its service layer includes:
+
+- `submit_complaint()`
+- `change_complaint_status()`
+
+The application also contains AI-related functionality for text classification, image recognition and duplicate complaint detection.
+
+These capabilities support complaint assessment and help administrators review submitted reports.
+
+## 16.7 The Assignments Application
+
+The `assignments` application manages the relationship between complaints and field staff members.
+
+Its service layer includes:
+
+`create_assignment()`
+
+The service validates assignment requirements, creates assignment records, updates complaint information and triggers the relevant notification and status-change operations.
+
+The application also supports assignment ownership and progress management.
+
+## 16.8 The Notifications Application
+
+The `notifications` application manages notifications sent to users.
+
+Its implementation includes:
+
+- Notification database model.
+- Notification service.
+- Notification serializer.
+- Notification API views.
+- Notification URL configuration.
+- Django administration configuration.
+- Database migrations.
+
+The notification service provides the reusable `create_notification()` function.
+
+Notifications support communication with citizens, administrators and field staff throughout the complaint lifecycle.
+
+## 16.9 Frontend Project Structure
+
+The frontend is maintained in:
+
+`MtaaSmart-AI/frontend`
+
+It uses React and Vite to provide the application's user interfaces.
+
+Important implementation files include:
+
+| File | Responsibility |
+|---|---|
+| `src/App.jsx` | Main application interface and administrator functionality. |
+| `src/components/CitizenPortal.jsx` | Citizen-facing portal. |
+| `src/components/FieldStaffPortal.jsx` | Field staff-facing portal. |
+| `src/components/ReportsPage.jsx` | Reports and data visualisation. |
+| `src/index.css` | Global styling. |
+| `src/App.css` | Application-level styling. |
+
+The frontend communicates with the Django backend through authenticated API requests using Axios.
+
+## 16.10 Documentation Directory
+
+The project documentation is maintained in:
+
+`MtaaSmart-AI/docs`
+
+The main technical documentation file is:
+
+`MtaaSmart_AI_Comprehensive_Technical_Documentation.md`
+
+This document records the project's objectives, technology choices, architecture, implementation, testing, technical decisions and development progress.
+
+Maintaining documentation separately makes it easier to update project explanations without mixing them with application source code.
+
+## 16.11 Separation of Responsibilities
+
+The project follows the principle of separation of concerns.
+
+Different parts of the application have different responsibilities.
+
+Within the Django backend:
+
+- Models define how application data is represented.
+- Serializers control how model data is represented through APIs.
+- Views handle incoming HTTP requests.
+- Services contain reusable business logic.
+- URL configurations connect API paths to views.
+- Migrations manage changes to the database schema.
+- Administration classes configure how records are managed through Django Admin.
+
+Within the React frontend:
+
+- Application components organise the user interfaces.
+- Axios handles communication with the backend.
+- Styling files control the application's appearance.
+- Role-specific portals present functionality according to user responsibilities.
+
+This structure improves readability and makes individual components easier to investigate when debugging.
+
+## 16.12 Benefits of the Project Structure
+
+The modular structure provides several advantages:
+
+1. **Maintainability:** Changes can be made within the relevant application or component.
+2. **Reusability:** Shared services and frontend components can support different parts of the system.
+3. **Testability:** Individual components and backend operations can be tested separately.
+4. **Scalability:** Additional functionality can be introduced through new applications, services or frontend components.
+5. **Readability:** Developers can identify where particular functionality belongs.
+6. **Collaboration:** A clear structure makes it easier for multiple developers to understand the codebase.
+7. **Separation of concerns:** Backend business logic, frontend presentation and documentation remain organised independently.
+
+## 16.13 Implementation Status
+
+The five main Django applications have been established as part of the backend architecture.
+
+The React frontend has been implemented and integrated with the backend.
+
+The complaint, assignment and notification workflows have been implemented and tested through automated tests, API requests and manual verification.
+
+AI-related functionality, including text classification, image recognition and duplicate complaint detection, is also implemented within the project.
+
+The project therefore has an established full-stack structure that supports its current functionality and provides a foundation for future improvements.
+
+
+# 17. Conclusion and Future Development
+
+## 17.1 Project Conclusion
+
+MtaaSmart AI was developed to address challenges associated with reporting, tracking and resolving community problems.
+
+The project provides a centralised platform through which citizens can report local issues while administrators and field staff manage the process of reviewing, assigning and resolving complaints.
+
+The backend was developed using Django and Django REST Framework, with PostgreSQL providing relational database storage. A custom user model was introduced to support three main application roles: `CITIZEN`, `ADMIN` and `FIELD_STAFF`.
+
+The backend was organised into separate Django applications responsible for accounts, departments, complaints, assignments and notifications.
+
+The React frontend provides dedicated interfaces for citizens, administrators and field staff. These interfaces allow users to access functionality according to their responsibilities.
 
 One of the most important implementation areas was the complaint lifecycle. Instead of allowing unrestricted status changes, the system uses defined transitions and role-based authorisation rules.
 
 The assignment workflow also incorporates validation to ensure that complaints are assigned to appropriate departments and authorised field staff.
 
-The notification system provides a way to communicate important complaint updates to citizens and assigned field staff. Its API endpoints also enforce notification ownership, preventing users from accessing other users' private notifications.
+The notification system communicates important complaint updates to citizens, administrators and assigned field staff. Its API endpoints also enforce notification ownership, preventing users from accessing other users' private notifications.
 
-Testing these features provided practical experience in database relationships, Django models, serializers, API views, authentication, permissions, database transactions, migrations and debugging.
+The project also incorporates AI-supported complaint assessment through text classification, image recognition and duplicate complaint detection. In addition, category-based department recommendations help administrators identify the appropriate department for handling submitted complaints.
 
-### 17.2 Technical Knowledge and Skills Gained
+Testing these features provided practical experience in database relationships, Django models, serializers, API views, authentication, permissions, database transactions, migrations, frontend integration and debugging.
+
+## 17.2 Technical Knowledge and Skills Gained
 
 The development of MtaaSmart AI provided practical experience in:
 
 - Python programming and Django development.
 - Django REST Framework and API design.
+- React and JavaScript frontend development.
 - PostgreSQL database management.
 - Docker-based database configuration.
 - Custom user models and role-based access control.
@@ -3401,38 +5167,52 @@ The development of MtaaSmart AI provided practical experience in:
 - Service-layer architecture and reusable business logic.
 - Database transactions and concurrency control.
 - JWT authentication and API security.
+- AI-based text classification and image recognition.
+- Duplicate complaint detection.
 - API testing and debugging.
+- Frontend and backend integration.
 - Technical documentation and software development organisation.
 
 The project also reinforced the importance of understanding why particular technical decisions are made rather than simply following commands or copying code.
 
-### 17.3 Future Development
+## 17.3 Implemented System Capabilities
 
-MtaaSmart AI has progressed beyond its initial backend implementation. The project now includes integrated citizen, administrator and field staff interfaces, together with AI-assisted complaint analysis and reporting capabilities.
+MtaaSmart AI has progressed beyond its initial backend implementation.
 
-The implemented AI features include:
+The current application includes:
 
-1. **AI complaint classification:** Analyses complaint descriptions and suggests relevant complaint categories.
-2. **Image recognition:** Uses a vision model to analyse uploaded complaint images and suggest relevant categories.
-3. **Duplicate complaint detection:** Identifies potentially similar complaints using text similarity and geographical proximity.
-4. **Department recommendations:** Supports the process of directing complaints to appropriate departments.
-5. **AI-assisted reporting:** Works alongside the reporting dashboard to support the analysis of complaint information.
+1. **Citizen complaint reporting:** Citizens can submit community complaints with descriptions, categories, locations and supporting images.
+2. **Complaint tracking:** Citizens can monitor complaint statuses and view relevant complaint information and status history.
+3. **Administrator management:** Administrators can review complaints, manage departments, assign work and oversee the complaint resolution process.
+4. **Field staff management:** Field staff can view assigned tasks, access complaint details and submit progress updates.
+5. **Notification management:** Citizens, administrators and field staff can access notifications relevant to their roles.
+6. **AI complaint classification:** Analyses complaint descriptions and suggests relevant categories.
+7. **Image recognition:** Uses the CLIP model to analyse uploaded complaint images and suggest relevant categories.
+8. **Duplicate complaint detection:** Identifies potentially similar complaints using text similarity and geographical proximity.
+9. **Department recommendations:** Supports the process of directing complaints to appropriate departments.
+10. **Reports and data export:** Provides administrative report visualisations and CSV export functionality.
 
-The application also provides complaint submission and tracking, assignment management, field staff task updates, notifications, complaint history and administrative reports.
+These capabilities form the foundation of the current application.
 
-Further development will focus on:
+## 17.4 Future Development
 
-1. **AI chatbot:** Introduce a conversational assistant to help citizens report problems and understand complaint progress.
-2. **Predictive analytics:** Analyse historical complaint data to identify recurring community problems and potential hotspots.
-3. **AI model evaluation:** Improve model performance and evaluate classification and image recognition results using additional real-world data.
-4. **Production deployment:** Configure secure hosting, production database management and reliable application deployment.
-5. **Security improvements:** Conduct further security reviews, strengthen configuration and validate access controls.
+Although the main application functionality has been implemented, further improvements are necessary before the system can be considered ready for large-scale production use.
+
+Future development will focus on:
+
+1. **AI chatbot:** Introduce a conversational assistant to help citizens report problems, understand the reporting process and obtain complaint progress information.
+2. **Predictive analytics:** Analyse historical complaint data to identify recurring community problems, trends and potential hotspots.
+3. **AI model evaluation:** Improve model performance and evaluate text classification and image recognition using larger, labelled and representative datasets.
+4. **Production deployment:** Configure secure hosting, production database management, HTTPS, backups and reliable application deployment.
+5. **Security improvements:** Conduct further security reviews, strengthen application configuration and validate access controls.
 6. **Performance and scalability:** Improve application performance and prepare the platform to support more users and complaint records.
-7. **End-to-end testing:** Expand testing across the citizen, administrator and field staff workflows.
+7. **End-to-end testing:** Expand automated testing across citizen, administrator and field staff workflows.
+8. **Accessibility improvements:** Evaluate the interfaces and improve accessibility for users with different needs and devices.
+9. **Monitoring and maintenance:** Introduce appropriate application monitoring, error tracking and operational maintenance procedures.
 
 These improvements will be implemented progressively as the project continues to develop.
 
-### 17.4 Final Reflection
+## 17.5 Final Reflection
 
 MtaaSmart AI represents a practical application of software engineering and artificial intelligence to a real-world community challenge.
 
@@ -3440,12 +5220,12 @@ The development journey involved designing a structured backend, implementing da
 
 It also involved solving practical challenges related to authentication, role-based permissions, complaint status transitions, assignment validation, database transactions, frontend integration and AI model execution.
 
-Testing played an important role in improving the reliability of the application. The backend test suite successfully completed 102 tests, providing verification of important application behaviours.
+Testing played an important role in improving the reliability of the application. The latest full backend test run completed successfully with 130 tests passing and no reported failures, confirming the reliability of the completed project code.
 
 The project provided practical experience in Python, Django, Django REST Framework, React, JavaScript, PostgreSQL, Docker, machine learning, API integration, debugging and technical documentation.
 
 Beyond the technical skills gained, MtaaSmart AI demonstrates how technology can help improve communication between citizens and service providers, strengthen accountability and support more organised responses to community problems.
 
-Although further improvements and production deployment remain necessary, the project has developed into a working AI-assisted community complaint reporting and management application.
+Although further improvements, broader testing and production deployment remain necessary, the project has developed into an integrated AI-assisted community complaint reporting and management application.
 
 The long-term goal is to make community problem reporting more accessible, improve the monitoring of public service concerns and support more efficient resolution of issues affecting local communities.

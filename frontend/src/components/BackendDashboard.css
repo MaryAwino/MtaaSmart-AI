@@ -1,0 +1,830 @@
+
+/* =========================================================
+   MTAASMART AI - BACKEND MANAGEMENT DASHBOARD
+   Professional instructor-facing dashboard styling.
+   ========================================================= */
+
+
+/* 1. Main backend dashboard layout */
+.backend-dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+/* Sidebar navigation */
+.backend-sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    padding: 28px 18px;
+    background: #0f172a;
+    color: #ffffff;
+}
+
+.backend-sidebar-brand {
+    margin-bottom: 38px;
+    padding: 0 10px;
+}
+
+.backend-sidebar-brand h2 {
+    margin: 0 0 7px;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.backend-sidebar-brand p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/* Sidebar navigation buttons */
+.backend-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.backend-sidebar-nav button {
+    width: 100%;
+    padding: 13px 15px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.backend-sidebar-nav button:hover {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.backend-sidebar-nav button.active {
+    background: #2563eb;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Main dashboard content */
+.backend-dashboard {
+    flex: 1;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 32px;
+    background: #f1f5f9;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+
+/* 2. Dashboard header */
+.backend-dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.backend-eyebrow {
+    margin: 0 0 10px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.backend-dashboard-header h1 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.backend-dashboard-header p {
+    margin: 9px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* 3. Header action buttons */
+.backend-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.backend-header-actions button {
+    padding: 11px 16px;
+    border: 1px solid #dbe3ef;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.backend-header-actions button:hover {
+    background: #eaf1ff;
+    transform: translateY(-1px);
+}
+
+.backend-header-actions button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+
+/* 4. Welcome section */
+.backend-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px;
+    margin-bottom: 26px;
+    border: 1px solid #dbeafe;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #ffffff, #eff6ff);
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.backend-welcome h2 {
+    margin: 0;
+    color: #0f172a;
+    font-size: 20px;
+}
+
+.backend-welcome p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.backend-welcome span {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* 5. Dashboard statistics */
+.backend-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.backend-stat-card {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.backend-stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.backend-stat-card span {
+    display: block;
+    margin-bottom: 14px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.backend-stat-card strong {
+    display: block;
+    color: #0f172a;
+    font-size: 32px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+
+/* 6. Complaint analytics section */
+.backend-charts-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 32px;
+}
+
+.backend-section-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+}
+
+.backend-section-heading h2 {
+    margin: 0 0 7px;
+    color: #0f172a;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.backend-section-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* 7. Individual chart cards */
+.backend-chart-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.backend-chart-card h3 {
+    margin: 0 0 18px;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* Monthly trend and department performance use full rows. */
+.backend-chart-card:nth-child(4),
+.backend-chart-card:nth-child(5) {
+    grid-column: 1 / -1;
+}
+
+
+/* 8. Backend data overview */
+.backend-section {
+    padding: 26px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+
+.backend-section h2 {
+    margin: 0 0 8px;
+    color: #0f172a;
+    font-size: 20px;
+}
+
+.backend-section > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.backend-data-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.backend-data-summary p {
+    padding: 16px;
+    margin: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 14px;
+}
+
+.backend-data-summary strong {
+    color: #0f172a;
+}
+
+
+/* 9. Loading and error messages */
+.backend-loading,
+.backend-error {
+    padding: 24px;
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.backend-loading {
+    color: #475569;
+}
+
+.backend-error {
+    margin-bottom: 20px;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+
+/* 10. Tablet responsiveness */
+@media (max-width: 900px) {
+    .backend-dashboard {
+        padding: 24px;
+    }
+
+    .backend-dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .backend-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* 11. Mobile responsiveness */
+@media (max-width: 768px) {
+    .backend-dashboard {
+        padding: 18px;
+    }
+
+    .backend-charts-section {
+        grid-template-columns: 1fr;
+    }
+
+    .backend-chart-card:nth-child(4),
+    .backend-chart-card:nth-child(5) {
+        grid-column: auto;
+    }
+
+    .backend-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .backend-data-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 12. Small mobile screens */
+@media (max-width: 480px) {
+    .backend-dashboard {
+        padding: 14px;
+    }
+
+    .backend-dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .backend-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backend-stat-card {
+        padding: 20px;
+    }
+
+    .backend-chart-card {
+        padding: 15px;
+    }
+
+    .backend-section {
+        padding: 19px;
+    }
+
+    .backend-header-actions {
+        width: 100%;
+    }
+
+    .backend-header-actions button {
+        flex: 1;
+    }
+}
+
+
+/* 13. Responsive backend dashboard navigation */
+@media (max-width: 768px) {
+
+    .backend-dashboard-layout {
+        flex-direction: column;
+    }
+
+    .backend-sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .backend-sidebar-brand {
+        margin-bottom: 18px;
+    }
+
+    .backend-sidebar-nav {
+        flex-direction: row;
+        gap: 8px;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .backend-sidebar-nav button {
+        width: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* =========================================================
+   SYSTEM HEALTH SECTION
+   ========================================================= */
+
+.backend-health-section {
+    margin-bottom: 32px;
+}
+
+.backend-health-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.backend-health-heading h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    color: #0f172a;
+}
+
+.backend-health-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.backend-health-heading button {
+    padding: 10px 16px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.backend-health-heading button:hover {
+    background: #dbeafe;
+}
+
+.backend-health-heading button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.backend-health-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.backend-health-card {
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #16a34a;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.backend-health-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.backend-health-card span {
+    display: block;
+    margin-bottom: 12px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.backend-health-card strong {
+    display: block;
+    color: #15803d;
+    font-size: 19px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+
+.backend-health-time {
+    margin: 18px 0 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* Responsive health cards. */
+@media (max-width: 768px) {
+    .backend-health-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .backend-health-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================================
+   DYNAMIC SYSTEM HEALTH STATUS COLORS
+   ========================================================= */
+
+/* Healthy: Green */
+.backend-health-card strong.is-healthy {
+    color: #15803d;
+}
+
+/* Degraded: Amber */
+.backend-health-card strong.is-degraded {
+    color: #d97706;
+}
+
+/* Unavailable: Red */
+.backend-health-card strong.is-unavailable {
+    color: #dc2626;
+}
+
+/* Unknown: Grey */
+.backend-health-card strong.is-unknown {
+    color: #64748b;
+}
+
+
+
+/* =========================================
+   BACKEND OPERATIONS MONITOR
+========================================= */
+
+.backend-operations-section {
+    margin-top: 32px;
+}
+
+.backend-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.backend-activity-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.backend-activity-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.backend-activity-card h3 {
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #0f172a;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.backend-activity-item {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.backend-activity-item:last-child {
+    border-bottom: none;
+}
+
+.backend-activity-item strong {
+    color: #1e293b;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.backend-activity-item span {
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.backend-activity-item small {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* Tablet and mobile layouts. */
+@media (max-width: 900px) {
+    .backend-activity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .backend-activity-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================================
+   AI OPERATIONS MONITOR
+========================================= */
+
+.backend-ai-section {
+    margin-top: 32px;
+}
+
+.backend-ai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.backend-ai-card {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.backend-ai-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.backend-ai-card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.backend-ai-card-heading strong {
+    color: #1d4ed8;
+    font-size: 13px;
+}
+
+.backend-ai-card-heading span {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #1e40af;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.backend-ai-card h3 {
+    margin: 0 0 18px;
+    color: #0f172a;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.backend-ai-result {
+    margin-top: 14px;
+    padding: 15px;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.backend-ai-result h4 {
+    margin: 0 0 12px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.backend-ai-result p {
+    margin: 7px 0;
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.backend-ai-result p strong {
+    color: #0f172a;
+}
+
+.backend-ai-notes {
+    margin-top: 12px !important;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+    line-height: 1.6;
+}
+
+.backend-ai-comparison {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    margin-top: 16px;
+    padding: 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+}
+
+.backend-ai-comparison span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.backend-ai-comparison strong {
+    color: #334155;
+    font-size: 12px;
+    text-align: right;
+}
+
+.backend-ai-card > small {
+    display: block;
+    margin-top: 15px;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.backend-ai-disclaimer {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Responsive layout. */
+@media (max-width: 768px) {
+    .backend-ai-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* =========================================
+   AI REVIEW INDICATOR
+========================================= */
+
+.backend-ai-review-alert {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 13px 15px;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #d97706;
+    border-radius: 8px;
+    background: #fffbeb;
+}
+
+.backend-ai-review-alert strong {
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.backend-ai-review-alert span {
+    color: #a16207;
+    font-size: 12px;
+    line-height: 1.5;
+}

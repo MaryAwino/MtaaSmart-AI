@@ -18,9 +18,16 @@ from django.conf import settings
 # Serve uploaded media files during development.
 from django.conf.urls.static import static
 
+# Import the system health-check view.
+from config.views import health_check
+
+
 urlpatterns = [
     # Django administration interface.
     path('admin/', admin.site.urls),
+
+    # System health-check endpoint.
+    path('health/', health_check, name='health-check'),
 
     # JWT authentication endpoints used by the React frontend.
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
@@ -43,9 +50,8 @@ urlpatterns = [
 
     # Reports API endpoints.
     path('reports/', include('reports.urls')),
-
-    
 ]
+
 
 # Serve uploaded images during local development only.
 if settings.DEBUG:
@@ -53,4 +59,3 @@ if settings.DEBUG:
         settings.MEDIA_URL,
         document_root=settings.MEDIA_ROOT
     )
-

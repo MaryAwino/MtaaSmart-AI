@@ -1,3 +1,4 @@
+import BackendDashboard from './components/BackendDashboard'
 
 // Import React state and effect hooks for managing authentication.
 import { useState, useEffect } from 'react'
@@ -1263,6 +1264,26 @@ function App() {
   // Controls whether the public citizen registration page is displayed.
   const [showRegistration, setShowRegistration] = useState(false)
 
+  // Track whether the instructor backend dashboard URL is active.
+  const [isBackendDashboard, setIsBackendDashboard] = useState(
+    window.location.pathname === '/backend-dashboard'
+  )
+
+  // Keep the dashboard view synchronized with browser Back and Forward.
+  useEffect(() => {
+    function handleLocationChange() {
+      setIsBackendDashboard(
+        window.location.pathname === '/backend-dashboard'
+      )
+    }
+
+    window.addEventListener('popstate', handleLocationChange)
+
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange)
+    }
+  }, [])
+
   // Check for an existing login session when the application loads.
   useEffect(() => {
 
@@ -1305,6 +1326,19 @@ function App() {
   // Receive the administrator profile after successful login.
   function handleLogin(authenticatedUser) {
     setUser(authenticatedUser)
+  }
+
+  // Open the separate instructor backend dashboard.
+  function openBackendDashboard() {
+    window.history.pushState({}, '', '/backend-dashboard')
+    setIsBackendDashboard(true)
+  }
+
+  // Return to the normal administrator dashboard.
+  function closeBackendDashboard() {
+    window.history.pushState({}, '', '/')
+    setIsBackendDashboard(false)
+    setCurrentPage('dashboard')
   }
 
   // End the current user's session.
@@ -1369,6 +1403,17 @@ function App() {
       <FieldStaffPortal
         user={user}
         onLogout={handleLogout}
+      />
+    )
+  }
+
+  // Display the separate backend dashboard to authenticated administrators.
+  if (isBackendDashboard && user.role === 'ADMIN') {
+    return (
+      <BackendDashboard
+        user={user}
+        onLogout={handleLogout}
+        onBack={closeBackendDashboard}
       />
     )
   }

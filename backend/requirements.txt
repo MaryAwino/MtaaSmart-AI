@@ -1,5 +1,6 @@
 # Django framework and API
 Django==5.2.19
+django-jazzmin==4.3.0
 django-cors-headers==4.9.0
 djangorestframework==3.18.3
 djangorestframework-simplejwt==5.5.1

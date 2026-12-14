@@ -42,6 +42,10 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    # Jazzmin must appear before Django Admin.
+    'jazzmin',
+
+    # Django built-in applications.
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -83,13 +87,15 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                # MtaaSmart AI admin dashboard statistics
+                'config.context_processors.mtaasmart_dashboard',
             ],
         },
     },
@@ -174,3 +180,100 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
     ],
 }
+
+
+# ---------------------------------------------------------
+# JAZZMIN ADMIN THEME CONFIGURATION
+# ---------------------------------------------------------
+
+JAZZMIN_SETTINGS = {
+    # Application branding.
+    "site_title": "MtaaSmart AI Administration",
+    "site_header": "MtaaSmart AI",
+    "site_brand": "MtaaSmart AI",
+    "site_logo": None,
+    "login_logo": None,
+    "welcome_sign": "Welcome to MtaaSmart AI Administration",
+    "copyright": "MtaaSmart AI",
+
+    # Search functionality.
+    "search_model": [
+        "accounts.User",
+        "complaints.Complaint",
+        "departments.Department",
+    ],
+
+    # Navigation appearance.
+    "topmenu_links": [
+        {"name": "Home", "url": "admin:index", "permissions": ["auth.view_user"]},
+    ],
+
+    # Sidebar appearance.
+    "show_sidebar": True,
+    "navigation_expanded": True,
+    "hide_apps": [],
+    "hide_models": [],
+
+    # UI behavior.
+    "show_ui_builder": True,
+    "related_modal_active": True,
+    "use_google_fonts_cdn": False,
+
+    # Icons for application sections.
+    "icons": {
+        "auth": "fas fa-users-cog",
+        "accounts": "fas fa-users",
+        "accounts.user": "fas fa-user",
+        "complaints": "fas fa-exclamation-circle",
+        "complaints.complaint": "fas fa-file-alt",
+        "assignments": "fas fa-tasks",
+        "assignments.assignment": "fas fa-clipboard-check",
+        "departments": "fas fa-building",
+        "departments.department": "fas fa-sitemap",
+        "notifications": "fas fa-bell",
+        "notifications.notification": "fas fa-envelope",
+    },
+
+
+}
+
+
+JAZZMIN_UI_TWEAKS = {
+    "actions_sticky_top": False,
+    "body_small_text": False,
+    "border_radius": "",
+    "brand_small_text": False,
+    "button_classes": {
+        "danger": "btn-danger",
+        "info": "btn-info",
+        "primary": "btn-primary",
+        "secondary": "btn-secondary",
+        "success": "btn-success",
+        "warning": "btn-warning",
+    },
+    "compact_mode": False,
+    "default_theme_mode": "auto",
+    "font": "",
+    "footer": "",
+    "footer_fixed": False,
+    "footer_small_text": False,
+    "footer_theme": "auto",
+    "message_toasts": False,
+    "message_toasts_position": "bottom-end",
+    "navbar": "",
+    "navbar_fixed": False,
+    "navbar_small_text": False,
+    "navbar_theme": "dark",
+    "no_navbar_border": False,
+    "primary": "info",
+    "sidebar": "bg-body-secondary",
+    "sidebar_nav_child_indent": False,
+    "sidebar_nav_compact_style": False,
+    "sidebar_nav_small_text": False,
+    "sidebar_theme": "dark",
+    "theme": "default",
+}
+
+
+# Allow Jazzmin related-object modals while retaining same-origin protection.
+X_FRAME_OPTIONS = "SAMEORIGIN"

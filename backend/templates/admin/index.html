@@ -1,0 +1,490 @@
+{% extends "admin/base_site.html" %}
+{% load i18n jazzmin %}
+
+{% block bodyclass %}{{ block.super }} dashboard{% endblock %}
+
+{% block content_title %} {% trans 'Dashboard' %} {% endblock %}
+
+{% block breadcrumbs %}
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% trans 'Home' %}</a></li>
+        <li class="breadcrumb-item">{% trans 'Dashboard' %}</li>
+    </ol>
+{% endblock %}
+
+
+{% block content %}
+
+    <!-- MtaaSmart AI Management Dashboard -->
+    <div class="container-fluid mb-4">
+
+        <div class="row">
+
+            <!-- Total Complaints -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-info">
+                    <div class="inner">
+                        <h3>{{ mtaasmart_complaints.total|default:0 }}</h3>
+                        <p>Total Complaints</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <a href="{% url 'admin:complaints_complaint_changelist' %}"
+                       class="small-box-footer">
+                        Manage Complaints <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pending Complaints -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-warning">
+                    <div class="inner">
+                        <h3>{{ mtaasmart_pending|default:0 }}</h3>
+                        <p>Pending Complaints</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <a href="{% url 'admin:complaints_complaint_changelist' %}?status__in=SUBMITTED"
+                       class="small-box-footer">
+                        Review Complaints <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Registered Users -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-success">
+                    <div class="inner">
+                        <h3>{{ mtaasmart_users.total|default:0 }}</h3>
+                        <p>Registered Users</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <a href="{% url 'admin:accounts_user_changelist' %}"
+                       class="small-box-footer">
+                        Manage Users <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Active Assignments -->
+            <div class="col-lg-3 col-6">
+                <div class="small-box bg-primary">
+                    <div class="inner">
+                        <h3>{{ mtaasmart_assignments.active|default:0 }}</h3>
+                        <p>Active Assignments</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <a href="{% url 'admin:assignments_assignment_changelist' %}"
+                       class="small-box-footer">
+                        Manage Assignments <i class="fas fa-arrow-circle-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <!-- End MtaaSmart AI Management Dashboard -->
+
+
+    <!-- Complaint Status Overview -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="fas fa-chart-pie mr-2"></i>
+                Complaint Status Overview
+            </h3>
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Submitted</strong>
+                    <h4>{{ mtaasmart_complaints.submitted|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Under Review</strong>
+                    <h4>{{ mtaasmart_complaints.under_review|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Assigned</strong>
+                    <h4>{{ mtaasmart_complaints.assigned|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>In Progress</strong>
+                    <h4>{{ mtaasmart_complaints.in_progress|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Resolved</strong>
+                    <h4>{{ mtaasmart_complaints.resolved|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Closed</strong>
+                    <h4>{{ mtaasmart_complaints.closed|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Rejected</strong>
+                    <h4>{{ mtaasmart_complaints.rejected|default:0 }}</h4>
+                </div>
+
+                <div class="col-md-3 col-6 mb-3">
+                    <strong>Reopened</strong>
+                    <h4>{{ mtaasmart_complaints.reopened|default:0 }}</h4>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- End Complaint Status Overview -->
+
+
+    <!-- User and Assignment Insights -->
+    <div class="row">
+
+        <!-- User Breakdown -->
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-users mr-2"></i>
+                        User Overview
+                    </h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="row text-center">
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_users.citizens|default:0 }}</h3>
+                            <p>Citizens</p>
+                        </div>
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_users.field_staff|default:0 }}</h3>
+                            <p>Field Staff</p>
+                        </div>
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_users.administrators|default:0 }}</h3>
+                            <p>Administrators</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <a href="{% url 'admin:accounts_user_changelist' %}">
+                        View all users
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignment Breakdown -->
+        <div class="col-lg-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-tasks mr-2"></i>
+                        Assignment Overview
+                    </h3>
+                </div>
+
+                <div class="card-body">
+                    <div class="row text-center">
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_assignments.active|default:0 }}</h3>
+                            <p>Active</p>
+                        </div>
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_assignments.completed|default:0 }}</h3>
+                            <p>Completed</p>
+                        </div>
+
+                        <div class="col-4">
+                            <h3>{{ mtaasmart_assignments.cancelled|default:0 }}</h3>
+                            <p>Cancelled</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <a href="{% url 'admin:assignments_assignment_changelist' %}">
+                        View all assignments
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <!-- End User and Assignment Insights -->
+
+
+    <!-- Recent Complaints -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3 class="card-title">
+                <i class="fas fa-clipboard-list mr-2"></i>
+                Recent Complaints
+            </h3>
+
+            <div class="card-tools">
+                <a href="{% url 'admin:complaints_complaint_changelist' %}"
+                   class="btn btn-tool">
+                    View All
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body table-responsive p-0">
+            <table class="table table-hover text-nowrap">
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Complaint</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Reported By</th>
+                        <th>Department</th>
+                        <th>Date Submitted</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for complaint in mtaasmart_recent_complaints %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'admin:complaints_complaint_change' complaint.id %}">
+                                #{{ complaint.id }}
+                            </a>
+                        </td>
+
+                        <td>{{ complaint.title }}</td>
+
+                        <td>{{ complaint.get_category_display }}</td>
+
+                        <td>
+                            <span class="badge badge-info">
+                                {{ complaint.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>{{ complaint.reported_by.username }}</td>
+
+                        <td>
+                            {% if complaint.department %}
+                                {{ complaint.department.name }}
+                            {% else %}
+                                Not assigned
+                            {% endif %}
+                        </td>
+
+                        <td>{{ complaint.created_at|date:"d M Y, H:i" }}</td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7" class="text-center">
+                            No complaints have been submitted yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- End Recent Complaints -->
+
+
+<!-- Department Overview -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">
+            <i class="fas fa-building mr-2"></i>
+            Department Overview
+        </h3>
+
+        <div class="card-tools">
+            <a href="{% url 'admin:departments_department_changelist' %}"
+               class="btn btn-sm btn-primary">
+                View All Departments
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body table-responsive p-0">
+        <table class="table table-hover text-nowrap">
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Complaints</th>
+                    <th>Active Assignments</th>
+                    <th>Completed Assignments</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for department in mtaasmart_departments %}
+                <tr>
+                    <td>
+                        <a href="{% url 'admin:departments_department_change' department.id %}">
+                            {{ department.name }}
+                        </a>
+                    </td>
+
+                    <td>{{ department.complaint_count }}</td>
+
+                    <td>{{ department.active_assignments }}</td>
+
+                    <td>{{ department.completed_assignments }}</td>
+
+                    <td>
+                        {% if department.is_active %}
+                            <span class="badge badge-success">Active</span>
+                        {% else %}
+                            <span class="badge badge-secondary">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">
+                        No departments found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<!-- End Department Overview -->
+
+
+
+
+    {% get_side_menu using="app_list" as dashboard_list %}
+    {% if dashboard_list %}
+        {% widthratio dashboard_list|length 2 1 as middle %}
+    {% endif %}
+
+    {% get_dashboard_counts as dashboard_counts %}
+    {% if dashboard_counts %}
+    <div class="col-12">
+        <div class="row">
+            {% for model in dashboard_counts %}
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="info-box">
+                    <span class="info-box-icon text-bg-primary shadow-sm"><i class="{{ model.icon }}" aria-hidden="true"></i></span>
+                    <div class="info-box-content">
+                        <a href="{{ model.url }}" class="info-box-text stretched-link link-body-emphasis">{{ model.name }}</a>
+                        <span class="info-box-number">{{ model.count|floatformat:"g" }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="col-lg-9 col-12">
+        <div class="row">
+            <div class="col-md-6 col-sm-12">
+                {% for app in dashboard_list %}
+                    {% if app.children %}
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h3 class="card-title">{{ app.name }}</h3>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table align-middle">
+                                <tbody>
+                                {% include "jazzmin/includes/dashboard_rows.html" with items=app.children %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    {% endif %}
+
+                    {% if forloop.counter == middle|add:"0" %}
+                    </div>
+                    <div class="col-md-6 col-sm-12">
+                    {% endif %}
+
+                {% endfor %}
+                </div>
+        </div>
+
+    </div>
+    <div class="col-lg-3 col-12">
+        <div class="card mb-3" id="recent-actions-module">
+            <div class="card-header">
+                <h3 class="card-title">{% trans 'Recent actions' %}</h3>
+            </div>
+            <div class="card-body">
+                {% load log %}
+                {% get_admin_log 6 as admin_log for_user user %}
+                {% if not admin_log %}
+                    <p class="mb-0">{% trans 'None available' %}</p>
+                {% else %}
+                    <div class="timeline timeline-inverse mb-0">
+                        {% for entry in admin_log %}
+                            <div>
+                                {% if entry.is_change %}
+                                    <i class="timeline-icon fas fa-edit text-bg-primary" aria-hidden="true"></i>
+                                {% elif entry.is_deletion %}
+                                    <i class="timeline-icon fas fa-trash text-bg-danger" aria-hidden="true"></i>
+                                {% elif entry.is_addition %}
+                                    <i class="timeline-icon fas fa-plus text-bg-success" aria-hidden="true"></i>
+                                {% endif %}
+                                <div class="timeline-item">
+                                    <span class="time float-none d-block"><i class="fas fa-clock" aria-hidden="true"></i> {% blocktrans with timesince=entry.action_time|timesince %}{{ timesince }} ago{% endblocktrans %}</span>
+                                    <h3 class="timeline-header">
+                                        {% if entry.is_deletion or not entry.get_admin_url %}
+                                            {{ entry.object_repr }}
+                                        {% else %}
+                                            <a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>
+                                        {% endif %}
+                                        {% if entry.content_type %}
+                                            <small class="d-block">{{ entry.content_type.name|capfirst }}</small>
+                                        {% endif %}
+                                    </h3>
+                                    {% if entry.is_change %}
+                                        {% action_message_to_list entry as action_message_list %}
+                                        {% if action_message_list %}
+                                            <div class="timeline-body">
+                                                <ul class="list-unstyled">
+                                                    {% for action_message in action_message_list %}
+                                                        <li>{{ action_message.msg|style_bold_first_word }}</li>
+                                                    {% endfor %}
+                                                </ul>
+                                            </div>
+                                        {% endif %}
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

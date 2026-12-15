@@ -1476,3 +1476,102 @@
 .portal-logout-btn {
     padding-left: 14px !important;
 }
+
+/* CITIZEN - SAME AS FIELD STAFF: FULL-WIDTH UPPER PART */
+
+/* 1. Full width - fill top + sides, no card look */
+.citizen-portal {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.citizen-portal .portal-header,
+.citizen-portal .portal-horizontal-nav {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #334155 !important;
+    background-color: #334155 !important;
+    background-image: none !important;
+    border: none !important;
+}
+
+/* 2. Header + Nav joined, no gap */
+.citizen-portal .portal-header {
+    padding: 28px 32px 18px 32px !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.citizen-portal .portal-horizontal-nav {
+    padding: 0 35px 16px 32px !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    justify-content: flex-end !important;
+    display: flex !important;
+}
+
+/* 3. Nav buttons - to the right, but a little left from edge */
+.citizen-portal .portal-navigation-links,
+.citizen-portal .portal-horizontal-nav .nav-links {
+    margin-left: auto !important;
+    margin-right: 25px !important;
+    justify-content: flex-end !important;
+    display: flex !important;
+}
+
+.citizen-portal .portal-horizontal-link {
+    background-color: #475569 !important;
+    color: #FFFFFF !important;
+    margin-top: -6px !important;
+    transform: translateY(-4px);
+}
+
+.citizen-portal .portal-horizontal-link i {
+    color: #FFFFFF !important;
+}
+
+.citizen-portal .portal-horizontal-link.active {
+    background-color: #FFFFFF !important;
+    color: #334155 !important;
+}
+
+.citizen-portal .portal-horizontal-link.active i {
+    color: #334155 !important;
+}
+
+/* 4. Logout - Dark red, up on MtaaSmart line, a little left */
+.citizen-portal {
+    position: relative !important;
+}
+
+.citizen-portal .portal-logout-btn,
+.citizen-portal .portal-nav-logout {
+    position: absolute !important;
+    top: 38px !important;
+    right: 48px !important;
+    margin: 0 !important;
+    z-index: 10;
+    background-color: #991B1B !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding-left: 14px !important;
+}
+
+/* 5. Content below - move down a little, keep side padding */
+.citizen-portal .portal-main {
+    margin-top: 24px !important;
+    padding-top: 10px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* LOGOUT - MOVE SLIGHTLY TO THE LEFT */
+.citizen-portal .portal-logout-btn,
+.citizen-portal .portal-nav-logout {
+    right: 62px !important;
+}

@@ -369,3 +369,46 @@
 .field-staff-portal .portal-horizontal-nav .nav-links {
     margin-right: 25px !important;
 }
+
+/* UPPER PART - FULL WIDTH, FILL TOP + SIDES */
+.field-staff-portal {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.field-staff-portal .portal-header,
+.field-staff-portal .portal-horizontal-nav {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.field-staff-portal .portal-header {
+    padding: 28px 32px 18px 32px !important;
+}
+
+.field-staff-portal .portal-horizontal-nav {
+    padding: 0 32px 16px 32px !important;
+}
+
+/* Keep the content below with padding, so it doesn't touch edges */
+.field-staff-portal .portal-main,
+.field-staff-portal > div:not(.portal-header):not(.portal-horizontal-nav) {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+/* LOGOUT - MOVE UP A LITTLE */
+.field-staff-portal .portal-logout-btn {
+    top: 38px !important;
+}
+
+/* MY ASSIGNED TASKS - MOVE DOWN A LITTLE */
+.field-staff-portal .portal-main {
+    margin-top: 24px !important;
+    padding-top: 10px !important;
+}

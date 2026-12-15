@@ -1,0 +1,110 @@
+/* Shared slideshow container */
+.dashboard-hero {
+    position: relative;
+    min-height: 220px;
+    width: 100%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 28px 36px;
+    border-radius: 14px;
+    isolation: isolate;
+}
+
+/* Full dashboard background mode */
+.dashboard-hero-full-page {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px 0;
+    border-radius: 0;
+}
+
+/* Slideshow background images */
+.dashboard-hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+/* Currently visible image */
+.dashboard-hero-image.active {
+    opacity: 1;
+}
+
+/* Dark overlay across the dashboard */
+.dashboard-hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(10, 30, 22, 0.48);
+}
+
+/* Slideshow content */
+.dashboard-hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+}
+
+/* Allow full-page content to use the available width */
+.dashboard-hero-full-page > .dashboard-hero-content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+/* Preserve white text for the original standalone hero */
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content {
+    color: #ffffff;
+}
+
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content h1,
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content h2,
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content h3,
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content p,
+.dashboard-hero:not(.dashboard-hero-full-page) .dashboard-hero-content span {
+    color: #ffffff;
+}
+
+/* Make the Field Staff portal background transparent */
+.dashboard-hero-full-page .field-staff-portal {
+    background: transparent;
+}
+
+/* Field Staff welcome section */
+.staff-welcome-content {
+    color: #ffffff;
+    background: rgba(12, 35, 25, 0.60);
+    border-radius: 14px;
+    padding: 28px 36px;
+    margin-bottom: 24px;
+}
+
+.staff-welcome-content h2,
+.staff-welcome-content h3,
+.staff-welcome-content p,
+.staff-welcome-content span {
+    color: #ffffff;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .dashboard-hero:not(.dashboard-hero-full-page) {
+        min-height: 190px;
+        padding: 22px 20px;
+    }
+
+    .dashboard-hero-full-page {
+        padding: 16px 0;
+    }
+
+    .staff-welcome-content {
+        padding: 22px 20px;
+    }
+}

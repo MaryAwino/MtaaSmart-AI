@@ -496,10 +496,9 @@
 /* =========================================
    CITIZEN AND FIELD STAFF PORTAL LAYOUT
 ========================================= */
-
 .citizen-portal,
 .field-staff-portal {
-  max-width: 1320px;
+  max-width: 1600px;
   width: 100%;
   margin-left: auto;
   margin-right: auto;
@@ -643,658 +642,837 @@
 }
 
 
-
 /* =========================================
-   MTAASMART AI - CITIZEN PORTAL HEADER
+   MTAASMART AI - UNIFIED ADMIN DASHBOARD THEME
+   Citizen and Field Staff Portals
 ========================================= */
 
-.citizen-portal .portal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-bottom: 24px;
+:root {
+    --mtaa-navy: #14243A;
+    --mtaa-navy-hover: #243B55;
+    --mtaa-teal: #0F9D8A;
+    --mtaa-teal-hover: #0D8175;
+    --mtaa-workspace: #F1F5F9;
+    --mtaa-white: #FFFFFF;
+    --mtaa-heading: #14243A;
+    --mtaa-text: #334155;
+    --mtaa-border: #E2E8F0;
 }
 
-.citizen-portal .portal-brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
+/* Allow the dashboard slideshow to show behind the portal */
+.citizen-portal.container,
+.field-staff-portal.container {
+    background-color: transparent !important;
+    color: var(--mtaa-text);
 }
 
-.citizen-portal .portal-brand h2 {
-    color: #193b5c;
-    margin: 0;
+/* Portal headers */
+.citizen-portal .portal-header,
+.field-staff-portal .portal-header {
+    color: var(--mtaa-white);
 }
 
-.citizen-portal .portal-brand-icon {
-    width: 48px;
-    height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0d9488;
-    color: #ffffff;
+.citizen-portal .portal-brand h2,
+.field-staff-portal .portal-brand h2 {
+    color: var(--mtaa-white) !important;
+}
+
+.citizen-portal .portal-brand p,
+.field-staff-portal .portal-brand p {
+    color: #C2CEDB !important;
+}
+
+/* Portal brand icons */
+.citizen-portal .portal-brand-icon,
+.field-staff-portal .portal-brand-icon {
+    background-color: var(--mtaa-teal);
+    color: var(--mtaa-white);
+}
+
+/* Horizontal navigation bar - navy */
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    background-color: rgba(20, 36, 58, 0.65) !important;
+    border: 1px solid #243B55;
     border-radius: 12px;
-    font-size: 24px;
+    box-shadow: none;
 }
 
-.citizen-portal .portal-logout-btn {
-    background: #ffffff;
-    color: #dc3545;
-    border: 1px solid #dc3545;
-    border-radius: 9px;
-    padding: 10px 18px;
-    font-weight: 600;
-}
-
-.citizen-portal .portal-logout-btn:hover {
-    background: #dc3545;
-    color: #ffffff;
-}
-
-/* =========================================
-   FULL-WIDTH HORIZONTAL NAVIGATION
-========================================= */
-
-.citizen-portal .portal-horizontal-nav {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    gap: 8px;
-    padding: 10px;
-    margin-bottom: 24px;
-    background: #142b4a;
-    border-radius: 13px;
-    box-shadow: 0 5px 18px rgba(15, 35, 60, 0.12);
-}
-
-.citizen-portal .portal-horizontal-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex: 1;
-    min-width: 0;
-    padding: 13px 16px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: #d5e2f0;
-    font-size: 14px;
-    font-weight: 500;
+/* Navigation buttons */
+.citizen-portal .portal-horizontal-link,
+.field-staff-portal .portal-horizontal-link {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 10px 15px;
+    color: #C2CEDB;
     transition: all 0.2s ease;
 }
 
-.citizen-portal .portal-horizontal-link i {
-    color: #69d5d0;
-    font-size: 18px;
+/* Navigation icons */
+.citizen-portal .portal-horizontal-link i,
+.field-staff-portal .portal-horizontal-link i {
+    color: #14B8A6;
 }
 
-.citizen-portal .portal-horizontal-link:hover {
-    background: rgba(255, 255, 255, 0.12);
-    color: #ffffff;
+/* Navigation hover */
+.citizen-portal .portal-horizontal-link:hover,
+.field-staff-portal .portal-horizontal-link:hover {
+    background-color: var(--mtaa-navy-hover);
+    color: var(--mtaa-white);
 }
 
-.citizen-portal .portal-horizontal-link.active {
-    background: #0d9488;
-    color: #ffffff;
+/* Selected navigation button */
+.citizen-portal .portal-horizontal-link.active,
+.field-staff-portal .portal-horizontal-link.active {
+    background-color: var(--mtaa-navy-hover);
+    border-color: var(--mtaa-teal);
+    color: var(--mtaa-white);
     font-weight: 700;
 }
 
-.citizen-portal .portal-horizontal-link.active i {
-    color: #ffffff;
+.citizen-portal .portal-horizontal-link.active i,
+.field-staff-portal .portal-horizontal-link.active i {
+    color: #14B8A6;
 }
 
-/* Main content uses the full available width */
-.citizen-portal .portal-main {
-    width: 100%;
-    padding: 24px;
-    background: #f5f8fc;
-    border-radius: 14px;
+/* Main workspace */
+.citizen-portal .portal-main,
+.field-staff-portal .portal-main {
+    background-color: rgba(241, 245, 249, 0.35) !important;
+    color: var(--mtaa-text);
+    border-radius: 12px;
 }
 
-/* Responsive navigation */
-@media (max-width: 768px) {
-    .citizen-portal .portal-horizontal-nav {
-        flex-wrap: wrap;
-    }
-
-    .citizen-portal .portal-horizontal-link {
-        flex: 1 1 145px;
-    }
-
-    .citizen-portal .portal-main {
-        padding: 14px;
-    }
+/* Main headings */
+.citizen-portal .portal-main h1,
+.citizen-portal .portal-main h2,
+.citizen-portal .portal-main h3,
+.citizen-portal .portal-main h4,
+.field-staff-portal .portal-main h1,
+.field-staff-portal .portal-main h2,
+.field-staff-portal .portal-main h3,
+.field-staff-portal .portal-main h4 {
+    color: var(--mtaa-heading);
+    font-weight: 700;
 }
 
+/* Welcome banners and content cards */
+.citizen-portal .citizen-welcome-banner,
+.field-staff-portal .staff-welcome-banner,
+.citizen-portal .portal-main .card,
+.field-staff-portal .portal-main .card {
+    background-color: var(--mtaa-white);
+    color: var(--mtaa-text);
+    border: 1px solid var(--mtaa-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+/* Welcome banner headings */
+.citizen-portal .citizen-welcome-content h2,
+.citizen-portal .citizen-welcome-content h3,
+.field-staff-portal .staff-welcome-content h2,
+.field-staff-portal .staff-welcome-content h3 {
+    color: var(--mtaa-heading);
+}
+
+/* Action buttons */
+.citizen-portal .portal-main .btn-primary,
+.field-staff-portal .portal-main .btn-primary {
+    background-color: var(--mtaa-teal);
+    border-color: var(--mtaa-teal);
+    color: var(--mtaa-white);
+    font-weight: 600;
+}
+
+.citizen-portal .portal-main .btn-primary:hover,
+.field-staff-portal .portal-main .btn-primary:hover {
+    background-color: var(--mtaa-teal-hover);
+    border-color: var(--mtaa-teal-hover);
+}
+
+/* Outline action buttons */
+.citizen-portal .portal-main .btn-outline-primary,
+.field-staff-portal .portal-main .btn-outline-primary {
+    color: var(--mtaa-teal);
+    border-color: var(--mtaa-teal);
+}
+
+.citizen-portal .portal-main .btn-outline-primary:hover,
+.field-staff-portal .portal-main .btn-outline-primary:hover {
+    background-color: var(--mtaa-teal-hover);
+    border-color: var(--mtaa-teal-hover);
+    color: var(--mtaa-white);
+}
+
+/* Form controls */
+.citizen-portal .portal-main .form-control,
+.citizen-portal .portal-main .form-select,
+.field-staff-portal .portal-main .form-control,
+.field-staff-portal .portal-main .form-select {
+    background-color: var(--mtaa-white);
+    color: var(--mtaa-text);
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+}
+
+.citizen-portal .portal-main .form-control:focus,
+.citizen-portal .portal-main .form-select:focus,
+.field-staff-portal .portal-main .form-control:focus,
+.field-staff-portal .portal-main .form-select:focus {
+    border-color: var(--mtaa-teal);
+    box-shadow: 0 0 0 3px rgba(15, 157, 138, 0.12);
+}
+
+/* Tables */
+.citizen-portal .portal-main .table,
+.field-staff-portal .portal-main .table {
+    color: var(--mtaa-text);
+    vertical-align: middle;
+}
+
+.citizen-portal .portal-main .table thead th,
+.field-staff-portal .portal-main .table thead th {
+    background-color: var(--mtaa-workspace);
+    color: #475569;
+    border-bottom: 1px solid var(--mtaa-border);
+}
+
+/* Muted text */
+.citizen-portal .portal-main .text-muted,
+.field-staff-portal .portal-main .text-muted {
+    color: #64748B !important;
+}
+
+/* Logout buttons */
+.citizen-portal .portal-logout-btn,
+.field-staff-portal .portal-logout-btn {
+    background-color: var(--mtaa-white);
+    color: #DC3545;
+    border: 1px solid #DC3545;
+}
+
+.citizen-portal .portal-logout-btn:hover,
+.field-staff-portal .portal-logout-btn:hover {
+    background-color: #DC3545;
+    color: var(--mtaa-white);
+}
+
+/* Mobile navigation */
 @media (max-width: 480px) {
-    .citizen-portal .portal-header {
-        align-items: flex-start;
+    .citizen-portal .portal-horizontal-nav,
+    .field-staff-portal .portal-horizontal-nav {
+        flex-direction: column;
+        align-items: stretch;
     }
 
-    .citizen-portal .portal-logout-btn {
+    .citizen-portal .portal-horizontal-link,
+    .field-staff-portal .portal-horizontal-link {
         width: 100%;
-    }
-
-    .citizen-portal .portal-horizontal-link {
         justify-content: flex-start;
     }
 }
 
-
-/* Unified background for the Citizen Portal upper section */
-.citizen-portal {
-    background-color: #eef3f8;
-    padding-top: 16px;
-    border-radius: 14px;
-}
-
-.citizen-portal .portal-header {
-    background-color: transparent;
-}
-
-.citizen-portal .portal-horizontal-nav {
-    background-color: #142b4a;
-}
-
-.citizen-portal.container {
-    padding-top: 12px !important;
-}
-
-/* Unified Citizen Portal header and navigation area */
-.citizen-portal {
-    background-color: #142b4a;
-    padding: 20px 24px 0;
-    border-radius: 14px;
-}
-
-/* Header uses the same navy background */
-.citizen-portal .portal-header {
-    background-color: transparent;
-    color: #ffffff;
-}
-
-/* Branding text */
-.citizen-portal .portal-brand h2 {
-    color: #ffffff;
-}
-
-.citizen-portal .portal-brand p {
-    color: #d5e2f0 !important;
-}
-
-/* Navigation blends into the header */
-.citizen-portal .portal-horizontal-nav {
-    background-color: transparent;
-    box-shadow: none;
-    margin-bottom: 24px;
-}
-
 /* =========================================
-   FULL-SCREEN CITIZEN PORTAL
+   FIX: PORTAL NAVBAR IMAGE AND ALIGNMENT
 ========================================= */
 
-/* Make the portal occupy the entire screen */
-.citizen-portal.container {
-    max-width: 100% !important;
-    width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px 30px;
-    border-radius: 0;
-    background-color: #142b4a;
-}
-
-/* Header */
-.citizen-portal .portal-header {
+/* Keep the navbar contents in one horizontal row */
+.portal-horizontal-nav {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-bottom: 20px;
-}
-
-.citizen-portal .portal-brand h2 {
-    color: #ffffff;
-}
-
-.citizen-portal .portal-brand p {
-    color: #d5e2f0 !important;
-}
-
-/* Navigation */
-.citizen-portal .portal-horizontal-nav {
     width: 100%;
-    background: transparent;
-    box-shadow: none;
-    margin-bottom: 24px;
+    min-height: 64px;
+    padding: 8px 24px;
+    gap: 16px;
 }
 
-/* Main dashboard area */
-.citizen-portal .portal-main {
-    width: 100%;
-    min-height: calc(100vh - 180px);
-    padding: 25px;
-    background-color: #f1f5f9;
-    border-radius: 14px;
+/* Prevent the logo/image from taking too much space */
+.portal-horizontal-nav img {
+    width: 38px;
+    height: 38px;
+    max-width: 38px;
+    max-height: 38px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
-/* Responsive layout */
-@media (max-width: 768px) {
-    .citizen-portal.container {
-        padding: 16px;
-    }
-
-    .citizen-portal .portal-main {
-        padding: 14px;
-    }
-
-    .citizen-portal .portal-horizontal-nav {
-        flex-wrap: wrap;
-    }
+/* Push navigation buttons and logout to the right */
+.portal-horizontal-nav .nav-links,
+.portal-horizontal-nav .portal-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
 }
+
+/* Keep buttons at a consistent size */
+.portal-horizontal-nav button {
+    flex-shrink: 0;
+}
+
 
 /* =========================================
-   FIELD STAFF PORTAL - FULL-WIDTH LAYOUT
-   ========================================= */
+   CITIZEN PORTAL - HORIZONTAL NAVIGATION
+========================================= */
 
-.field-staff-portal.container {
-    max-width: 100% !important;
+.portal-horizontal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
     width: 100%;
-    min-height: 100vh;
-    margin: 0;
-    padding: 20px 30px;
-    border-radius: 0;
-    background-color: #142b4a;
-}
-
-/* Header */
-.field-staff-portal .portal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
-    color: #ffffff;
-}
-
-.field-staff-portal .portal-brand {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.field-staff-portal .portal-brand-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background-color: #0d9488;
-    color: #ffffff;
-    font-size: 24px;
-}
-
-.field-staff-portal .portal-brand h2 {
-    color: #ffffff;
-}
-
-.field-staff-portal .portal-brand p {
-    color: #d5e2f0 !important;
-}
-
-/* Logout button */
-.field-staff-portal .portal-logout-btn {
-    padding: 9px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 8px;
-    color: #ffffff;
-    background: transparent;
-}
-
-.field-staff-portal .portal-logout-btn:hover {
-    background-color: #ffffff;
-    color: #142b4a;
-}
-
-/* Horizontal navigation */
-.field-staff-portal .portal-horizontal-nav {
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    flex-wrap: nowrap;
     gap: 12px;
-    width: 100%;
-    margin-bottom: 24px;
-    padding: 10px 0;
-    background: transparent;
-    box-shadow: none;
+    flex-wrap: wrap;
 }
 
-.field-staff-portal .portal-horizontal-link {
-    flex: 1;
-    justify-content: center;
-    text-align: center;
-}
-
-.field-staff-portal .portal-horizontal-link {
-    display: inline-flex;
+.portal-navigation-links {
+    display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 11px 18px;
-    border: none;
-    border-radius: 9px;
-    color: #d5e2f0;
-    background: transparent;
-    font-weight: 500;
-    transition: all 0.2s ease;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
 }
 
-.field-staff-portal .portal-horizontal-link:hover {
-    color: #ffffff;
-    background-color: rgba(255, 255, 255, 0.1);
+.portal-nav-logout {
+    margin-left: 0;
+    flex-shrink: 0;
 }
 
-.field-staff-portal .portal-horizontal-link.active {
-    color: #ffffff;
-    background-color: #0d9488;
+
+/* =========================================
+   CITIZEN PORTAL - WELCOME IMAGE
+========================================= */
+
+.citizen-welcome-image-container {
+    flex: 0 0 34%;
+    max-width: 34%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 12px;
 }
 
-/* Main content */
-.field-staff-portal .portal-main {
+.citizen-welcome-image {
+    display: block;
     width: 100%;
-    min-height: calc(100vh - 180px);
-    padding: 25px;
-    background-color: #f1f5f9;
-    border-radius: 14px;
+    height: 100%;
+    max-height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
-/* Mobile responsiveness */
+
+/* Responsive layout for smaller screens */
 @media (max-width: 768px) {
-    .field-staff-portal.container {
-        padding: 16px;
+
+    .portal-horizontal-nav {
+        justify-content: flex-start;
     }
 
-    .field-staff-portal .portal-header {
-        align-items: flex-start;
-        flex-direction: column;
+    .portal-navigation-links {
+        justify-content: flex-start;
+        margin-left: 0;
+        flex-wrap: wrap;
     }
 
-    .field-staff-portal .portal-horizontal-nav {
-        gap: 6px;
+    .citizen-welcome-image-container {
+        flex: 0 0 100%;
+        max-width: 100%;
+        height: 180px;
     }
 
-    .field-staff-portal .portal-horizontal-link {
-        padding: 10px 12px;
-        font-size: 14px;
-    }
-
-    .field-staff-portal .portal-main {
-        padding: 16px;
+    .citizen-welcome-image {
+        max-height: 180px;
     }
 }
 
-
-/* ========================================
-   CITIZEN DASHBOARD WELCOME BANNER
-======================================== */
-
-.citizen-portal .citizen-welcome-banner {
+/* Citizen dashboard welcome banner */
+.citizen-welcome-banner {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 32px;
-    width: 100%;
-    min-height: 300px;
-    padding: 30px 32px;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
+    gap: 24px;
 }
 
-/* Left section: Dashboard introduction and welcome text */
-.citizen-portal .citizen-welcome-content {
-    flex: 1 1 55%;
+.citizen-welcome-content {
+    flex: 1;
     min-width: 0;
 }
 
-.citizen-portal .citizen-welcome-content h2 {
-    color: #17324d;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 8px;
+.citizen-welcome-image-container {
+    flex: 0 0 34%;
+    max-width: 34%;
+    height: 220px;
+    overflow: hidden;
+    border-radius: 12px;
 }
 
-.citizen-portal .citizen-dashboard-intro {
-    color: #64748b;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 24px;
+.citizen-welcome-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
+@media (max-width: 768px) {
+    .citizen-welcome-banner {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .citizen-welcome-image-container {
+        flex: 0 0 auto;
+        max-width: 100%;
+        width: 100%;
+        height: 180px;
+    }
+}
+
+/* =========================================
+   CITIZEN WELCOME BANNER
+   Full background image with dark overlay
+========================================= */
+
+.citizen-portal .citizen-welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 320px;
+    padding: 40px 48px;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(20, 36, 58, 0.92) 0%,
+            rgba(20, 36, 58, 0.72) 55%,
+            rgba(20, 36, 58, 0.25) 100%
+        ),
+        url('/community-banner.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 12px;
+}
+
+.citizen-portal .citizen-welcome-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    max-width: 760px;
+}
+
+.citizen-portal .citizen-welcome-content h2,
 .citizen-portal .citizen-welcome-content h3 {
-    color: #17324d;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+    color: #ffffff !important;
 }
 
+.citizen-portal .citizen-dashboard-intro,
+.citizen-portal .citizen-welcome-description,
+.citizen-portal .citizen-welcome-label {
+    color: #f1f5f9 !important;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .citizen-portal .citizen-welcome-banner {
+        min-height: 280px;
+        padding: 28px 24px;
+        background-position: center;
+    }
+}
+
+/* =========================================
+   FIELD STAFF WELCOME BANNER
+   Background image with dark overlay
+========================================= */
+
+.field-staff-portal .staff-welcome-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 200px;
+    padding: 24px 40px;
+    overflow: hidden;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(20, 36, 58, 0.93) 0%,
+            rgba(20, 36, 58, 0.78) 55%,
+            rgba(20, 36, 58, 0.35) 100%
+        ),
+        url('/field-workers.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 12px;
+}
+
+.field-staff-portal .staff-welcome-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    max-width: 800px;
+}
+
+.field-staff-portal .staff-welcome-content h2,
+.field-staff-portal .staff-welcome-content h3 {
+    color: #ffffff !important;
+}
+
+.field-staff-portal .staff-dashboard-intro,
+.field-staff-portal .staff-welcome-description,
+.field-staff-portal .staff-welcome-label,
+.field-staff-portal .staff-welcome-motto {
+    color: #f1f5f9 !important;
+}
+
+.field-staff-portal .staff-welcome-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.field-staff-portal .staff-welcome-motto {
+    margin-bottom: 0;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .field-staff-portal .staff-welcome-banner {
+        min-height: 180px;
+        padding: 22px 20px;
+        background-position: center;
+    }
+}
+
+
+/* Citizen dashboard header - soft grey theme */
+.citizen-portal .portal-header {
+    background: #F1F5F9 !important;
+    color: #14243A !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(20, 36, 58, 0.05);
+}
+
+.citizen-portal .portal-brand h2 {
+    color: #14243A !important;
+}
+
+.citizen-portal .portal-brand p {
+    color: #64748B !important;
+}
+
+.citizen-portal .portal-brand-icon {
+    background: #0F9D8A !important;
+    color: #FFFFFF !important;
+}
+
+
+/* Citizen dashboard welcome section */
+.citizen-portal .citizen-welcome-banner {
+    display: block;
+    min-height: auto;
+    padding: 30px;
+    background: #F1F5F9 !important;
+    background-image: none !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(20, 36, 58, 0.05);
+}
+
+.citizen-portal .citizen-welcome-content {
+    max-width: none;
+    width: 100%;
+}
+
+.citizen-portal .citizen-welcome-content h2,
+.citizen-portal .citizen-welcome-content h3 {
+    color: #14243A !important;
+}
+
+.citizen-portal .citizen-dashboard-intro,
 .citizen-portal .citizen-welcome-description {
-    color: #64748b;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 18px;
-    max-width: 560px;
+    color: #64748B !important;
 }
 
 .citizen-portal .citizen-welcome-label {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 20px;
-    background: #e0f2fe;
-    color: #075985;
-    font-size: 0.85rem;
-    font-weight: 600;
+    color: #0F766E !important;
 }
 
-/* Right section: Larger community photograph */
-.citizen-portal .citizen-welcome-image-container {
-    flex: 0 0 45%;
-    max-width: 500px;
-    height: 260px;
-    overflow: hidden;
-    border-radius: 12px;
+/* Citizen portal top header */
+.citizen-portal .portal-header {
+    background: #F1F5F9 !important;
+    background-image: none !important;
+    color: #14243A !important;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(20, 36, 58, 0.05);
 }
 
-.citizen-portal .citizen-welcome-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+.citizen-portal .portal-brand h2 {
+    color: #14243A !important;
 }
 
-/* Tablet responsiveness */
-@media (max-width: 768px) {
-    .citizen-portal .citizen-welcome-banner {
-        gap: 20px;
-        padding: 22px;
-        min-height: 260px;
-    }
-
-    .citizen-portal .citizen-welcome-image-container {
-        flex-basis: 40%;
-        height: 210px;
-    }
-
-    .citizen-portal .citizen-welcome-content h2 {
-        font-size: 1.5rem;
-    }
-
-    .citizen-portal .citizen-welcome-content h3 {
-        font-size: 1.25rem;
-    }
+.citizen-portal .portal-brand p {
+    color: #64748B !important;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 576px) {
-    .citizen-portal .citizen-welcome-banner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 18px;
-        padding: 18px;
-        min-height: auto;
-    }
-
-    .citizen-portal .citizen-welcome-content h2 {
-        font-size: 1.4rem;
-    }
-
-    .citizen-portal .citizen-welcome-content h3 {
-        font-size: 1.2rem;
-    }
-
-    .citizen-portal .citizen-welcome-image-container {
-        flex: auto;
-        width: 100%;
-        max-width: 100%;
-        height: 190px;
-    }
+.citizen-portal .portal-brand-icon {
+    background: #0F766E !important;
+    color: #FFFFFF !important;
 }
 
-
-
-/* ========================================
-   FIELD STAFF DASHBOARD WELCOME BANNER
-======================================== */
-
-.field-staff-portal .staff-welcome-banner {
+/* Citizen portal: full-width grey header */
+.citizen-portal .portal-header {
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
     width: 100%;
-    min-height: 300px;
-    padding: 30px 32px;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.08);
-}
+    min-height: 140px;
+    padding: 30px 35px;
+    margin: 0 0 20px 0;
+    box-sizing: border-box;
 
-/* Left column: Dashboard introduction and welcome text */
-.field-staff-portal .staff-welcome-content {
-    flex: 1 1 55%;
-    min-width: 0;
-}
+    background-color: #F1F5F9 !important;
+    background-image: none !important;
 
-.field-staff-portal .staff-welcome-content h2 {
-    color: #17324d;
-    font-size: 1.8rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-}
-
-.field-staff-portal .staff-dashboard-intro {
-    color: #64748b;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    margin-bottom: 24px;
-}
-
-.field-staff-portal .staff-welcome-content h3 {
-    color: #17324d;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.field-staff-portal .staff-welcome-description {
-    color: #64748b;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin-bottom: 18px;
-    max-width: 560px;
-}
-
-/* Field Staff workspace label */
-.field-staff-portal .staff-welcome-label {
-    display: inline-block;
-    padding: 7px 14px;
-    border-radius: 20px;
-    background: #ccfbf1;
-    color: #0f766e;
-    font-size: 0.85rem;
-    font-weight: 600;
-}
-
-/* Right column: Larger community fieldwork photograph */
-.field-staff-portal .staff-welcome-image-container {
-    flex: 0 0 45%;
-    max-width: 500px;
-    height: 260px;
-    overflow: hidden;
+    border: none !important;
     border-radius: 12px;
+    box-shadow: none !important;
 }
 
-.field-staff-portal .staff-welcome-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
+/* Header title */
+.citizen-portal .portal-brand h2 {
+    color: #14243A !important;
 }
 
-/* Tablet responsiveness */
-@media (max-width: 768px) {
-    .field-staff-portal .staff-welcome-banner {
-        gap: 20px;
-        padding: 22px;
-        min-height: 260px;
-    }
-
-    .field-staff-portal .staff-welcome-image-container {
-        flex-basis: 40%;
-        height: 210px;
-    }
-
-    .field-staff-portal .staff-welcome-content h2 {
-        font-size: 1.5rem;
-    }
-
-    .field-staff-portal .staff-welcome-content h3 {
-        font-size: 1.25rem;
-    }
+/* Welcome message */
+.citizen-portal .portal-brand p {
+    color: #64748B !important;
 }
 
-/* Mobile responsiveness */
-@media (max-width: 576px) {
-    .field-staff-portal .staff-welcome-banner {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 18px;
-        padding: 18px;
-        min-height: auto;
-    }
+/* FINAL FIX - Solid Navy Nav */
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    background-color: #14243A !important;
+    background-image: none !important;
+    border: none !important;
+    opacity: 1 !important;
+}
 
-    .field-staff-portal .staff-welcome-content h2 {
-        font-size: 1.4rem;
-    }
+.citizen-portal .portal-horizontal-link,
+.field-staff-portal .portal-horizontal-link {
+    color: #C2CEDB !important;
+}
 
-    .field-staff-portal .staff-welcome-content h3 {
-        font-size: 1.2rem;
-    }
+.citizen-portal .portal-horizontal-link.active,
+.field-staff-portal .portal-horizontal-link.active {
+    background-color: #FFFFFF !important;
+    color: #14243A !important;
+    border-color: transparent !important;
+}
 
-    .field-staff-portal .staff-welcome-image-container {
-        flex: auto;
-        width: 100%;
-        max-width: 100%;
-        height: 190px;
-    }
+/* MtaaSmart AI header + Nav in GREY */
+.citizen-portal .portal-header,
+.field-staff-portal .portal-header {
+    background: #F1F5F9 !important;
+    background-image: none !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.citizen-portal .portal-brand h2,
+.field-staff-portal .portal-brand h2 {
+    color: #14243A !important;
+}
+
+.citizen-portal .portal-brand p,
+.field-staff-portal .portal-brand p {
+    color: #64748B !important;
+}
+
+/* Nav bar - same grey */
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    background-color: #F1F5F9 !important;
+    background-image: none !important;
+    border: 1px solid #E2E8F0 !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Nav buttons - grey */
+.citizen-portal .portal-horizontal-link,
+.field-staff-portal .portal-horizontal-link {
+    background-color: #E2E8F0 !important;
+    color: #14243A !important;
+    border: none !important;
+}
+
+/* Active button - darker grey so it stands out */
+.citizen-portal .portal-horizontal-link.active,
+.field-staff-portal .portal-horizontal-link.active {
+    background-color: #14243A !important;
+    color: #FFFFFF !important;
+}
+
+.citizen-portal .portal-horizontal-link.active i,
+.field-staff-portal .portal-horizontal-link.active i {
+    color: #FFFFFF !important;
+}
+
+/* MtaaSmart AI header + Nav in DARK GREY */
+.citizen-portal .portal-header,
+.field-staff-portal .portal-header {
+    background: #334155 !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+}
+
+.citizen-portal .portal-brand h2,
+.field-staff-portal .portal-brand h2 {
+    color: #FFFFFF !important;
+}
+
+.citizen-portal .portal-brand p,
+.field-staff-portal .portal-brand p {
+    color: #CBD5E1 !important;
+}
+
+.citizen-portal .portal-brand-icon,
+.field-staff-portal .portal-brand-icon {
+    background: #0F9D8A !important;
+    color: #FFFFFF !important;
+}
+
+/* Nav bar - same dark grey */
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    background-color: #334155 !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+}
+
+/* Nav buttons - slightly lighter grey */
+.citizen-portal .portal-horizontal-link,
+.field-staff-portal .portal-horizontal-link {
+    background-color: #475569 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.citizen-portal .portal-horizontal-link i,
+.field-staff-portal .portal-horizontal-link i {
+    color: #FFFFFF !important;
+}
+
+/* Active button - white so it pops */
+.citizen-portal .portal-horizontal-link.active,
+.field-staff-portal .portal-horizontal-link.active {
+    background-color: #FFFFFF !important;
+    color: #334155 !important;
+}
+
+.citizen-portal .portal-horizontal-link.active i,
+.field-staff-portal .portal-horizontal-link.active i {
+    color: #334155 !important;
+}
+
+/* REMOVE SPACE BETWEEN HEADER AND NAV - JOIN THEM */
+.citizen-portal .portal-header,
+.field-staff-portal .portal-header {
+    margin-bottom: 0 !important;
+    padding-bottom: 20px !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    margin-top: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+}
+
+/* Remove any gap from the wrapper */
+.citizen-portal,
+.field-staff-portal {
+    gap: 0 !important;
+}
+
+/* MOVE NAV BUTTONS UP A LITTLE */
+.citizen-portal .portal-horizontal-nav,
+.field-staff-portal .portal-horizontal-nav {
+    padding-top: 4px !important;
+    padding-bottom: 12px !important;
+}
+
+.citizen-portal .portal-horizontal-link,
+.field-staff-portal .portal-horizontal-link {
+    margin-top: -6px !important;
+    transform: translateY(-4px);
+}
+
+/* LOGOUT BUTTON - MOVE UP TO MTAASMART LINE */
+.citizen-portal,
+.field-staff-portal {
+    position: relative !important;
+}
+
+.citizen-portal .portal-nav-logout,
+.field-staff-portal .portal-nav-logout,
+.citizen-portal .portal-logout-btn,
+.field-staff-portal .portal-logout-btn {
+    position: absolute !important;
+    top: 32px !important;
+    right: 28px !important;
+    margin: 0 !important;
+    z-index: 10;
+}
+
+/* LOGOUT - MOVE IT DOWN A LITTLE */
+.citizen-portal .portal-nav-logout,
+.field-staff-portal .portal-nav-logout,
+.citizen-portal .portal-logout-btn,
+.field-staff-portal .portal-logout-btn {
+    top: 62px !important;
+}
+
+/* LOGOUT BUTTON - RED */
+.citizen-portal .portal-nav-logout,
+.field-staff-portal .portal-nav-logout,
+.citizen-portal .portal-logout-btn,
+.field-staff-portal .portal-logout-btn {
+    background-color: #DC3545 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+/* LOGOUT BUTTON - DARK RED */
+.citizen-portal .portal-nav-logout,
+.field-staff-portal .portal-nav-logout,
+.citizen-portal .portal-logout-btn,
+.field-staff-portal .portal-logout-btn {
+    background-color: #991B1B !important;
+    color: #FFFFFF !important;
+    border: none !important;
+}
+
+.portal-logout-btn {
+    padding-left: 14px !important;
 }

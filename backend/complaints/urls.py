@@ -5,13 +5,8 @@ from .views import (
     ComplaintListCreateView,
     ComplaintDetailView,
     ComplaintStatusUpdateView,
-)
-
-from .views import (
-    ComplaintListCreateView,
-    ComplaintDetailView,
-    ComplaintStatusUpdateView,
     ComplaintAdminNoteView,
+    CommunityHotspotAnalysisView,
 )
 
 # Defines the API endpoints for complaint operations.
@@ -43,4 +38,12 @@ urlpatterns = [
         ComplaintAdminNoteView.as_view(),
         name='complaint-admin-note'
     ),
+
+    # Provides AI-powered community hotspot analysis.
+
+path(
+    'hotspots/',
+    CommunityHotspotAnalysisView.as_view(),
+    name='community-hotspot-analysis'
+),
 ]

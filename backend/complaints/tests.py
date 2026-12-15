@@ -1,3 +1,5 @@
+from rest_framework.test import APIClient
+from django.urls import reverse
 
 from django.test import TestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -10,6 +12,16 @@ from complaints.services import (
     submit_complaint,
     change_complaint_status
 )
+
+# Import hotspot analysis functions for automated testing.
+from complaints.hotspot_services.hotspot_detection import (
+    calculate_distance_km,
+    detect_geographical_hotspots,
+    detect_recurring_locations,
+    analyse_community_hotspots,
+    find_nearby_unresolved_complaints,
+)
+
 from assignments.models import Assignment
 from departments.models import Department
 from notifications.models import Notification
@@ -2106,3 +2118,456 @@ class ImageRecognitionTests(TestCase):
 
         # Confirm that the score margin exceeds the threshold.
         self.assertGreater(result["score_margin"], 0.10)
+
+
+class HotspotAnalysisTests(TestCase):
+    """
+    Automated tests for the AI-powered community
+    hotspot analysis service.
+    """
+
+    def setUp(self):
+        # Create a citizen account to report test complaints.
+        self.citizen = User.objects.create_user(
+            username='hotspot_test_citizen',
+            email='hotspot_test@example.com',
+            password='TestPassword123!',
+            role='CITIZEN'
+        )
+
+    def create_complaint(
+        self,
+        title,
+        location,
+        status=Complaint.Status.SUBMITTED,
+        category=Complaint.Category.WATER,
+        latitude=None,
+        longitude=None
+    ):
+        """
+        Reusable helper for creating test complaints.
+        """
+
+        return Complaint.objects.create(
+            title=title,
+            description=f'Test description for {title}',
+            location=location,
+            reported_by=self.citizen,
+            status=status,
+            category=category,
+            latitude=latitude,
+            longitude=longitude
+        )
+
+    def test_summary_counts_resolved_and_closed_but_not_rejected(self):
+        """
+        Confirm that only RESOLVED and CLOSED complaints
+        are counted as resolved.
+        """
+
+        # Create complaints with different statuses.
+        self.create_complaint(
+            title='Resolved water issue',
+            location='Location A',
+            status=Complaint.Status.RESOLVED
+        )
+
+        self.create_complaint(
+            title='Closed drainage issue',
+            location='Location B',
+            status=Complaint.Status.CLOSED
+        )
+
+        self.create_complaint(
+            title='Rejected road issue',
+            location='Location C',
+            status=Complaint.Status.REJECTED
+        )
+
+        self.create_complaint(
+            title='New water issue',
+            location='Location D',
+            status=Complaint.Status.SUBMITTED
+        )
+
+        # Run the community hotspot analysis.
+        result = analyse_community_hotspots()
+
+        # Verify the summary counts.
+        self.assertEqual(result['summary']['total_complaints'], 4)
+        self.assertEqual(
+            result['summary']['resolved_or_closed_complaints'],
+            2
+        )
+        self.assertEqual(
+            result['summary']['unresolved_complaints'],
+            1
+        )
+
+    def test_summary_counts_only_valid_gps_coordinates(self):
+        """
+        Confirm that GPS coverage excludes missing or invalid
+        coordinate pairs.
+        """
+
+        # Create a complaint with valid GPS coordinates.
+        self.create_complaint(
+            title='Valid GPS complaint',
+            location='Location A',
+            latitude=Decimal('-1.286389'),
+            longitude=Decimal('36.817223')
+        )
+
+        # Create a complaint without GPS coordinates.
+        self.create_complaint(
+            title='Missing GPS complaint',
+            location='Location B'
+        )
+
+        # Create a complaint with an invalid latitude.
+        self.create_complaint(
+            title='Invalid latitude complaint',
+            location='Location C',
+            latitude=Decimal('91.000000'),
+            longitude=Decimal('36.817223')
+        )
+
+        # Create a complaint with an invalid longitude.
+        self.create_complaint(
+            title='Invalid longitude complaint',
+            location='Location D',
+            latitude=Decimal('-1.286389'),
+            longitude=Decimal('181.000000')
+        )
+
+        # Run the community hotspot analysis.
+        result = analyse_community_hotspots()
+
+        # Only one of the four complaints has valid GPS coordinates.
+        self.assertEqual(
+            result['summary']['gps_enabled_complaints'],
+            1
+        )
+        self.assertEqual(
+            result['summary']['missing_gps_complaints'],
+            3
+        )
+        self.assertEqual(
+            result['summary']['gps_coverage_percentage'],
+            25.0
+        )
+
+
+    def test_geographical_cluster_requires_three_nearby_reports(self):
+        """
+        Confirm that three nearby GPS reports are grouped
+        into one geographical hotspot.
+        """
+
+        # Create three complaints within 0.5 km of each other.
+        self.create_complaint(
+            title='Water leakage report 1',
+            location='Location A',
+            latitude=Decimal('-1.286389'),
+            longitude=Decimal('36.817223')
+        )
+
+        self.create_complaint(
+            title='Water leakage report 2',
+            location='Location B',
+            latitude=Decimal('-1.286400'),
+            longitude=Decimal('36.817230')
+        )
+
+        self.create_complaint(
+            title='Water leakage report 3',
+            location='Location C',
+            latitude=Decimal('-1.286410'),
+            longitude=Decimal('36.817240')
+        )
+
+        # Run geographical hotspot detection.
+        result = detect_geographical_hotspots()
+
+        # Confirm that one geographical cluster was detected.
+        self.assertEqual(len(result['hotspots']), 1)
+
+        # Confirm that the cluster contains all three reports.
+        self.assertEqual(
+            result['hotspots'][0]['total_complaints'],
+            3
+        )
+
+
+    def test_recurring_location_normalizes_case_and_whitespace(self):
+        """
+        Confirm that location descriptions with different
+        capitalization and whitespace are grouped together.
+        """
+
+        # Create two reports describing the same location differently.
+        self.create_complaint(
+            title='Water leakage report',
+            location='  Obama Estate, Nairobi  ',
+            status=Complaint.Status.SUBMITTED
+        )
+
+        self.create_complaint(
+            title='Broken water pipe report',
+            location='obama estate, nairobi',
+            status=Complaint.Status.CLOSED
+        )
+
+        # Create another report at a different location.
+        self.create_complaint(
+            title='Blocked drainage report',
+            location='Kasarani, Nairobi'
+        )
+
+        # Run recurring location detection.
+        result = detect_recurring_locations()
+
+        # Confirm that only one recurring location was identified.
+        self.assertEqual(len(result), 1)
+
+        # Confirm that both matching reports were grouped together.
+        self.assertEqual(result[0]['total_complaints'], 2)
+
+        # Confirm that one report is unresolved.
+        self.assertEqual(result[0]['unresolved_complaints'], 1)
+
+        # Confirm that CLOSED is counted as resolved.
+        self.assertEqual(result[0]['resolved_or_closed_complaints'], 1)
+
+
+    def test_calculate_distance_km(self):
+        """
+        Confirm that the Haversine formula calculates
+        geographical distance correctly.
+        """
+
+        # Distance between the same coordinates should be zero.
+        same_location_distance = calculate_distance_km(
+            0, 0, 0, 0
+        )
+
+        self.assertAlmostEqual(
+            same_location_distance,
+            0,
+            places=5
+        )
+
+        # One degree of longitude at the equator is approximately
+        # 111.195 kilometres.
+        known_distance = calculate_distance_km(
+            0, 0, 0, 1
+        )
+
+        self.assertAlmostEqual(
+            known_distance,
+            111.195,
+            delta=0.1
+        )
+
+
+
+    def test_nearby_unresolved_complaints_filters_ineligible_reports(self):
+        """
+        Confirm that nearby analysis returns only valid, unassigned
+        unresolved complaints within the 5 km search radius.
+        """
+
+        # Create an administrator who will create assignments.
+        admin = User.objects.create_user(
+            username='hotspot_test_admin',
+            email='hotspot_admin@example.com',
+            password='TestPassword123!',
+            role='ADMIN'
+        )
+
+        # Create two field staff members.
+        field_staff = User.objects.create_user(
+            username='hotspot_test_staff',
+            email='hotspot_staff@example.com',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        another_staff = User.objects.create_user(
+            username='hotspot_test_staff_2',
+            email='hotspot_staff_2@example.com',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        # Create a department for the assignments.
+        department = Department.objects.create(
+            department_type=Department.DepartmentType.WATER,
+            name='Hotspot Test Water Department'
+        )
+
+        # Create the field staff member's active assignment
+        # with valid GPS coordinates.
+        assigned_complaint = self.create_complaint(
+            title='Staff assigned water complaint',
+            location='Location A',
+            status=Complaint.Status.IN_PROGRESS,
+            latitude=Decimal('-1.286389'),
+            longitude=Decimal('36.817223')
+        )
+
+        Assignment.objects.create(
+            complaint=assigned_complaint,
+            department=department,
+            assigned_to=field_staff,
+            assigned_by=admin,
+            status=Assignment.Status.ACTIVE
+        )
+
+        # Create an unassigned unresolved complaint within 5 km.
+        nearby_complaint = self.create_complaint(
+            title='Nearby unassigned water complaint',
+            location='Location B',
+            status=Complaint.Status.SUBMITTED,
+            latitude=Decimal('-1.290000'),
+            longitude=Decimal('36.820000')
+        )
+
+        # Create another nearby complaint that is already assigned.
+        already_assigned = self.create_complaint(
+            title='Already assigned nearby complaint',
+            location='Location C',
+            status=Complaint.Status.SUBMITTED,
+            latitude=Decimal('-1.291000'),
+            longitude=Decimal('36.821000')
+        )
+
+        Assignment.objects.create(
+            complaint=already_assigned,
+            department=department,
+            assigned_to=another_staff,
+            assigned_by=admin,
+            status=Assignment.Status.ACTIVE
+        )
+
+        # Create an unresolved complaint outside the 5 km radius.
+        far_complaint = self.create_complaint(
+            title='Far away water complaint',
+            location='Location D',
+            status=Complaint.Status.SUBMITTED,
+            latitude=Decimal('-1.400000'),
+            longitude=Decimal('36.900000')
+        )
+
+        # Create a complaint with invalid GPS coordinates.
+        invalid_complaint = self.create_complaint(
+            title='Invalid GPS water complaint',
+            location='Location E',
+            status=Complaint.Status.SUBMITTED,
+            latitude=Decimal('91.000000'),
+            longitude=Decimal('36.817223')
+        )
+
+        # Find nearby unresolved complaints using this staff member's
+        # active assignments as the reference locations.
+        active_assignments = Assignment.objects.filter(
+            assigned_to=field_staff,
+            status=Assignment.Status.ACTIVE
+        )
+
+        result = find_nearby_unresolved_complaints(
+            active_assignments
+        )
+
+        # Confirm that a valid reference location was found.
+        self.assertTrue(result['reference_locations_available'])
+
+        # Only the nearby, unassigned complaint should be returned.
+        self.assertEqual(len(result['nearby_complaints']), 1)
+
+        self.assertEqual(
+            result['nearby_complaints'][0]['title'],
+            nearby_complaint.title
+        )
+
+class HotspotAnalysisAPITests(TestCase):
+    """
+    Automated tests for hotspot API authentication
+    and role-based access permissions.
+    """
+
+    def setUp(self):
+        # Create an API client for sending HTTP requests.
+        self.client = APIClient(HTTP_HOST='localhost')
+
+        # Create an administrator.
+        self.admin = User.objects.create_user(
+            username='hotspot_api_admin',
+            email='hotspot_api_admin@example.com',
+            password='TestPassword123!',
+            role='ADMIN'
+        )
+
+        # Create a field staff member.
+        self.field_staff = User.objects.create_user(
+            username='hotspot_api_staff',
+            email='hotspot_api_staff@example.com',
+            password='TestPassword123!',
+            role='FIELD_STAFF'
+        )
+
+        # Create a citizen.
+        self.citizen = User.objects.create_user(
+            username='hotspot_api_citizen',
+            email='hotspot_api_citizen@example.com',
+            password='TestPassword123!',
+            role='CITIZEN'
+        )
+
+        # Define the hotspot API endpoint.
+        self.url = reverse('community-hotspot-analysis')
+
+    def test_admin_can_access_hotspot_analysis(self):
+        """Administrators should receive community-wide analysis."""
+
+        self.client.force_authenticate(user=self.admin)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn('summary', response.data)
+        self.assertIn('geographical_analysis', response.data)
+        self.assertIn('recurring_locations', response.data)
+
+    def test_field_staff_can_access_restricted_hotspot_analysis(self):
+        """Field staff should receive their permitted hotspot analysis."""
+
+        self.client.force_authenticate(user=self.field_staff)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+
+        self.assertIn('summary', response.data)
+        self.assertIn('geographical_analysis', response.data)
+        self.assertIn('recurring_locations', response.data)
+        self.assertIn('nearby_unresolved_reports', response.data)
+
+    def test_citizen_cannot_access_hotspot_analysis(self):
+        """Citizens should be denied access to hotspot analysis."""
+
+        self.client.force_authenticate(user=self.citizen)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 403)
+
+    def test_unauthenticated_user_cannot_access_hotspot_analysis(self):
+        """Unauthenticated users should be denied access."""
+
+        self.client.force_authenticate(user=None)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 401)

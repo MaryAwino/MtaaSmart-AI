@@ -30,6 +30,9 @@ import UsersPage from './components/UsersPage'
 // Import the administrator Reports dashboard.
 import ReportsPage from './components/ReportsPage'
 
+// Import the administrator community hotspot analysis page.
+import HotspotAnalysisPage from './components/HotspotAnalysisPage'
+
 // Import the citizen portal for complaint submission and tracking.
 import CitizenPortal from './components/CitizenPortal'
 
@@ -134,6 +137,15 @@ function Sidebar({ currentPage, onNavigate }) {
             onClick={() => onNavigate('reports')}
           >
             ▥ Reports
+          </button>
+
+          {/* Navigate to the community hotspot analysis page. */}
+          <button
+            type="button"
+            className={`nav-link text-start ${currentPage === 'hotspots' ? 'active' : ''}`}
+            onClick={() => onNavigate('hotspots')}
+          >
+            ◎ Hotspot Analysis
           </button>
 
         </nav>
@@ -1454,6 +1466,9 @@ function App() {
 
         {/* Display the Reports dashboard when Reports is selected. */}
         {currentPage === 'reports' && <ReportsPage />}
+
+        {/* Display community hotspot analysis for administrators. */}
+        {currentPage === 'hotspots' && <HotspotAnalysisPage />}
       </div>
     </div>
   )

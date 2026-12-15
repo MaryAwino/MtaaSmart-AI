@@ -11,6 +11,14 @@ from .serializers import ComplaintSerializer
 from .services import submit_complaint, change_complaint_status
 # Support JSON requests and uploaded image files.
 from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
+# Import the assignment model for field-staff access filtering.
+from assignments.models import Assignment
+
+# Import community hotspot analysis and nearby complaint detection.
+from .hotspot_services.hotspot_detection import (
+    analyse_community_hotspots,
+    find_nearby_unresolved_complaints
+)
 
 class ComplaintListCreateView(generics.ListCreateAPIView):
     """
@@ -216,5 +224,76 @@ class ComplaintAdminNoteView(APIView):
 
         return Response(
             ComplaintSerializer(complaint).data,
+            status=status.HTTP_200_OK
+        )
+
+
+class CommunityHotspotAnalysisView(APIView):
+    """
+    Provides community hotspot analysis to administrators
+    and restricted hotspot analysis to field staff.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        """
+        Provide full hotspot analysis to administrators
+        and restricted analysis to field staff.
+        """
+
+        user = request.user
+
+        # Administrators can analyse all community complaints.
+        if user.role == 'ADMIN':
+            complaints = Complaint.objects.all()
+            analysis = analyse_community_hotspots(complaints)
+
+        # Field staff receive analysis based on their own active assignments.
+        elif user.role == 'FIELD_STAFF':
+            # Retrieve only assignments belonging to the logged-in staff member.
+            active_assignments = Assignment.objects.filter(
+                assigned_to=user,
+                status=Assignment.Status.ACTIVE
+            ).select_related('complaint')
+
+            # Retrieve complaints linked to the staff member's active assignments.
+            assigned_complaints = Complaint.objects.filter(
+                assignments__in=active_assignments
+            ).distinct()
+
+            # Analyse the staff member's assigned work for geographical hotspots.
+            analysis = analyse_community_hotspots(assigned_complaints)
+
+            # Analyse all community complaints separately to identify recurring locations.
+            # This provides community awareness without exposing private assignment details.
+            community_analysis = analyse_community_hotspots(
+                Complaint.objects.all()
+            )
+
+            # Replace recurring locations with the community-wide results.
+            analysis['recurring_locations'] = community_analysis['recurring_locations']
+
+            # Find nearby unresolved complaints as a separate read-only result.
+            nearby_analysis = find_nearby_unresolved_complaints(
+                active_assignments
+            )
+
+            # Add nearby complaint information to the API response.
+            analysis['nearby_unresolved_reports'] = nearby_analysis
+
+        # Citizens cannot access staff or administrator hotspot analysis.
+        else:
+            return Response(
+                {
+                    'detail': (
+                        'You are not authorised to access community hotspot analysis.'
+                    )
+                },
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        return Response(
+            analysis,
             status=status.HTTP_200_OK
         )

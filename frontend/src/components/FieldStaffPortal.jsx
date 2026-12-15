@@ -2,6 +2,8 @@
 import { useState, useEffect } from 'react'
 import api from '../api/axios'
 import NotificationsPage from './NotificationsPage'
+import FieldStaffHotspotsPage from './FieldStaffHotspotsPage'
+import './FieldStaffPortal.css';
 
 // Separate workspace for authenticated field staff.
 function FieldStaffPortal({ user, onLogout }) {
@@ -282,6 +284,16 @@ function FieldStaffPortal({ user, onLogout }) {
                     <span>Notifications</span>
                 </button>
 
+                {/* Community Hotspots */}
+                <button
+                    type="button"
+                    className={`portal-horizontal-link ${currentPage === 'hotspots' ? 'active' : ''}`}
+                    onClick={() => setCurrentPage('hotspots')}
+                >
+                    <i className="bi bi-geo-alt"></i>
+                    <span>Community Hotspots</span>
+                </button>
+
             </nav>
 
 
@@ -294,121 +306,101 @@ function FieldStaffPortal({ user, onLogout }) {
                 {currentPage === 'dashboard' && (
                     <>
 
-
                         {/* Field Staff dashboard welcome section */}
-                        <div className="staff-welcome-banner mb-4">
+                        <div className="staff-welcome-content">
 
-                            {/* LEFT COLUMN: Dashboard introduction and welcome text */}
-                            <div className="staff-welcome-content">
+                            <span className="staff-welcome-label">
+                                FIELD STAFF WORKSPACE
+                            </span>
 
-                                <h2>My Dashboard</h2>
+                            <h2>My Dashboard</h2>
 
-                                <p className="staff-dashboard-intro">
-                                    Welcome, {user.username}. Here's an overview of your assigned work.
-                                </p>
+                            <p className="staff-dashboard-intro">
+                                Welcome, {user.username}. Here's an overview of your assigned work.
+                            </p>
 
-                                <h3>Making a Difference on the Ground</h3>
+                            <h3>Every Action Makes a Difference</h3>
 
-                                <p className="staff-welcome-description">
-                                    Manage your assignments, update progress and help build better communities.
-                                </p>
+                            <p className="staff-welcome-description">
+                                Your dedication helps turn community challenges into real
+                                solutions. Every task completed brings us closer to safer,
+                                cleaner and better neighbourhoods.
+                            </p>
 
-                                <span className="staff-welcome-label">
-                                    Field Staff Workspace
-                                </span>
-
-                            </div>
-
-                            {/* RIGHT COLUMN: Community fieldwork photograph */}
-                            <div className="staff-welcome-image-container">
-                                <img
-                                    src="/field-workers.jpg"
-                                    alt="Community field workers"
-                                    className="staff-welcome-image"
-                                />
-                            </div>
+                            <p className="staff-welcome-motto">
+                                Together, We Build Better Communities.
+                            </p>
 
                         </div>
+
 
                         {/* Assignment statistics */}
                         <section className="row g-3 mb-4">
 
                             {/* Total assignments - soft blue */}
                             <div className="col-12 col-md-6 col-xl-3">
-                                <div
-                                    className="card border-0 shadow-sm h-100"
-                                    style={{ backgroundColor: '#e0f2fe', borderRadius: '12px' }}
-                                >
+                                <div className="card staff-stat-card staff-stat-total h-100">
                                     <div className="card-body d-flex align-items-center justify-content-between">
                                         <div>
-                                            <p className="small mb-1" style={{ color: '#0369a1' }}>
+                                            <p className="small mb-1 staff-stat-label">
                                                 Total Assignments
                                             </p>
-                                            <h3 className="fw-bold mb-0" style={{ color: '#075985' }}>
+                                            <h3 className="fw-bold mb-0 staff-stat-number">
                                                 {loading ? '...' : totalAssignments}
                                             </h3>
                                         </div>
-                                        <i className="bi bi-clipboard-data fs-2" style={{ color: '#0284c7' }}></i>
+                                        <i className="bi bi-clipboard-data fs-2 staff-stat-icon"></i>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Active assignments - soft amber */}
                             <div className="col-12 col-md-6 col-xl-3">
-                                <div
-                                    className="card border-0 shadow-sm h-100"
-                                    style={{ backgroundColor: '#fef3c7', borderRadius: '12px' }}
-                                >
+                                <div className="card staff-stat-card staff-stat-active h-100">
                                     <div className="card-body d-flex align-items-center justify-content-between">
                                         <div>
-                                            <p className="small mb-1" style={{ color: '#b45309' }}>
+                                            <p className="small mb-1 staff-stat-label">
                                                 Active Assignments
                                             </p>
-                                            <h3 className="fw-bold mb-0" style={{ color: '#92400e' }}>
+                                            <h3 className="fw-bold mb-0 staff-stat-number">
                                                 {loading ? '...' : activeAssignments}
                                             </h3>
                                         </div>
-                                        <i className="bi bi-clock-history fs-2" style={{ color: '#d97706' }}></i>
+                                        <i className="bi bi-clock-history fs-2 staff-stat-icon"></i>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Completed assignments - soft green */}
                             <div className="col-12 col-md-6 col-xl-3">
-                                <div
-                                    className="card border-0 shadow-sm h-100"
-                                    style={{ backgroundColor: '#dcfce7', borderRadius: '12px' }}
-                                >
+                                <div className="card staff-stat-card staff-stat-completed h-100">
                                     <div className="card-body d-flex align-items-center justify-content-between">
                                         <div>
-                                            <p className="small mb-1" style={{ color: '#15803d' }}>
+                                            <p className="small mb-1 staff-stat-label">
                                                 Completed Assignments
                                             </p>
-                                            <h3 className="fw-bold mb-0" style={{ color: '#166534' }}>
+                                            <h3 className="fw-bold mb-0 staff-stat-number">
                                                 {loading ? '...' : completedAssignments}
                                             </h3>
                                         </div>
-                                        <i className="bi bi-check-circle fs-2" style={{ color: '#16a34a' }}></i>
+                                        <i className="bi bi-check-circle fs-2 staff-stat-icon"></i>
                                     </div>
                                 </div>
                             </div>
 
                             {/* Cancelled assignments - soft rose */}
                             <div className="col-12 col-md-6 col-xl-3">
-                                <div
-                                    className="card border-0 shadow-sm h-100"
-                                    style={{ backgroundColor: '#ffe4e6', borderRadius: '12px' }}
-                                >
+                                <div className="card staff-stat-card staff-stat-cancelled h-100">
                                     <div className="card-body d-flex align-items-center justify-content-between">
                                         <div>
-                                            <p className="small mb-1" style={{ color: '#be123c' }}>
+                                           <p className="small mb-1 staff-stat-label">
                                                 Cancelled Assignments
                                             </p>
-                                            <h3 className="fw-bold mb-0" style={{ color: '#9f1239' }}>
+                                            <h3 className="fw-bold mb-0 staff-stat-number">
                                                 {loading ? '...' : cancelledAssignments}
                                             </h3>
                                         </div>
-                                        <i className="bi bi-x-circle fs-2" style={{ color: '#e11d48' }}></i>
+                                        <i className="bi bi-x-circle fs-2 staff-stat-icon"></i>
                                     </div>
                                 </div>
                             </div>
@@ -479,10 +471,7 @@ function FieldStaffPortal({ user, onLogout }) {
                                         <div className="col-12 col-lg-6" key={assignment.id}>
 
                                             {/* Individual active assignment card */}
-                                            <div
-                                                className="card border-0 shadow-sm h-100"
-                                                style={{ borderRadius: '12px', borderLeft: '4px solid #0f9d8a' }}
-                                            >
+                                            <div className="card border-0 shadow-sm h-100">
                                                 <div className="card-body p-4">
 
                                                     {/* Assignment title and active status */}
@@ -1100,6 +1089,11 @@ function FieldStaffPortal({ user, onLogout }) {
 
                 {currentPage === 'notifications' && (
                     <NotificationsPage />
+                )}
+
+                {/* Community Hotspots Page */}
+                {currentPage === 'hotspots' && (
+                    <FieldStaffHotspotsPage />
                 )}
             </section>
         </main>

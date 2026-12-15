@@ -1,0 +1,371 @@
+
+/* =========================================
+   MT AASMART AI - FIELD STAFF DASHBOARD
+   Dedicated dashboard styling
+========================================= */
+
+/* Main dashboard workspace */
+.field-staff-portal {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 24px;
+    color: #243247;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background-color: #F1F5F9;
+}
+
+/* Dashboard header */
+.field-staff-portal .portal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 26px;
+    margin-bottom: 22px;
+    background: #14243A;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(20, 36, 58, 0.12);
+}
+
+.field-staff-portal .portal-header h1,
+.field-staff-portal .portal-header h2,
+.field-staff-portal .portal-header p,
+.field-staff-portal .portal-header span {
+    color: #ffffff;
+}
+
+.field-staff-portal .portal-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Logout button */
+.field-staff-portal .portal-logout-btn {
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 9px;
+    background: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.field-staff-portal .portal-logout-btn:hover {
+    background: #0F9D8A;
+    border-color: #0F9D8A;
+}
+
+/* Horizontal navigation */
+.field-staff-portal .portal-horizontal-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 26px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(20, 36, 58, 0.05);
+}
+
+.field-staff-portal .portal-horizontal-link {
+    padding: 11px 18px;
+    border-radius: 8px;
+    color: #526176;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.field-staff-portal .portal-horizontal-link:hover,
+.field-staff-portal .portal-horizontal-link.active {
+    background: #e7f5f2;
+    color: #087f70;
+}
+
+/* Field Staff welcome section */
+.field-staff-portal .staff-welcome-content {
+    padding: 30px;
+    margin-bottom: 26px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 15px rgba(20, 36, 58, 0.05);
+}
+
+.field-staff-portal .staff-welcome-content h2 {
+    color: #14243A;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.field-staff-portal .staff-welcome-content h3 {
+    color: #0F766E;
+    font-size: 1.15rem;
+    margin-top: 24px;
+}
+
+.field-staff-portal .staff-welcome-content p {
+    color: #64748b;
+}
+
+.field-staff-portal .staff-welcome-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #0F766E;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.field-staff-portal .staff-welcome-content .staff-welcome-motto {
+    color: #14243A;
+    font-weight: 700;
+    margin-top: 18px;
+}
+
+
+/* Dashboard section headings */
+.field-staff-portal h3 {
+    color: #14243A;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .field-staff-portal {
+        padding: 14px;
+    }
+
+    .field-staff-portal .portal-header {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 18px;
+    }
+
+    .field-staff-portal .portal-horizontal-nav {
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .field-staff-portal .portal-horizontal-link {
+        padding: 10px 13px;
+        flex-shrink: 0;
+    }
+
+    .field-staff-portal .staff-welcome-content {
+        padding: 22px;
+    }
+}
+
+
+/* =========================================
+   FIELD STAFF STATISTICS CARDS
+========================================= */
+
+.field-staff-portal .staff-stat-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e7edf3;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(20, 36, 58, 0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-staff-portal .staff-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(20, 36, 58, 0.12);
+}
+
+.field-staff-portal .staff-stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+}
+
+.field-staff-portal .staff-stat-total::before {
+    background: #64748b;
+}
+
+.field-staff-portal .staff-stat-active::before {
+    background: #0F9D8A;
+}
+
+.field-staff-portal .staff-stat-completed::before {
+    background: #0F766E;
+}
+
+.field-staff-portal .staff-stat-cancelled::before {
+    background: #94a3b8;
+}
+
+
+
+.field-staff-portal .staff-stat-card .card-body {
+    min-height: 116px;
+    padding: 22px;
+}
+
+.field-staff-portal .staff-stat-card p {
+    font-weight: 600;
+    letter-spacing: 0.01em;
+}
+
+.field-staff-portal .staff-stat-card h3 {
+    font-size: 2rem;
+    line-height: 1.2;
+}
+
+/* Shared statistic card text and icon styles */
+.field-staff-portal .staff-stat-label {
+    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field-staff-portal .staff-stat-number {
+    color: #14243A;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.field-staff-portal .staff-stat-icon {
+    color: #0F766E;
+    opacity: 0.9;
+}
+
+/* Fix Field Staff welcome section */
+.field-staff-portal .staff-welcome-content {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    padding: 30px;
+    margin-bottom: 26px;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(20, 36, 58, 0.05);
+}
+
+/* Make welcome section text readable */
+.field-staff-portal .staff-welcome-content h2,
+.field-staff-portal .staff-welcome-content h3 {
+    color: #14243A !important;
+}
+
+.field-staff-portal .staff-welcome-content p {
+    color: #64748b !important;
+}
+
+.field-staff-portal .staff-welcome-content .staff-welcome-label {
+    color: #0F766E !important;
+}
+
+.field-staff-portal .staff-welcome-content .staff-welcome-motto {
+    color: #14243A !important;
+    font-weight: 700;
+}
+
+/* Field Staff navigation text visibility */
+.field-staff-portal .portal-horizontal-nav {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0;
+}
+
+.field-staff-portal .portal-horizontal-link {
+    color: #334155 !important;
+    background: transparent;
+    font-weight: 600;
+}
+
+.field-staff-portal .portal-horizontal-link i {
+    color: #0F766E !important;
+}
+
+.field-staff-portal .portal-horizontal-link:hover,
+.field-staff-portal .portal-horizontal-link.active {
+    color: #ffffff !important;
+    background: #14243A !important;
+}
+
+.field-staff-portal .portal-horizontal-link:hover i,
+.field-staff-portal .portal-horizontal-link.active i {
+    color: #14B8A6 !important;
+}
+
+/* FIELD STAFF - FIX NAV VISIBILITY + JOIN TO HEADER */
+.field-staff-portal .portal-header {
+    margin-bottom: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.field-staff-portal .portal-horizontal-nav {
+    background-color: #334155 !important;
+    background: #334155 !important;
+    border: none !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    margin-top: 0 !important;
+    width: 100% !important;
+    justify-content: flex-start !important;
+}
+
+.field-staff-portal .portal-horizontal-link {
+    background-color: #475569 !important;
+    background: #475569 !important;
+    color: #FFFFFF !important;
+}
+
+.field-staff-portal .portal-horizontal-link i {
+    color: #FFFFFF !important;
+}
+
+.field-staff-portal .portal-horizontal-link.active {
+    background-color: #FFFFFF !important;
+    background: #FFFFFF !important;
+    color: #334155 !important;
+}
+
+.field-staff-portal .portal-horizontal-link.active i {
+    color: #334155 !important;
+}
+
+/* FIELD STAFF - BUTTONS TO RIGHT, LOGOUT A LITTLE LEFT */
+.field-staff-portal .portal-horizontal-nav {
+    justify-content: flex-end !important;
+    display: flex !important;
+}
+
+.field-staff-portal .portal-navigation-links,
+.field-staff-portal .portal-horizontal-nav .nav-links {
+    margin-left: auto !important;
+    justify-content: flex-end !important;
+    display: flex !important;
+}
+
+.field-staff-portal .portal-logout-btn {
+    right: 48px !important;
+}
+
+
+/* NAV BUTTONS - MOVE A LITTLE TO THE LEFT */
+.field-staff-portal .portal-horizontal-nav {
+    padding-right: 35px !important;
+}
+
+.field-staff-portal .portal-navigation-links,
+.field-staff-portal .portal-horizontal-nav .nav-links {
+    margin-right: 25px !important;
+}

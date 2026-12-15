@@ -295,71 +295,75 @@ function CitizenPortal({ user, onLogout }) {
                     </div>
                 </div>
 
-                {/* Logout button stays on the far right */}
-                <button
-                    type="button"
-                    className="btn portal-logout-btn"
-                    onClick={onLogout}
-                >
-                    <i className="bi bi-box-arrow-right me-2"></i>
-                    Logout
-                </button>
+
 
             </div>
 
             {/* Full-width horizontal navigation */}
             <nav className="portal-horizontal-nav" aria-label="Citizen navigation">
 
-                <button
-                    type="button"
-                    className={`portal-horizontal-link ${currentPage === 'dashboard' ? 'active' : ''}`}
-                    onClick={() => setCurrentPage('dashboard')}
-                >
-                    <i className="bi bi-grid-1x2"></i>
-                    <span>Dashboard</span>
-                </button>
+                <div className="portal-navigation-links">
+
+                    <button
+                        type="button"
+                        className={`portal-horizontal-link ${currentPage === 'dashboard' ? 'active' : ''}`}
+                        onClick={() => setCurrentPage('dashboard')}
+                    >
+                        <i className="bi bi-grid-1x2"></i>
+                        <span>Dashboard</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`portal-horizontal-link ${currentPage === 'submit' ? 'active' : ''}`}
+                        onClick={() => setCurrentPage('submit')}
+                    >
+                        <i className="bi bi-plus-circle"></i>
+                        <span>Submit Complaint</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`portal-horizontal-link ${currentPage === 'my-complaints' ? 'active' : ''}`}
+                        onClick={() => {
+                            setCurrentPage('my-complaints')
+                            fetchMyComplaints()
+                        }}
+                    >
+                        <i className="bi bi-clipboard-check"></i>
+                        <span>My Complaints</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`portal-horizontal-link ${currentPage === 'complaint-progress' ? 'active' : ''}`}
+                        onClick={() => {
+                            setCurrentPage('complaint-progress')
+                            fetchMyComplaints()
+                        }}
+                    >
+                        <i className="bi bi-activity"></i>
+                        <span>Complaint Progress</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        className={`portal-horizontal-link ${currentPage === 'notifications' ? 'active' : ''}`}
+                        onClick={() => setCurrentPage('notifications')}
+                    >
+                        <i className="bi bi-bell"></i>
+                        <span>Notifications</span>
+                    </button>
+
+                </div>
 
                 <button
                     type="button"
-                    className={`portal-horizontal-link ${currentPage === 'submit' ? 'active' : ''}`}
-                    onClick={() => setCurrentPage('submit')}
+                    className="portal-horizontal-link portal-nav-logout"
+                    onClick={onLogout}
                 >
-                    <i className="bi bi-plus-circle"></i>
-                    <span>Submit Complaint</span>
-                </button>
-
-                <button
-                    type="button"
-                    className={`portal-horizontal-link ${currentPage === 'my-complaints' ? 'active' : ''}`}
-                    onClick={() => {
-                        setCurrentPage('my-complaints')
-                        fetchMyComplaints()
-                    }}
-                >
-                    <i className="bi bi-clipboard-check"></i>
-                    <span>My Complaints</span>
-                </button>
-
-                {/* Navigate to the separate complaint progress page. */}
-                <button
-                    type="button"
-                    className={`portal-horizontal-link ${currentPage === 'complaint-progress' ? 'active' : ''}`}
-                    onClick={() => {
-                        setCurrentPage('complaint-progress')
-                        fetchMyComplaints()
-                    }}
-                >
-                    <i className="bi bi-activity"></i>
-                    <span>Complaint Progress</span>
-                </button>
-
-                <button
-                    type="button"
-                    className={`portal-horizontal-link ${currentPage === 'notifications' ? 'active' : ''}`}
-                    onClick={() => setCurrentPage('notifications')}
-                >
-                    <i className="bi bi-bell"></i>
-                    <span>Notifications</span>
+                    <i className="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
                 </button>
 
             </nav>
@@ -373,10 +377,10 @@ function CitizenPortal({ user, onLogout }) {
                 {currentPage === 'dashboard' && (
                     <div className="portal-dashboard py-4">
 
-                        {/* Combined dashboard introduction and community welcome banner */}
+                        {/* Welcome banner with text displayed over the community background image */}
                         <div className="citizen-welcome-banner mb-4">
 
-                            {/* LEFT SECTION: Dashboard introduction and welcome message */}
+                            {/* Welcome content displayed directly over the image */}
                             <div className="citizen-welcome-content">
 
                                 <h2>My Dashboard</h2>
@@ -395,15 +399,6 @@ function CitizenPortal({ user, onLogout }) {
                                     Your Community Dashboard
                                 </span>
 
-                            </div>
-
-                            {/* RIGHT SECTION: Community photograph */}
-                            <div className="citizen-welcome-image-container">
-                                <img
-                                    src="/community-banner.jpg"
-                                    alt="Community neighbourhood"
-                                    className="citizen-welcome-image"
-                                />
                             </div>
 
                         </div>
